@@ -1,0 +1,5827 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "customer_id": "CUST-001",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1002",
+    "customer_id": "CUST-002",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1003",
+    "customer_id": "CUST-003",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1004",
+    "customer_id": "CUST-004",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1005",
+    "customer_id": "CUST-005",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1006",
+    "customer_id": "CUST-006",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1007",
+    "customer_id": "CUST-007",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1008",
+    "customer_id": "CUST-008",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1009",
+    "customer_id": "CUST-009",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1010",
+    "customer_id": "CUST-010",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1011",
+    "customer_id": "CUST-011",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1012",
+    "customer_id": "CUST-012",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1013",
+    "customer_id": "CUST-013",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1014",
+    "customer_id": "CUST-014",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1015",
+    "customer_id": "CUST-015",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-007",
+        "quantity": 1,
+        "unit_price_pkr": 4200
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4440
+  },
+  {
+    "order_id": "ORD-1016",
+    "customer_id": "CUST-016",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-018",
+        "quantity": 1,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 220
+  },
+  {
+    "order_id": "ORD-1017",
+    "customer_id": "CUST-017",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-018",
+        "quantity": 1,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 220
+  },
+  {
+    "order_id": "ORD-1018",
+    "customer_id": "CUST-018",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-018",
+        "quantity": 1,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 220
+  },
+  {
+    "order_id": "ORD-1019",
+    "customer_id": "CUST-019",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1020",
+    "customer_id": "CUST-019",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1021",
+    "customer_id": "CUST-020",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1022",
+    "customer_id": "CUST-020",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1023",
+    "customer_id": "CUST-021",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1024",
+    "customer_id": "CUST-021",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1025",
+    "customer_id": "CUST-022",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1026",
+    "customer_id": "CUST-022",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1027",
+    "customer_id": "CUST-023",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1028",
+    "customer_id": "CUST-023",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1029",
+    "customer_id": "CUST-024",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1030",
+    "customer_id": "CUST-024",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1031",
+    "customer_id": "CUST-025",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1032",
+    "customer_id": "CUST-025",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1033",
+    "customer_id": "CUST-026",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1034",
+    "customer_id": "CUST-026",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1035",
+    "customer_id": "CUST-027",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1036",
+    "customer_id": "CUST-027",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1037",
+    "customer_id": "CUST-028",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1038",
+    "customer_id": "CUST-028",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1039",
+    "customer_id": "CUST-029",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1040",
+    "customer_id": "CUST-029",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1041",
+    "customer_id": "CUST-030",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1042",
+    "customer_id": "CUST-030",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1043",
+    "customer_id": "CUST-031",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1044",
+    "customer_id": "CUST-031",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1045",
+    "customer_id": "CUST-032",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1046",
+    "customer_id": "CUST-032",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1047",
+    "customer_id": "CUST-033",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1048",
+    "customer_id": "CUST-033",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1049",
+    "customer_id": "CUST-034",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1050",
+    "customer_id": "CUST-034",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1051",
+    "customer_id": "CUST-035",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1052",
+    "customer_id": "CUST-035",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1053",
+    "customer_id": "CUST-036",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1054",
+    "customer_id": "CUST-036",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1055",
+    "customer_id": "CUST-037",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1056",
+    "customer_id": "CUST-037",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1057",
+    "customer_id": "CUST-038",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1058",
+    "customer_id": "CUST-038",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1059",
+    "customer_id": "CUST-039",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1060",
+    "customer_id": "CUST-039",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1061",
+    "customer_id": "CUST-040",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1062",
+    "customer_id": "CUST-040",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1063",
+    "customer_id": "CUST-041",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1064",
+    "customer_id": "CUST-041",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1065",
+    "customer_id": "CUST-042",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1066",
+    "customer_id": "CUST-042",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1067",
+    "customer_id": "CUST-043",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1068",
+    "customer_id": "CUST-043",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1069",
+    "customer_id": "CUST-044",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1070",
+    "customer_id": "CUST-044",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1071",
+    "customer_id": "CUST-045",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1072",
+    "customer_id": "CUST-045",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1073",
+    "customer_id": "CUST-046",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1074",
+    "customer_id": "CUST-046",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1075",
+    "customer_id": "CUST-047",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1076",
+    "customer_id": "CUST-047",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1077",
+    "customer_id": "CUST-048",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1078",
+    "customer_id": "CUST-048",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1079",
+    "customer_id": "CUST-049",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1080",
+    "customer_id": "CUST-049",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1081",
+    "customer_id": "CUST-050",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1082",
+    "customer_id": "CUST-050",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1083",
+    "customer_id": "CUST-051",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1084",
+    "customer_id": "CUST-051",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1085",
+    "customer_id": "CUST-052",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1086",
+    "customer_id": "CUST-052",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1087",
+    "customer_id": "CUST-053",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1088",
+    "customer_id": "CUST-053",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1089",
+    "customer_id": "CUST-054",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1090",
+    "customer_id": "CUST-054",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1091",
+    "customer_id": "CUST-055",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1092",
+    "customer_id": "CUST-055",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1093",
+    "customer_id": "CUST-056",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1094",
+    "customer_id": "CUST-056",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1095",
+    "customer_id": "CUST-057",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1096",
+    "customer_id": "CUST-057",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1097",
+    "customer_id": "CUST-058",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1098",
+    "customer_id": "CUST-058",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1099",
+    "customer_id": "CUST-059",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1100",
+    "customer_id": "CUST-059",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1101",
+    "customer_id": "CUST-060",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1102",
+    "customer_id": "CUST-060",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1103",
+    "customer_id": "CUST-061",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1104",
+    "customer_id": "CUST-061",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1105",
+    "customer_id": "CUST-062",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1106",
+    "customer_id": "CUST-062",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1107",
+    "customer_id": "CUST-063",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1108",
+    "customer_id": "CUST-063",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1109",
+    "customer_id": "CUST-064",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1110",
+    "customer_id": "CUST-064",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1111",
+    "customer_id": "CUST-065",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1112",
+    "customer_id": "CUST-065",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1113",
+    "customer_id": "CUST-066",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1114",
+    "customer_id": "CUST-066",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1115",
+    "customer_id": "CUST-067",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1116",
+    "customer_id": "CUST-067",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1117",
+    "customer_id": "CUST-068",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1118",
+    "customer_id": "CUST-068",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1119",
+    "customer_id": "CUST-069",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1120",
+    "customer_id": "CUST-069",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1121",
+    "customer_id": "CUST-070",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1122",
+    "customer_id": "CUST-070",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1123",
+    "customer_id": "CUST-071",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1124",
+    "customer_id": "CUST-071",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1125",
+    "customer_id": "CUST-072",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1126",
+    "customer_id": "CUST-072",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1127",
+    "customer_id": "CUST-073",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1128",
+    "customer_id": "CUST-073",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1129",
+    "customer_id": "CUST-074",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1130",
+    "customer_id": "CUST-074",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1131",
+    "customer_id": "CUST-075",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1132",
+    "customer_id": "CUST-075",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1133",
+    "customer_id": "CUST-076",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1134",
+    "customer_id": "CUST-076",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1135",
+    "customer_id": "CUST-077",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1136",
+    "customer_id": "CUST-077",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1137",
+    "customer_id": "CUST-078",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1138",
+    "customer_id": "CUST-078",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1139",
+    "customer_id": "CUST-079",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1140",
+    "customer_id": "CUST-079",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1141",
+    "customer_id": "CUST-080",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1142",
+    "customer_id": "CUST-080",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1143",
+    "customer_id": "CUST-081",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1144",
+    "customer_id": "CUST-081",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1145",
+    "customer_id": "CUST-082",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1146",
+    "customer_id": "CUST-082",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1147",
+    "customer_id": "CUST-083",
+    "order_date": "2026-11-07",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1148",
+    "customer_id": "CUST-083",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1149",
+    "customer_id": "CUST-084",
+    "order_date": "2026-11-08",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1150",
+    "customer_id": "CUST-084",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1151",
+    "customer_id": "CUST-085",
+    "order_date": "2026-11-14",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1152",
+    "customer_id": "CUST-085",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1153",
+    "customer_id": "CUST-086",
+    "order_date": "2026-11-15",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1154",
+    "customer_id": "CUST-086",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1155",
+    "customer_id": "CUST-087",
+    "order_date": "2026-11-21",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1156",
+    "customer_id": "CUST-087",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1157",
+    "customer_id": "CUST-088",
+    "order_date": "2026-11-22",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1158",
+    "customer_id": "CUST-088",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-001",
+        "quantity": 1,
+        "unit_price_pkr": 2400
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 3,
+        "unit_price_pkr": 120
+      },
+      {
+        "item_id": "ITEM-016",
+        "quantity": 2,
+        "unit_price_pkr": 280
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3320
+  },
+  {
+    "order_id": "ORD-1159",
+    "customer_id": "CUST-089",
+    "order_date": "2026-10-31",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1160",
+    "customer_id": "CUST-089",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-005",
+        "quantity": 2,
+        "unit_price_pkr": 1400
+      },
+      {
+        "item_id": "ITEM-010",
+        "quantity": 1,
+        "unit_price_pkr": 1100
+      },
+      {
+        "item_id": "ITEM-018",
+        "quantity": 2,
+        "unit_price_pkr": 220
+      }
+    ],
+    "channel": "dine_in",
+    "order_status": "completed",
+    "total_amount_pkr": 4340
+  },
+  {
+    "order_id": "ORD-1161",
+    "customer_id": "CUST-090",
+    "order_date": "2026-11-01",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1162",
+    "customer_id": "CUST-090",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-008",
+        "quantity": 1,
+        "unit_price_pkr": 1950
+      },
+      {
+        "item_id": "ITEM-013",
+        "quantity": 2,
+        "unit_price_pkr": 150
+      },
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 3550
+  },
+  {
+    "order_id": "ORD-1163",
+    "customer_id": "CUST-041",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1164",
+    "customer_id": "CUST-042",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1165",
+    "customer_id": "CUST-043",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1166",
+    "customer_id": "CUST-044",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1167",
+    "customer_id": "CUST-045",
+    "order_date": "2026-12-12",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1168",
+    "customer_id": "CUST-046",
+    "order_date": "2026-12-13",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1169",
+    "customer_id": "CUST-047",
+    "order_date": "2026-12-19",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1170",
+    "customer_id": "CUST-048",
+    "order_date": "2026-12-20",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1171",
+    "customer_id": "CUST-049",
+    "order_date": "2026-11-28",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1172",
+    "customer_id": "CUST-050",
+    "order_date": "2026-11-29",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1173",
+    "customer_id": "CUST-051",
+    "order_date": "2026-12-05",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1174",
+    "customer_id": "CUST-052",
+    "order_date": "2026-12-06",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 2,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-015",
+        "quantity": 2,
+        "unit_price_pkr": 350
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "cancelled",
+    "total_amount_pkr": 2000
+  },
+  {
+    "order_id": "ORD-1175",
+    "customer_id": "CUST-019",
+    "order_date": "2026-11-26",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1176",
+    "customer_id": "CUST-019",
+    "order_date": "2026-12-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1177",
+    "customer_id": "CUST-021",
+    "order_date": "2026-11-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1178",
+    "customer_id": "CUST-021",
+    "order_date": "2026-11-30",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1179",
+    "customer_id": "CUST-023",
+    "order_date": "2026-11-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1180",
+    "customer_id": "CUST-023",
+    "order_date": "2026-12-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1181",
+    "customer_id": "CUST-025",
+    "order_date": "2026-11-06",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1182",
+    "customer_id": "CUST-025",
+    "order_date": "2026-12-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1183",
+    "customer_id": "CUST-027",
+    "order_date": "2026-11-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1184",
+    "customer_id": "CUST-027",
+    "order_date": "2026-12-08",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1185",
+    "customer_id": "CUST-029",
+    "order_date": "2026-11-12",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1186",
+    "customer_id": "CUST-029",
+    "order_date": "2026-12-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1187",
+    "customer_id": "CUST-031",
+    "order_date": "2026-11-16",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1188",
+    "customer_id": "CUST-031",
+    "order_date": "2026-12-14",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1189",
+    "customer_id": "CUST-033",
+    "order_date": "2026-11-18",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1190",
+    "customer_id": "CUST-033",
+    "order_date": "2026-12-16",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1191",
+    "customer_id": "CUST-035",
+    "order_date": "2026-11-20",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1192",
+    "customer_id": "CUST-035",
+    "order_date": "2026-12-18",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1193",
+    "customer_id": "CUST-037",
+    "order_date": "2026-11-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1194",
+    "customer_id": "CUST-037",
+    "order_date": "2026-12-22",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1195",
+    "customer_id": "CUST-039",
+    "order_date": "2026-11-26",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1196",
+    "customer_id": "CUST-039",
+    "order_date": "2026-12-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1197",
+    "customer_id": "CUST-041",
+    "order_date": "2026-11-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1198",
+    "customer_id": "CUST-041",
+    "order_date": "2026-11-30",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1199",
+    "customer_id": "CUST-043",
+    "order_date": "2026-11-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1200",
+    "customer_id": "CUST-043",
+    "order_date": "2026-12-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1201",
+    "customer_id": "CUST-045",
+    "order_date": "2026-11-06",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1202",
+    "customer_id": "CUST-045",
+    "order_date": "2026-12-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1203",
+    "customer_id": "CUST-047",
+    "order_date": "2026-11-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1204",
+    "customer_id": "CUST-047",
+    "order_date": "2026-12-08",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1205",
+    "customer_id": "CUST-049",
+    "order_date": "2026-11-12",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1206",
+    "customer_id": "CUST-049",
+    "order_date": "2026-12-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1207",
+    "customer_id": "CUST-051",
+    "order_date": "2026-11-16",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1208",
+    "customer_id": "CUST-051",
+    "order_date": "2026-12-14",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1209",
+    "customer_id": "CUST-053",
+    "order_date": "2026-11-18",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1210",
+    "customer_id": "CUST-053",
+    "order_date": "2026-12-16",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1211",
+    "customer_id": "CUST-055",
+    "order_date": "2026-11-20",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1212",
+    "customer_id": "CUST-055",
+    "order_date": "2026-12-18",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1213",
+    "customer_id": "CUST-057",
+    "order_date": "2026-11-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1214",
+    "customer_id": "CUST-057",
+    "order_date": "2026-12-22",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1215",
+    "customer_id": "CUST-059",
+    "order_date": "2026-11-26",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1216",
+    "customer_id": "CUST-059",
+    "order_date": "2026-12-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1217",
+    "customer_id": "CUST-061",
+    "order_date": "2026-11-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1218",
+    "customer_id": "CUST-061",
+    "order_date": "2026-11-30",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1219",
+    "customer_id": "CUST-063",
+    "order_date": "2026-11-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1220",
+    "customer_id": "CUST-063",
+    "order_date": "2026-12-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1221",
+    "customer_id": "CUST-065",
+    "order_date": "2026-11-06",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1222",
+    "customer_id": "CUST-065",
+    "order_date": "2026-12-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1223",
+    "customer_id": "CUST-067",
+    "order_date": "2026-11-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1224",
+    "customer_id": "CUST-067",
+    "order_date": "2026-12-08",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1225",
+    "customer_id": "CUST-069",
+    "order_date": "2026-11-12",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1226",
+    "customer_id": "CUST-069",
+    "order_date": "2026-12-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1227",
+    "customer_id": "CUST-071",
+    "order_date": "2026-11-16",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1228",
+    "customer_id": "CUST-071",
+    "order_date": "2026-12-14",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1229",
+    "customer_id": "CUST-073",
+    "order_date": "2026-11-18",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1230",
+    "customer_id": "CUST-073",
+    "order_date": "2026-12-16",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1231",
+    "customer_id": "CUST-075",
+    "order_date": "2026-11-20",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1232",
+    "customer_id": "CUST-075",
+    "order_date": "2026-12-18",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1233",
+    "customer_id": "CUST-077",
+    "order_date": "2026-11-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1234",
+    "customer_id": "CUST-077",
+    "order_date": "2026-12-22",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1235",
+    "customer_id": "CUST-079",
+    "order_date": "2026-11-26",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1236",
+    "customer_id": "CUST-079",
+    "order_date": "2026-12-24",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1237",
+    "customer_id": "CUST-081",
+    "order_date": "2026-11-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1238",
+    "customer_id": "CUST-081",
+    "order_date": "2026-11-30",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1239",
+    "customer_id": "CUST-083",
+    "order_date": "2026-11-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1240",
+    "customer_id": "CUST-083",
+    "order_date": "2026-12-02",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1241",
+    "customer_id": "CUST-085",
+    "order_date": "2026-11-06",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1242",
+    "customer_id": "CUST-085",
+    "order_date": "2026-12-04",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1243",
+    "customer_id": "CUST-087",
+    "order_date": "2026-11-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1244",
+    "customer_id": "CUST-087",
+    "order_date": "2026-12-08",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1245",
+    "customer_id": "CUST-089",
+    "order_date": "2026-11-12",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1246",
+    "customer_id": "CUST-089",
+    "order_date": "2026-12-10",
+    "items": [
+      {
+        "item_id": "ITEM-003",
+        "quantity": 1,
+        "unit_price_pkr": 650
+      },
+      {
+        "item_id": "ITEM-017",
+        "quantity": 1,
+        "unit_price_pkr": 180
+      }
+    ],
+    "channel": "delivery",
+    "order_status": "completed",
+    "total_amount_pkr": 830
+  },
+  {
+    "order_id": "ORD-1247",
+    "customer_id": "CUST-091",
+    "order_date": "2026-12-14",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1248",
+    "customer_id": "CUST-092",
+    "order_date": "2026-12-15",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1249",
+    "customer_id": "CUST-093",
+    "order_date": "2026-12-16",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1250",
+    "customer_id": "CUST-094",
+    "order_date": "2026-12-17",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1251",
+    "customer_id": "CUST-095",
+    "order_date": "2026-12-18",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1252",
+    "customer_id": "CUST-096",
+    "order_date": "2026-12-21",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1253",
+    "customer_id": "CUST-097",
+    "order_date": "2026-12-22",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1254",
+    "customer_id": "CUST-098",
+    "order_date": "2026-12-23",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1255",
+    "customer_id": "CUST-099",
+    "order_date": "2026-12-24",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  },
+  {
+    "order_id": "ORD-1256",
+    "customer_id": "CUST-100",
+    "order_date": "2026-12-25",
+    "items": [
+      {
+        "item_id": "ITEM-011",
+        "quantity": 1,
+        "unit_price_pkr": 850
+      },
+      {
+        "item_id": "ITEM-012",
+        "quantity": 2,
+        "unit_price_pkr": 120
+      }
+    ],
+    "channel": "takeaway",
+    "order_status": "completed",
+    "total_amount_pkr": 1090
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "monthly_budget_pkr": 150000,
+  "max_discount_pct": 20,
+  "min_profit_margin_pct": 25,
+  "allowed_campaign_channels": [
+    "dine_in",
+    "takeaway",
+    "delivery"
+  ],
+  "excluded_days": [
+    "Friday"
+  ]
+}

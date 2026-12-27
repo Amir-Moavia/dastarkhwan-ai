@@ -1,0 +1,146 @@
+[
+  {
+    "item_id": "ITEM-001",
+    "name": "Chicken Karahi (Full)",
+    "category": "Karahi",
+    "selling_price_pkr": 2400,
+    "food_cost_pkr": 1050,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-002",
+    "name": "Mutton Karahi (Full)",
+    "category": "Karahi",
+    "selling_price_pkr": 3600,
+    "food_cost_pkr": 1650,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-003",
+    "name": "Chicken Biryani (Single)",
+    "category": "Biryani",
+    "selling_price_pkr": 650,
+    "food_cost_pkr": 260,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-004",
+    "name": "Mutton Biryani (Family Pack)",
+    "category": "Biryani",
+    "selling_price_pkr": 2200,
+    "food_cost_pkr": 950,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-005",
+    "name": "Seekh Kabab Platter (6 pcs)",
+    "category": "BBQ",
+    "selling_price_pkr": 1400,
+    "food_cost_pkr": 580,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-006",
+    "name": "Chicken Malai Boti",
+    "category": "BBQ",
+    "selling_price_pkr": 1250,
+    "food_cost_pkr": 520,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-007",
+    "name": "Mix BBQ Family Platter",
+    "category": "BBQ",
+    "selling_price_pkr": 4200,
+    "food_cost_pkr": 1850,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-008",
+    "name": "Chicken Makhni Handi",
+    "category": "Handi",
+    "selling_price_pkr": 1950,
+    "food_cost_pkr": 820,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-009",
+    "name": "Paneer Reshmi Handi",
+    "category": "Handi",
+    "selling_price_pkr": 1750,
+    "food_cost_pkr": 700,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-010",
+    "name": "Kabuli Pulao",
+    "category": "Pulao",
+    "selling_price_pkr": 1100,
+    "food_cost_pkr": 450,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-011",
+    "name": "Chicken Yakhni Pulao",
+    "category": "Pulao",
+    "selling_price_pkr": 850,
+    "food_cost_pkr": 340,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-012",
+    "name": "Roghni Naan",
+    "category": "Naan",
+    "selling_price_pkr": 120,
+    "food_cost_pkr": 35,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-013",
+    "name": "Garlic Naan",
+    "category": "Naan",
+    "selling_price_pkr": 150,
+    "food_cost_pkr": 45,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-014",
+    "name": "Khamiri Roti",
+    "category": "Naan",
+    "selling_price_pkr": 80,
+    "food_cost_pkr": 25,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-015",
+    "name": "Mint Margarita",
+    "category": "Drinks",
+    "selling_price_pkr": 350,
+    "food_cost_pkr": 95,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-016",
+    "name": "Sweet Lassi",
+    "category": "Drinks",
+    "selling_price_pkr": 280,
+    "food_cost_pkr": 80,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-017",
+    "name": "Peshawari Kahwa",
+    "category": "Drinks",
+    "selling_price_pkr": 180,
+    "food_cost_pkr": 40,
+    "is_available": true
+  },
+  {
+    "item_id": "ITEM-018",
+    "name": "Fresh Lime Soda",
+    "category": "Drinks",
+    "selling_price_pkr": 220,
+    "food_cost_pkr": 55,
+    "is_available": true
+  }
+]

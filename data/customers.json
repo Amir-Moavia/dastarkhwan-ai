@@ -1,0 +1,1002 @@
+[
+  {
+    "customer_id": "CUST-001",
+    "name": "Hamza Chaudhry",
+    "registration_date": "2026-01-10",
+    "city": "Karachi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-10-31",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-002",
+    "name": "Saad Hussain",
+    "registration_date": "2026-01-10",
+    "city": "Islamabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-01",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-003",
+    "name": "Kamran Ahmed",
+    "registration_date": "2026-01-10",
+    "city": "Rawalpindi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-07",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-004",
+    "name": "Zainab Raza",
+    "registration_date": "2026-01-10",
+    "city": "Faisalabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-08",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-005",
+    "name": "Mahnoor Farooq",
+    "registration_date": "2026-01-10",
+    "city": "Lahore",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-14",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-006",
+    "name": "Iqra Ali",
+    "registration_date": "2026-01-10",
+    "city": "Karachi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-15",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-007",
+    "name": "Fahad Siddiqui",
+    "registration_date": "2026-01-10",
+    "city": "Islamabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-21",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-008",
+    "name": "Waqas Tariq",
+    "registration_date": "2026-01-10",
+    "city": "Rawalpindi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-22",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-009",
+    "name": "Raza Malik",
+    "registration_date": "2026-01-10",
+    "city": "Faisalabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-10-31",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-010",
+    "name": "Mariam Mirza",
+    "registration_date": "2026-01-10",
+    "city": "Lahore",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-01",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-011",
+    "name": "Sadia Mahmood",
+    "registration_date": "2026-01-10",
+    "city": "Karachi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-07",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-012",
+    "name": "Anum Sheikh",
+    "registration_date": "2026-01-10",
+    "city": "Islamabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-08",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-013",
+    "name": "Noor Javed",
+    "registration_date": "2026-01-10",
+    "city": "Rawalpindi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-14",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-014",
+    "name": "Usman Aziz",
+    "registration_date": "2026-01-10",
+    "city": "Faisalabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-15",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-015",
+    "name": "Omar Qureshi",
+    "registration_date": "2026-01-10",
+    "city": "Lahore",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-21",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-016",
+    "name": "Faisal Iqbal",
+    "registration_date": "2026-01-10",
+    "city": "Karachi",
+    "total_orders": 1,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-11-22",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-017",
+    "name": "Fatima Bashir",
+    "registration_date": "2026-01-10",
+    "city": "Islamabad",
+    "total_orders": 1,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-10-31",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-018",
+    "name": "Sana Butt",
+    "registration_date": "2026-01-10",
+    "city": "Rawalpindi",
+    "total_orders": 1,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-11-01",
+    "customer_status": "recently_inactive"
+  },
+  {
+    "customer_id": "CUST-019",
+    "name": "Amna Hassan",
+    "registration_date": "2026-02-05",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-24",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-020",
+    "name": "Danish Khan",
+    "registration_date": "2026-02-05",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-06",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-021",
+    "name": "Salman Chaudhry",
+    "registration_date": "2026-02-05",
+    "city": "Karachi",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-12",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-022",
+    "name": "Asad Hussain",
+    "registration_date": "2026-02-05",
+    "city": "Islamabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-13",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-023",
+    "name": "Adnan Ahmed",
+    "registration_date": "2026-02-05",
+    "city": "Rawalpindi",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-19",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-024",
+    "name": "Rabia Raza",
+    "registration_date": "2026-02-05",
+    "city": "Faisalabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-20",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-025",
+    "name": "Huma Farooq",
+    "registration_date": "2026-02-05",
+    "city": "Lahore",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-04",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-026",
+    "name": "Sidra Ali",
+    "registration_date": "2026-02-05",
+    "city": "Karachi",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-11-29",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-027",
+    "name": "Bilal Siddiqui",
+    "registration_date": "2026-02-05",
+    "city": "Islamabad",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-08",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-028",
+    "name": "Zain Tariq",
+    "registration_date": "2026-02-05",
+    "city": "Rawalpindi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-06",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-029",
+    "name": "Tariq Malik",
+    "registration_date": "2026-02-05",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-12",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-030",
+    "name": "Ayesha Mirza",
+    "registration_date": "2026-02-05",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-13",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-031",
+    "name": "Hira Mahmood",
+    "registration_date": "2026-02-05",
+    "city": "Karachi",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-19",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-032",
+    "name": "Nadia Sheikh",
+    "registration_date": "2026-02-05",
+    "city": "Islamabad",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-20",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-033",
+    "name": "Sara Javed",
+    "registration_date": "2026-02-05",
+    "city": "Rawalpindi",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-16",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-034",
+    "name": "Junaid Aziz",
+    "registration_date": "2026-02-05",
+    "city": "Faisalabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-29",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-035",
+    "name": "Imran Qureshi",
+    "registration_date": "2026-02-05",
+    "city": "Lahore",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-18",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-036",
+    "name": "Noman Iqbal",
+    "registration_date": "2026-02-05",
+    "city": "Karachi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-06",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-037",
+    "name": "Kiran Bashir",
+    "registration_date": "2026-02-05",
+    "city": "Islamabad",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-22",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-038",
+    "name": "Bushra Butt",
+    "registration_date": "2026-02-05",
+    "city": "Rawalpindi",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-13",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-039",
+    "name": "Mehwish Hassan",
+    "registration_date": "2026-02-05",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-24",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-040",
+    "name": "Ahsan Khan",
+    "registration_date": "2026-02-05",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-20",
+    "customer_status": "frequent"
+  },
+  {
+    "customer_id": "CUST-041",
+    "name": "Hamza Chaudhry",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 5,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-11-30",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-042",
+    "name": "Saad Hussain",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 3,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-11-29",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-043",
+    "name": "Kamran Ahmed",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 5,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-05",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-044",
+    "name": "Zainab Raza",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 3,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-06",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-045",
+    "name": "Mahnoor Farooq",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 5,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-12",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-046",
+    "name": "Iqra Ali",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 3,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-13",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-047",
+    "name": "Fahad Siddiqui",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 5,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-19",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-048",
+    "name": "Waqas Tariq",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 3,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-20",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-049",
+    "name": "Raza Malik",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 5,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-10",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-050",
+    "name": "Mariam Mirza",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 3,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-11-29",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-051",
+    "name": "Sadia Mahmood",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 5,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-14",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-052",
+    "name": "Anum Sheikh",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 3,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-06",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-053",
+    "name": "Noor Javed",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-16",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-054",
+    "name": "Usman Aziz",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-13",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-055",
+    "name": "Omar Qureshi",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-19",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-056",
+    "name": "Faisal Iqbal",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-20",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-057",
+    "name": "Fatima Bashir",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-22",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-058",
+    "name": "Sana Butt",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-29",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-059",
+    "name": "Amna Hassan",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-24",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-060",
+    "name": "Danish Khan",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-06",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-061",
+    "name": "Salman Chaudhry",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-12",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-062",
+    "name": "Asad Hussain",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-13",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-063",
+    "name": "Adnan Ahmed",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-19",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-064",
+    "name": "Rabia Raza",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-20",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-065",
+    "name": "Huma Farooq",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-04",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-066",
+    "name": "Sidra Ali",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-29",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-067",
+    "name": "Bilal Siddiqui",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-08",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-068",
+    "name": "Zain Tariq",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-06",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-069",
+    "name": "Tariq Malik",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-12",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-070",
+    "name": "Ayesha Mirza",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-13",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-071",
+    "name": "Hira Mahmood",
+    "registration_date": "2026-05-12",
+    "city": "Karachi",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-19",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-072",
+    "name": "Nadia Sheikh",
+    "registration_date": "2026-05-12",
+    "city": "Islamabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-20",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-073",
+    "name": "Sara Javed",
+    "registration_date": "2026-05-12",
+    "city": "Rawalpindi",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-16",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-074",
+    "name": "Junaid Aziz",
+    "registration_date": "2026-05-12",
+    "city": "Faisalabad",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-11-29",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-075",
+    "name": "Imran Qureshi",
+    "registration_date": "2026-05-12",
+    "city": "Lahore",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-18",
+    "customer_status": "occasional"
+  },
+  {
+    "customer_id": "CUST-076",
+    "name": "Noman Iqbal",
+    "registration_date": "2026-01-25",
+    "city": "Karachi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-06",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-077",
+    "name": "Kiran Bashir",
+    "registration_date": "2026-01-25",
+    "city": "Islamabad",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-22",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-078",
+    "name": "Bushra Butt",
+    "registration_date": "2026-01-25",
+    "city": "Rawalpindi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-13",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-079",
+    "name": "Mehwish Hassan",
+    "registration_date": "2026-01-25",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-24",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-080",
+    "name": "Ahsan Khan",
+    "registration_date": "2026-01-25",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-20",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-081",
+    "name": "Hamza Chaudhry",
+    "registration_date": "2026-01-25",
+    "city": "Karachi",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-11-30",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-082",
+    "name": "Saad Hussain",
+    "registration_date": "2026-01-25",
+    "city": "Islamabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-29",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-083",
+    "name": "Kamran Ahmed",
+    "registration_date": "2026-01-25",
+    "city": "Rawalpindi",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-05",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-084",
+    "name": "Zainab Raza",
+    "registration_date": "2026-01-25",
+    "city": "Faisalabad",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-06",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-085",
+    "name": "Mahnoor Farooq",
+    "registration_date": "2026-01-25",
+    "city": "Lahore",
+    "total_orders": 4,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-12",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-086",
+    "name": "Iqra Ali",
+    "registration_date": "2026-01-25",
+    "city": "Karachi",
+    "total_orders": 2,
+    "favourite_category": "BBQ",
+    "last_order_date": "2026-12-13",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-087",
+    "name": "Fahad Siddiqui",
+    "registration_date": "2026-01-25",
+    "city": "Islamabad",
+    "total_orders": 4,
+    "favourite_category": "Biryani",
+    "last_order_date": "2026-12-19",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-088",
+    "name": "Waqas Tariq",
+    "registration_date": "2026-01-25",
+    "city": "Rawalpindi",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-20",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-089",
+    "name": "Raza Malik",
+    "registration_date": "2026-01-25",
+    "city": "Faisalabad",
+    "total_orders": 4,
+    "favourite_category": "Drinks",
+    "last_order_date": "2026-12-10",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-090",
+    "name": "Mariam Mirza",
+    "registration_date": "2026-01-25",
+    "city": "Lahore",
+    "total_orders": 2,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-11-29",
+    "customer_status": "high_value"
+  },
+  {
+    "customer_id": "CUST-091",
+    "name": "Sadia Mahmood",
+    "registration_date": "2026-12-01",
+    "city": "Karachi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-14",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-092",
+    "name": "Anum Sheikh",
+    "registration_date": "2026-12-01",
+    "city": "Islamabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-15",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-093",
+    "name": "Noor Javed",
+    "registration_date": "2026-12-01",
+    "city": "Rawalpindi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-16",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-094",
+    "name": "Usman Aziz",
+    "registration_date": "2026-12-01",
+    "city": "Faisalabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-17",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-095",
+    "name": "Omar Qureshi",
+    "registration_date": "2026-12-01",
+    "city": "Lahore",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-18",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-096",
+    "name": "Faisal Iqbal",
+    "registration_date": "2026-12-01",
+    "city": "Karachi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-21",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-097",
+    "name": "Fatima Bashir",
+    "registration_date": "2026-12-01",
+    "city": "Islamabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-22",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-098",
+    "name": "Sana Butt",
+    "registration_date": "2026-12-01",
+    "city": "Rawalpindi",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-23",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-099",
+    "name": "Amna Hassan",
+    "registration_date": "2026-12-01",
+    "city": "Faisalabad",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-24",
+    "customer_status": "new"
+  },
+  {
+    "customer_id": "CUST-100",
+    "name": "Danish Khan",
+    "registration_date": "2026-12-01",
+    "city": "Lahore",
+    "total_orders": 1,
+    "favourite_category": "Naan",
+    "last_order_date": "2026-12-25",
+    "customer_status": "new"
+  }
+]
