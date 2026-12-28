@@ -6,6 +6,7 @@ import type {
   CampaignAssumptions,
   CompareCampaignsInput,
   CustomerSegmentName,
+  DatasetCoverage,
   DateRange,
   EvidenceReferences,
   SegmentCustomersInput,
@@ -13,6 +14,7 @@ import type {
   ValidateCampaignInput,
 } from "../types/agent.js";
 import { validateCampaignRules } from "../validation/validateData.js";
+import { calculateDatasetCoverage } from "../services/datasetCoverage.js";
 import {
   assertValidDateRange,
   assertValidIsoDate,
@@ -54,9 +56,12 @@ export interface ToolExecutionResult<T = unknown> {
 }
 
 export class ArgumentValidationError extends Error {
-  constructor(message: string) {
+  readonly details?: string[];
+
+  constructor(message: string, details?: string[]) {
     super(message);
     this.name = "ArgumentValidationError";
+    this.details = details;
   }
 }
 
@@ -121,10 +126,101 @@ function validateDateRangeValue(value: unknown, label: string): DateRange {
   return range;
 }
 
+function formatDateRange(range: DateRange): string {
+  return `${range.startDate} through ${range.endDate}`;
+}
+
+function requireUsableSalesCoverage(
+  coverage: DatasetCoverage,
+  field: string,
+  requestedKind: "period" | "reference date",
+  requestedValue: string
+): { earliestOrderDate: string; latestOrderDate: string } {
+  if (
+    !coverage.hasUsableSalesDateCoverage ||
+    coverage.earliestOrderDate === null ||
+    coverage.latestOrderDate === null
+  ) {
+    const requestedLabel =
+      requestedKind === "period" ? "Requested historical period" : "Requested reference date";
+    throw new ArgumentValidationError(
+      `${field}: ${requestedLabel} ${requestedValue} cannot be validated because usable sales-date coverage is unavailable (available coverage: UNAVAILABLE; the sales dataset has no orders).`,
+      [
+        `field: ${field}`,
+        `${requestedKind === "period" ? "requested period" : "requested reference date"}: ${requestedValue}`,
+        "available coverage: UNAVAILABLE",
+        "reason: usable sales-date coverage is unavailable because the sales dataset has no orders",
+      ]
+    );
+  }
+  return {
+    earliestOrderDate: coverage.earliestOrderDate,
+    latestOrderDate: coverage.latestOrderDate,
+  };
+}
+
+function validateDateRangeWithinSalesCoverage(
+  range: DateRange,
+  field: string,
+  coverage: DatasetCoverage
+): void {
+  const requestedPeriod = formatDateRange(range);
+  const coverageBounds = requireUsableSalesCoverage(
+    coverage,
+    field,
+    "period",
+    requestedPeriod
+  );
+  if (
+    range.startDate < coverageBounds.earliestOrderDate ||
+    range.endDate > coverageBounds.latestOrderDate
+  ) {
+    const availableCoverage = `${coverageBounds.earliestOrderDate} through ${coverageBounds.latestOrderDate}`;
+    throw new ArgumentValidationError(
+      `${field}: Requested historical period ${requestedPeriod} is outside available sales coverage ${availableCoverage}.`,
+      [
+        `field: ${field}`,
+        `requested period: ${requestedPeriod}`,
+        `available coverage: ${availableCoverage}`,
+        "reason: requested historical period is outside available sales coverage",
+      ]
+    );
+  }
+}
+
+function validateReferenceDateWithinSalesCoverage(
+  date: string,
+  field: string,
+  coverage: DatasetCoverage
+): void {
+  const coverageBounds = requireUsableSalesCoverage(
+    coverage,
+    field,
+    "reference date",
+    date
+  );
+  if (
+    date < coverageBounds.earliestOrderDate ||
+    date > coverageBounds.latestOrderDate
+  ) {
+    const availableCoverage = `${coverageBounds.earliestOrderDate} through ${coverageBounds.latestOrderDate}`;
+    throw new ArgumentValidationError(
+      `${field}: Requested reference date ${date} is outside available sales coverage ${availableCoverage}.`,
+      [
+        `field: ${field}`,
+        `requested reference date: ${date}`,
+        `available coverage: ${availableCoverage}`,
+        "reason: requested reference date is outside available sales coverage",
+      ]
+    );
+  }
+}
+
 function validateNestedAssumptions(
   value: unknown,
   menuMap: Map<string, MenuItem>,
-  label: string
+  label: string,
+  coverage: DatasetCoverage
 ): CampaignAssumptions {
   if (!isPlainObject(value)) {
     throw new ArgumentValidationError(`${label} must be an object`);
@@ -153,7 +249,13 @@ function validateNestedAssumptions(
     throw new ArgumentValidationError(`Invalid ${label}: ${errors.join("; ")}`);
   }
 
-  return value as unknown as CampaignAssumptions;
+  const assumptions = value as unknown as CampaignAssumptions;
+  validateReferenceDateWithinSalesCoverage(
+    assumptions.referenceDate,
+    `${label}.referenceDate`,
+    coverage
+  );
+  return assumptions;
 }
 
 function validateCampaignRulesArg(value: unknown, label: string): CampaignRules {
@@ -224,13 +326,18 @@ function validateCampaignRulesArg(value: unknown, label: string): CampaignRules 
   return rules;
 }
 
-function validateAnalyzeSalesArgs(args: unknown): AnalyzeSalesInput {
+function validateAnalyzeSalesArgs(
+  args: unknown,
+  coverage: DatasetCoverage
+): AnalyzeSalesInput {
   if (!isPlainObject(args)) {
     throw new ArgumentValidationError("analyzeSales arguments must be an object");
   }
   assertAllowedKeys(args, ["baselinePeriod", "currentPeriod", "dayType", "channel"], "analyzeSales");
   const baselinePeriod = validateDateRangeValue(args.baselinePeriod, "baselinePeriod");
   const currentPeriod = validateDateRangeValue(args.currentPeriod, "currentPeriod");
+  validateDateRangeWithinSalesCoverage(baselinePeriod, "baselinePeriod", coverage);
+  validateDateRangeWithinSalesCoverage(currentPeriod, "currentPeriod", coverage);
 
   if (args.dayType !== undefined && (typeof args.dayType !== "string" || !VALID_DAY_TYPES.has(args.dayType))) {
     throw new ArgumentValidationError(`Invalid dayType: "${String(args.dayType)}"`);
@@ -247,7 +354,10 @@ function validateAnalyzeSalesArgs(args: unknown): AnalyzeSalesInput {
   };
 }
 
-function validateSegmentCustomersArgs(args: unknown): SegmentCustomersInput {
+function validateSegmentCustomersArgs(
+  args: unknown,
+  coverage: DatasetCoverage
+): SegmentCustomersInput {
   if (!isPlainObject(args)) {
     throw new ArgumentValidationError("segmentCustomers arguments must be an object");
   }
@@ -264,6 +374,7 @@ function validateSegmentCustomersArgs(args: unknown): SegmentCustomersInput {
   } catch (err) {
     throw new ArgumentValidationError((err as Error).message);
   }
+  validateReferenceDateWithinSalesCoverage(args.referenceDate, "referenceDate", coverage);
 
   if (args.windowDays !== undefined) {
     if (
@@ -314,25 +425,57 @@ function validateAnalyzeCustomerArgs(args: unknown): AnalyzeCustomerInput {
   return { customerId: args.customerId };
 }
 
-function validateAnalyzeMenuPerformanceArgs(args: unknown): AnalyzeMenuPerformanceInput {
+function validateAnalyzeMenuPerformanceArgs(
+  args: unknown,
+  bundle: DatasetBundle,
+  coverage: DatasetCoverage
+): AnalyzeMenuPerformanceInput {
   if (args === undefined) return {};
   if (!isPlainObject(args)) {
     throw new ArgumentValidationError("analyzeMenuPerformance arguments must be an object");
   }
   assertAllowedKeys(args, ["dateRange", "category"], "analyzeMenuPerformance");
   const dateRange = args.dateRange !== undefined ? validateDateRangeValue(args.dateRange, "dateRange") : undefined;
-  if (args.category !== undefined && (typeof args.category !== "string" || args.category.trim().length === 0)) {
-    throw new ArgumentValidationError("category must be a non-empty string");
+  if (dateRange !== undefined) {
+    validateDateRangeWithinSalesCoverage(dateRange, "dateRange", coverage);
   }
+
+  let category: string | undefined;
+  if (args.category !== undefined) {
+    if (typeof args.category !== "string" || args.category.trim().length === 0) {
+      throw new ArgumentValidationError("category must be a non-empty string");
+    }
+    const requestedCategory = args.category;
+    const availableCategories = [...new Set(bundle.menu.map((item) => item.category))].sort();
+    const canonicalCategory = bundle.menu.find(
+      (item) => item.category.toLowerCase() === requestedCategory.toLowerCase()
+    )?.category;
+    if (canonicalCategory === undefined) {
+      const availableText = availableCategories.length > 0
+        ? availableCategories.join(", ")
+        : "none";
+      throw new ArgumentValidationError(
+        `category: Unknown menu category "${requestedCategory}". Available categories: ${availableText}.`,
+        [
+          "field: category",
+          `rejected category: ${requestedCategory}`,
+          `available categories: ${availableText}`,
+        ]
+      );
+    }
+    category = canonicalCategory;
+  }
+
   return {
     dateRange,
-    category: args.category as string | undefined,
+    category,
   };
 }
 
 function validateCompareCampaignsArgs(
   args: unknown,
-  bundle: DatasetBundle
+  bundle: DatasetBundle,
+  coverage: DatasetCoverage
 ): CompareCampaignsInput {
   if (!isPlainObject(args)) {
     throw new ArgumentValidationError("compareCampaigns arguments must be an object");
@@ -366,7 +509,8 @@ function validateCompareCampaignsArgs(
     const assumptions = validateNestedAssumptions(
       cand.assumptions,
       menuMap,
-      `candidates[${idx}].assumptions`
+      `candidates[${idx}].assumptions`,
+      coverage
     );
     candidates.push({
       campaignId: cand.campaignId,
@@ -380,7 +524,8 @@ function validateCompareCampaignsArgs(
 
 function validateValidateCampaignArgs(
   args: unknown,
-  bundle: DatasetBundle
+  bundle: DatasetBundle,
+  coverage: DatasetCoverage
 ): ValidateCampaignInput {
   if (!isPlainObject(args)) {
     throw new ArgumentValidationError("validateCampaign arguments must be an object");
@@ -400,7 +545,12 @@ function validateValidateCampaignArgs(
     throw new ArgumentValidationError(`Invalid targetSegment: "${String(args.targetSegment)}"`);
   }
   const menuMap = new Map(bundle.menu.map((m) => [m.item_id, m]));
-  const assumptions = validateNestedAssumptions(args.assumptions, menuMap, "assumptions");
+  const assumptions = validateNestedAssumptions(
+    args.assumptions,
+    menuMap,
+    "assumptions",
+    coverage
+  );
   const campaignRules = validateCampaignRulesArg(args.campaignRules, "campaignRules");
 
   if (args.previouslyApprovedDiscountSpendPkr !== undefined) {
@@ -439,7 +589,8 @@ const REGISTRY: ReadonlyArray<InternalToolEntry> = [
     description:
       "Compare completed revenue, cancelled orders, AOV, and channel breakdowns across two inclusive date ranges.",
     execute: (bundle, rawArgs) => {
-      const args = validateAnalyzeSalesArgs(rawArgs);
+      const coverage = calculateDatasetCoverage(bundle.sales);
+      const args = validateAnalyzeSalesArgs(rawArgs, coverage);
       const data = analyzeSales(bundle, args);
       return {
         data,
@@ -453,7 +604,8 @@ const REGISTRY: ReadonlyArray<InternalToolEntry> = [
     description:
       "Deterministically segment all customers from sales.json using an explicit referenceDate and documented precedence.",
     execute: (bundle, rawArgs) => {
-      const args = validateSegmentCustomersArgs(rawArgs);
+      const coverage = calculateDatasetCoverage(bundle.sales);
+      const args = validateSegmentCustomersArgs(rawArgs, coverage);
       const data = segmentCustomers(bundle, args);
       return {
         data,
@@ -485,7 +637,8 @@ const REGISTRY: ReadonlyArray<InternalToolEntry> = [
     description:
       "Analyze item-level and category-level units sold, gross revenue, food cost, contribution profit, and margin.",
     execute: (bundle, rawArgs) => {
-      const args = validateAnalyzeMenuPerformanceArgs(rawArgs);
+      const coverage = calculateDatasetCoverage(bundle.sales);
+      const args = validateAnalyzeMenuPerformanceArgs(rawArgs, bundle, coverage);
       const data = analyzeMenuPerformance(bundle, args);
       return {
         data,
@@ -499,7 +652,8 @@ const REGISTRY: ReadonlyArray<InternalToolEntry> = [
     description:
       "Deterministically simulate candidate marketing campaigns using actual menu prices, food costs, and explicit assumptions.",
     execute: (bundle, rawArgs) => {
-      const args = validateCompareCampaignsArgs(rawArgs, bundle);
+      const coverage = calculateDatasetCoverage(bundle.sales);
+      const args = validateCompareCampaignsArgs(rawArgs, bundle, coverage);
       const data = compareCampaigns(bundle, args);
       return {
         data,
@@ -513,7 +667,8 @@ const REGISTRY: ReadonlyArray<InternalToolEntry> = [
     description:
       "Independently recalculate campaign financials and enforce active CampaignRules and cumulative monthly budget.",
     execute: (bundle, rawArgs) => {
-      const args = validateValidateCampaignArgs(rawArgs, bundle);
+      const coverage = calculateDatasetCoverage(bundle.sales);
+      const args = validateValidateCampaignArgs(rawArgs, bundle, coverage);
       const data = validateCampaign(bundle, args);
       return {
         data,
@@ -591,6 +746,10 @@ export function executeRegisteredTool<T = unknown>(
     const message = normalizeError(err);
     const completedMs = Date.now();
     const code = err instanceof ArgumentValidationError ? "INVALID_ARGUMENTS" : "EXECUTION_ERROR";
+    const details =
+      err instanceof ArgumentValidationError && err.details
+        ? err.details.map((detail) => sanitizeErrorMessage(detail))
+        : undefined;
     const trace = tracer.record({
       toolName: entry.name,
       status: "error",
@@ -602,7 +761,11 @@ export function executeRegisteredTool<T = unknown>(
     });
     return {
       ok: false,
-      error: { code, message },
+      error: {
+        code,
+        message,
+        ...(details ? { details } : {}),
+      },
       evidence: {},
       trace,
     };

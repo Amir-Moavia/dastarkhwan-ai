@@ -9,8 +9,10 @@ import type {
   ValidateCampaignOutput,
 } from "../types/agent.js";
 import { executeRegisteredTool } from "../tools/registry.js";
+import { calculateDatasetCoverage } from "../services/datasetCoverage.js";
 import type { ToolExecutionTrace } from "./executionTrace.js";
 import { GeminiClientError, type GeminiClient } from "./geminiClient.js";
+import { buildSystemInstructionWithDatasetCoverage } from "./prompts.js";
 import { SessionStore, SessionStoreError } from "./sessionStore.js";
 import { formatToolResultForModel } from "./toolResultFormatter.js";
 
@@ -147,6 +149,11 @@ export async function runInvestigationTurn(
     );
   }
 
+  // Calculate once per request and reuse so every Gemini call in this
+  // investigation receives the same backend-authoritative coverage context.
+  const datasetCoverage = calculateDatasetCoverage(deps.bundle.sales);
+  const systemInstruction = buildSystemInstructionWithDatasetCoverage(datasetCoverage);
+
   // Work on a cloned history so failed/incomplete exchanges are never committed.
   const workingContents: Content[] = structuredClone(
     investigation.conversationHistory
@@ -165,6 +172,7 @@ export async function runInvestigationTurn(
   while (true) {
     const geminiResult = await deps.geminiClient.generateContent({
       contents: workingContents,
+      systemInstruction,
     });
 
     if (geminiResult.functionCalls.length === 0) {

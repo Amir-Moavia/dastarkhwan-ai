@@ -1,7 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { loadDatasets } from "../backend/dist/services/dataService.js";
+import { calculateDatasetCoverage } from "../backend/dist/services/datasetCoverage.js";
 import { runInvestigationTurn } from "../backend/dist/agent/orchestrator.js";
+import {
+  DASTARKHWAN_SYSTEM_PROMPT,
+  RUNTIME_DATASET_COVERAGE_HEADING,
+} from "../backend/dist/agent/prompts.js";
 import { SessionStore, SessionStoreError } from "../backend/dist/agent/sessionStore.js";
 import { GeminiClientError } from "../backend/dist/agent/geminiClient.js";
 
@@ -63,6 +68,157 @@ describe("Phase 2C Stage 3 — Agent Orchestrator", () => {
 
     const inv = store.requireInvestigation(res.sessionId, res.investigationId);
     assert.equal(inv.conversationHistory[1].parts[0].thoughtSignature, "sig_plain");
+  });
+
+  it("injects dataset coverage metadata and strengthened reasoning instructions into every Gemini call in a multi-call turn", async () => {
+    const store = new SessionStore();
+    const coverage = calculateDatasetCoverage(bundle.sales);
+    const modelCallContent = {
+      role: "model",
+      parts: [
+        {
+          functionCall: {
+            id: "cov_1",
+            name: "analyzeCustomer",
+            args: { customerId: "CUST-001" },
+          },
+          thoughtSignature: "sig_cov",
+        },
+      ],
+    };
+    const gemini = makeMockGemini([
+      {
+        candidateContent: modelCallContent,
+        text: undefined,
+        functionCalls: [modelCallContent.parts[0].functionCall],
+      },
+      {
+        candidateContent: { role: "model", parts: [{ text: "Customer reviewed." }] },
+        text: "Customer reviewed.",
+        functionCalls: [],
+      },
+    ]);
+
+    const res = await runInvestigationTurn(
+      { bundle, geminiClient: gemini, sessionStore: store },
+      { message: "Review CUST-001" }
+    );
+
+    assert.equal(res.toolCallsExecuted, 1);
+    assert.equal(gemini.calls.length, 2);
+
+    for (const call of gemini.calls) {
+      assert.equal(typeof call.systemInstruction, "string");
+      assert.ok(call.systemInstruction.includes(RUNTIME_DATASET_COVERAGE_HEADING));
+      assert.ok(
+        call.systemInstruction.includes(
+          `Available historical sales coverage: ${coverage.earliestOrderDate} through ${coverage.latestOrderDate}`
+        )
+      );
+      assert.ok(
+        call.systemInstruction.includes(
+          `Latest available transaction date: ${coverage.latestOrderDate}`
+        )
+      );
+      assert.ok(
+        call.systemInstruction.includes(`Total sales orders: ${coverage.totalOrderCount}`)
+      );
+      assert.ok(
+        call.systemInstruction.includes(
+          `Completed sales orders: ${coverage.completedOrderCount}`
+        )
+      );
+      assert.ok(
+        call.systemInstruction.includes(
+          `Cancelled sales orders: ${coverage.cancelledOrderCount}`
+        )
+      );
+      assert.ok(call.systemInstruction.includes(DASTARKHWAN_SYSTEM_PROMPT));
+      assert.match(
+        call.systemInstruction,
+        /Never interpret an out-of-coverage date error as zero sales/i
+      );
+      assert.match(
+        call.systemInstruction,
+        /latest 28-day (?:window|period)[^\n]*within the available historical coverage boundaries/i
+      );
+      assert.match(call.systemInstruction, /Evidence Reconciliation/);
+      assert.match(call.systemInstruction, /Required Investigation Answer Structure/);
+    }
+    assert.equal(gemini.calls[0].systemInstruction, gemini.calls[1].systemInstruction);
+  });
+
+  it("injects coverage calculated from the request bundle and handles empty sales safely", async () => {
+    const alternateBundle = {
+      ...bundle,
+      sales: [
+        {
+          order_id: "ALT-1",
+          customer_id: "CUST-001",
+          order_date: "2031-01-17",
+          items: [{ item_id: "ITEM-007", quantity: 1, unit_price_pkr: 500 }],
+          channel: "dine_in",
+          order_status: "completed",
+          total_amount_pkr: 500,
+        },
+        {
+          order_id: "ALT-2",
+          customer_id: "CUST-001",
+          order_date: "2031-04-09",
+          items: [{ item_id: "ITEM-007", quantity: 1, unit_price_pkr: 500 }],
+          channel: "takeaway",
+          order_status: "cancelled",
+          total_amount_pkr: 500,
+        },
+      ],
+    };
+    const alternateGemini = makeMockGemini([
+      {
+        candidateContent: { role: "model", parts: [{ text: "Alternate bundle ready." }] },
+        text: "Alternate bundle ready.",
+        functionCalls: [],
+      },
+    ]);
+
+    await runInvestigationTurn(
+      { bundle: alternateBundle, geminiClient: alternateGemini, sessionStore: new SessionStore() },
+      { message: "Check alternate coverage" }
+    );
+
+    const alternateSystemInstruction = alternateGemini.calls[0].systemInstruction;
+    assert.ok(alternateSystemInstruction.includes(RUNTIME_DATASET_COVERAGE_HEADING));
+    assert.match(
+      alternateSystemInstruction,
+      /Available historical sales coverage: 2031-01-17 through 2031-04-09/
+    );
+    assert.match(alternateSystemInstruction, /Total sales orders: 2/);
+    assert.match(alternateSystemInstruction, /Completed sales orders: 1/);
+    assert.match(alternateSystemInstruction, /Cancelled sales orders: 1/);
+
+    const emptyGemini = makeMockGemini([
+      {
+        candidateContent: { role: "model", parts: [{ text: "No sales data." }] },
+        text: "No sales data.",
+        functionCalls: [],
+      },
+    ]);
+
+    await runInvestigationTurn(
+      {
+        bundle: { ...bundle, sales: [] },
+        geminiClient: emptyGemini,
+        sessionStore: new SessionStore(),
+      },
+      { message: "Check empty coverage" }
+    );
+
+    const emptySystemInstruction = emptyGemini.calls[0].systemInstruction;
+    assert.ok(emptySystemInstruction.includes(RUNTIME_DATASET_COVERAGE_HEADING));
+    assert.match(emptySystemInstruction, /Coverage status: UNAVAILABLE/);
+    assert.match(emptySystemInstruction, /Available historical sales coverage: UNAVAILABLE/);
+    assert.match(emptySystemInstruction, /Total sales orders: 0/);
+    assert.match(emptySystemInstruction, /Completed sales orders: 0/);
+    assert.match(emptySystemInstruction, /Cancelled sales orders: 0/);
   });
 
   it("executes single and multiple tool calls, preserves candidateContent, matches IDs, and bounds results", async () => {

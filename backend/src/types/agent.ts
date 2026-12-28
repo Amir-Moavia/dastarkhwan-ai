@@ -17,6 +17,15 @@ export interface DateRange {
   endDate: string; // YYYY-MM-DD (inclusive)
 }
 
+export interface DatasetCoverage {
+  hasUsableSalesDateCoverage: boolean;
+  earliestOrderDate: string | null;
+  latestOrderDate: string | null;
+  totalOrderCount: number;
+  completedOrderCount: number;
+  cancelledOrderCount: number;
+}
+
 export interface EvidenceReferences {
   orderIds?: string[];
   customerIds?: string[];
