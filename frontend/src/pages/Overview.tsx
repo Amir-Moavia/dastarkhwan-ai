@@ -1,9 +1,9 @@
-import type { DashboardData } from "../types";
+import type { Customer, MenuItem, SaleOrder } from "../types";
 import { formatChannel, formatPkr } from "../utils/format";
 import { MetricCard } from "../components/ui/MetricCard";
 
 interface OverviewProps {
-  data: DashboardData;
+  data: { customers: Customer[]; menu: MenuItem[]; sales: SaleOrder[] };
 }
 
 export function Overview({ data }: OverviewProps) {

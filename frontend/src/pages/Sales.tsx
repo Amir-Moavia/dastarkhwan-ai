@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { AgentQueryResponse, DashboardData } from "../types";
+import type { AgentQueryResponse, SaleOrder } from "../types";
 import { postAgentQuery } from "../services/api";
 import { formatChannel, formatPct, formatPkr, isWeekendDate } from "../utils/format";
 import { MetricCard } from "../components/ui/MetricCard";
 import { AgentInsightPanel } from "../components/ui/AgentInsightPanel";
 
 interface SalesProps {
-  data: DashboardData;
+  data: { sales: SaleOrder[] };
 }
 
 type DayFilter = "all" | "weekend" | "weekday";

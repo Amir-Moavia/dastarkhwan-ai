@@ -8,7 +8,7 @@ import {
   RUNTIME_DATASET_COVERAGE_HEADING,
 } from "../backend/dist/agent/prompts.js";
 import { SessionStore, SessionStoreError } from "../backend/dist/agent/sessionStore.js";
-import { GeminiClientError } from "../backend/dist/agent/geminiClient.js";
+import { GeminiClientError, GoogleGeminiClient } from "../backend/dist/agent/geminiClient.js";
 import { executeRegisteredTool } from "../backend/dist/tools/registry.js";
 
 const bundle = loadDatasets();
@@ -45,6 +45,54 @@ const validAssumptions = {
 };
 
 describe("Phase 2C Stage 3 — Agent Orchestrator", () => {
+  it("a provider 503 retry does not replay validation, spend tool budget, or duplicate proposal creation", async () => {
+    const store = new SessionStore();
+    const client = new GoogleGeminiClient({
+      apiKey: "test-key-not-used-for-network",
+      retryBaseDelayMs: 1,
+      random: () => 0,
+    });
+    let providerCalls = 0;
+    client.sdk.models.generateContent = async () => {
+      providerCalls += 1;
+      if (providerCalls === 1) {
+        throw Object.assign(new Error("UNAVAILABLE"), { status: 503 });
+      }
+      if (providerCalls === 2) {
+        return {
+          candidates: [{
+            content: {
+              role: "model",
+              parts: [{ functionCall: {
+                id: "validate-once",
+                name: "validateCampaign",
+                args: {
+                  campaignId: "CAMP-RETRY-ONCE",
+                  targetSegment: "recently_inactive_high_ticket",
+                  assumptions: { ...validAssumptions, discountPct: 5 },
+                },
+              } }],
+            },
+          }],
+        };
+      }
+      return {
+        candidates: [{ content: { role: "model", parts: [{ text: "Validated once." }] } }],
+        text: "Validated once.",
+      };
+    };
+
+    const result = await runInvestigationTurn(
+      { bundle, geminiClient: client, sessionStore: store },
+      { message: "Validate this campaign" }
+    );
+
+    assert.equal(providerCalls, 3); // 503 + successful tool-call response + final answer
+    assert.equal(result.toolCallsExecuted, 1);
+    assert.equal(result.proposal?.status, "PENDING_APPROVAL");
+    assert.equal(store.requireSession(result.sessionId).proposals.size, 1);
+  });
+
   it("handles plain-text Gemini response with no tool calls and reports session budget scope", async () => {
     const store = new SessionStore();
     const candidateContent = {
@@ -585,6 +633,82 @@ function finalGeminiResponse(text = "Done.") {
 }
 
 describe("Stage 4C.1 structured campaign comparisons", () => {
+  it("logs separate sanitized calls by Gemini generation and correlates executions to traces", async () => {
+    const store = new SessionStore();
+    const callA = { id: "call-a", name: "analyzeSales", args: { customerId: "CUST-SENSITIVE", dayType: "all" } };
+    const callB = { id: "call-b", name: "analyzeSales", args: { email: "private@example.test", dayType: "all" } };
+    const callC = { id: "call-c", name: "segmentCustomers", args: { referenceDate: "2026-12-25" } };
+    const gemini = makeMockGemini([
+      {
+        candidateContent: { role: "model", parts: [callA, callB].map((call) => ({ functionCall: call })) },
+        functionCalls: [callA, callB],
+      },
+      {
+        candidateContent: { role: "model", parts: [{ functionCall: callC }] },
+        functionCalls: [callC],
+      },
+      finalGeminiResponse(),
+    ]);
+    const logLines = [];
+    const originalInfo = console.info;
+    console.info = (line) => logLines.push(line);
+    try {
+      await runInvestigationTurn({
+        bundle,
+        geminiClient: gemini,
+        sessionStore: store,
+        executeTool: mockedToolExecutor([
+          { ok: true, data: {}, evidence: {} },
+          { ok: false, error: new Error("mock error"), evidence: {} },
+          { ok: true, data: {}, evidence: {} },
+        ]),
+      }, { message: "Run safe analysis" });
+    } finally {
+      console.info = originalInfo;
+    }
+
+    const events = logLines.map((line) => JSON.parse(line));
+    const generations = events.filter((event) => event.event === "generation");
+    const calls = events.filter((event) => event.event === "function_call");
+    const executions = events.filter((event) => event.event === "tool_execution");
+    assert.deepEqual(generations.map(({ generation, functionCallCount }) => [generation, functionCallCount]), [[1, 2], [2, 1], [3, 0]]);
+    assert.deepEqual(calls.map(({ generation, functionName, functionCallId }) => [generation, functionName, functionCallId]), [
+      [1, "analyzeSales", "call-a"],
+      [1, "analyzeSales", "call-b"],
+      [2, "segmentCustomers", "call-c"],
+    ]);
+    assert.deepEqual(executions.map(({ generation, functionCallId, traceId, outcome }) => [generation, functionCallId, traceId, outcome]), [
+      [1, "call-a", "mock-trace-1", "success"],
+      [1, "call-b", "mock-trace-2", "failure"],
+      [2, "call-c", "mock-trace-3", "success"],
+    ]);
+    assert.ok(events.every((event) => event.turnId === generations[0].turnId));
+    assert.ok(!JSON.stringify(events).includes("CUST-SENSITIVE"));
+    assert.ok(!JSON.stringify(events).includes("private@example.test"));
+  });
+
+  it("logs a missing function-call ID as null before rejecting the malformed call", async () => {
+    const store = new SessionStore();
+    const gemini = makeMockGemini([{
+      candidateContent: { role: "model", parts: [{ functionCall: { name: "analyzeSales", args: {} } }] },
+      functionCalls: [{ name: "analyzeSales", args: {} }],
+    }]);
+    const logLines = [];
+    const originalInfo = console.info;
+    console.info = (line) => logLines.push(line);
+    try {
+      await assert.rejects(
+        runInvestigationTurn({ bundle, geminiClient: gemini, sessionStore: store }, { message: "Analyze" }),
+        (error) => error.code === "GEMINI_MALFORMED_FUNCTION_CALL"
+      );
+    } finally {
+      console.info = originalInfo;
+    }
+    const callEvent = logLines.map((line) => JSON.parse(line)).find((event) => event.event === "function_call");
+    assert.equal(callEvent.functionCallId, null);
+    assert.equal(callEvent.functionName, "analyzeSales");
+  });
+
   it("returns one complete successful comparison and preserves session/investigation IDs", async () => {
     const store = new SessionStore();
     const comparison = mockComparison("one");
@@ -609,10 +733,12 @@ describe("Stage 4C.1 structured campaign comparisons", () => {
     const batch = {
       candidateContent: { role: "model", parts: [{ functionCall: { id: "cmp-a", name: "compareCampaigns", args: {} } }, { functionCall: { id: "cmp-b", name: "compareCampaigns", args: {} } }] },
       functionCalls: [
-        { id: "cmp-a", name: "compareCampaigns", args: {} },
-        { id: "cmp-b", name: "compareCampaigns", args: {} },
+        { id: "cmp-a", name: "compareCampaigns", args: { candidateSet: "first" } },
+        { id: "cmp-b", name: "compareCampaigns", args: { candidateSet: "second" } },
       ],
     };
+    batch.candidateContent.parts[0].functionCall.args = { candidateSet: "first" };
+    batch.candidateContent.parts[1].functionCall.args = { candidateSet: "second" };
     const response = await runInvestigationTurn({
       bundle,
       geminiClient: makeMockGemini([batch, finalGeminiResponse()]),
@@ -675,6 +801,57 @@ describe("Stage 4C.1 structured campaign comparisons", () => {
     assert.equal(response.proposal.campaignId, validation.campaignId);
   });
 
+  it("keeps comparison and validated proposal schedules as distinct snapshots", async () => {
+    const store = new SessionStore();
+    const comparison = mockComparison("schedule-snapshot");
+    const comparisonDays = ["Friday", "Saturday", "Sunday"];
+    const validatedDays = ["Saturday", "Sunday"];
+    comparison.simulations[0].assumptions = { ...validAssumptions, scheduledDays: comparisonDays };
+    const validation = {
+      campaignId: "schedule-snapshot-a",
+      valid: true,
+      eligibleCustomerCountSource: "verified_segment",
+      checks: [],
+      violations: [],
+      recalculatedFinancials: mockFinancials,
+      assumptionsUsed: { ...validAssumptions, scheduledDays: validatedDays },
+      remainingBudgetBeforePkr: 150000,
+      remainingBudgetAfterPkr: 149100,
+      evidence: { itemIds: ["ITEM-007"] },
+    };
+    const batch = {
+      candidateContent: { role: "model", parts: [
+        { functionCall: { id: "cmp-schedule", name: "compareCampaigns", args: {} } },
+        { functionCall: { id: "val-schedule", name: "validateCampaign", args: {} } },
+      ] },
+      functionCalls: [
+        { id: "cmp-schedule", name: "compareCampaigns", args: {} },
+        { id: "val-schedule", name: "validateCampaign", args: {
+          campaignId: validation.campaignId,
+          assumptions: validation.assumptionsUsed,
+        } },
+      ],
+    };
+
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([batch, finalGeminiResponse("Proposal available.")]),
+      sessionStore: store,
+      executeTool: mockedToolExecutor([
+        { ok: true, data: comparison, evidence: comparison.evidence },
+        { ok: true, data: validation, evidence: validation.evidence },
+      ]),
+      now: () => 1_800_000_000_000,
+    }, { message: "Compare the schedule and validate the revised candidate" });
+
+    assert.deepEqual(response.campaignComparisons[0].simulations[0].assumptions.scheduledDays, comparisonDays);
+    assert.deepEqual(response.proposal.assumptions.scheduledDays, validatedDays);
+    assert.deepEqual(response.proposal.validation.assumptionsUsed.scheduledDays, validatedDays);
+    assert.equal(response.proposal.campaignId, validation.campaignId);
+    assert.equal(response.proposal.status, "PENDING_APPROVAL");
+    assert.equal(response.proposal.executed, false);
+  });
+
   it("preserves collected comparisons in deterministic eight-call limit responses", async () => {
     const store = new SessionStore();
     const first = mockComparison("limit-first");
@@ -682,7 +859,9 @@ describe("Stage 4C.1 structured campaign comparisons", () => {
     const calls = Array.from({ length: 8 }, (_, index) => ({
       id: `limit-${index}`,
       name: index === 1 || index === 6 ? "compareCampaigns" : "analyzeCustomer",
-      args: {},
+      args: index === 1 || index === 6
+        ? { candidateSet: `set-${index}` }
+        : { customerId: `CUST-${index}` },
     }));
     const batch = {
       candidateContent: { role: "model", parts: calls.map((functionCall) => ({ functionCall })) },
@@ -729,6 +908,219 @@ describe("Stage 4C.1 structured campaign comparisons", () => {
     assert.deepEqual(secondTurn.campaignComparisons, []);
     assert.equal(secondTurn.sessionId, firstTurn.sessionId);
     assert.equal(secondTurn.investigationId, firstTurn.investigationId);
+  });
+});
+
+describe("Stage 6C.3 within-turn duplicate read-only tool suppression", () => {
+  function toolBatch(calls) {
+    return {
+      candidateContent: { role: "model", parts: calls.map((call) => ({ functionCall: call })) },
+      functionCalls: calls,
+    };
+  }
+
+  function readResult(data = {}) {
+    return { ok: true, data, evidence: { itemIds: ["ITEM-007"] } };
+  }
+
+  it("suppresses identical calls across generations and responds with each current call ID", async () => {
+    const store = new SessionStore();
+    const first = { id: "sales-first", name: "analyzeSales", args: { dayType: "weekend" } };
+    const second = { id: "sales-second", name: "analyzeSales", args: { dayType: "weekend" } };
+    let executions = 0;
+    const gemini = makeMockGemini([toolBatch([first]), toolBatch([second]), finalGeminiResponse()]);
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: gemini,
+      sessionStore: store,
+      executeTool: (...args) => {
+        executions += 1;
+        return mockedToolExecutor([readResult({ baseline: { dateRange: { startDate: "2026-10-31", endDate: "2026-11-27" } } })])(...args);
+      },
+    }, { message: "Analyze weekend sales" });
+
+    assert.equal(executions, 1);
+    assert.equal(response.toolCallsExecuted, 2);
+    assert.equal(response.salesAnalyses.length, 1);
+    assert.equal(response.traces[1].resultSummary.includes("reused without executing"), true);
+    const responseParts = gemini.calls[1].contents.at(-1).parts;
+    assert.deepEqual(responseParts.map((part) => part.functionResponse.id), ["sales-first"]);
+    assert.deepEqual(gemini.calls[2].contents.at(-1).parts.map((part) => part.functionResponse.id), ["sales-second"]);
+  });
+
+  it("suppresses identical calls within one generation and returns unique structured comparisons", async () => {
+    const store = new SessionStore();
+    const comparison = mockComparison("cached");
+    const calls = [
+      { id: "cmp-original", name: "compareCampaigns", args: { candidates: [{ campaignId: "A" }] } },
+      { id: "cmp-duplicate", name: "compareCampaigns", args: { candidates: [{ campaignId: "A" }] } },
+    ];
+    let executions = 0;
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([toolBatch(calls), finalGeminiResponse()]),
+      sessionStore: store,
+      executeTool: (...args) => {
+        executions += 1;
+        return mockedToolExecutor([readResult(comparison)])(...args);
+      },
+    }, { message: "Compare campaign candidates" });
+
+    assert.equal(executions, 1);
+    assert.equal(response.toolCallsExecuted, 2);
+    assert.deepEqual(response.campaignComparisons, [comparison]);
+    assert.match(response.traces[1].resultSummary, /suppressed.*reused without executing/i);
+  });
+
+  it("canonicalizes object key order but keeps values, array order, and tool names distinct", async () => {
+    const calls = [
+      { id: "same-a", name: "analyzeCustomer", args: { customerId: "CUST-001", options: { a: 1, b: 2 } } },
+      { id: "same-b", name: "analyzeCustomer", args: { options: { b: 2, a: 1 }, customerId: "CUST-001" } },
+      { id: "different-value", name: "analyzeCustomer", args: { customerId: "CUST-002", options: { a: 1, b: 2 } } },
+      { id: "array-one", name: "compareCampaigns", args: { candidates: ["A", "B"] } },
+      { id: "array-two", name: "compareCampaigns", args: { candidates: ["B", "A"] } },
+      { id: "different-tool", name: "segmentCustomers", args: { customerId: "CUST-001", options: { a: 1, b: 2 } } },
+    ];
+    let executions = 0;
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([toolBatch(calls), finalGeminiResponse()]),
+      sessionStore: new SessionStore(),
+      executeTool: (...args) => {
+        executions += 1;
+        return mockedToolExecutor(calls.map(() => readResult()))(...args);
+      },
+    }, { message: "Review data" });
+    assert.equal(executions, 5);
+    assert.equal(response.toolCallsExecuted, 6);
+    assert.equal(response.traces.filter((trace) => trace.resultSummary?.includes("suppressed")).length, 1);
+  });
+
+  it("does not cache failed read-only executions", async () => {
+    const call = (id) => ({ id, name: "segmentCustomers", args: { referenceDate: "2026-12-25" } });
+    let executions = 0;
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([toolBatch([call("fail-one")]), toolBatch([call("fail-two")]), finalGeminiResponse()]),
+      sessionStore: new SessionStore(),
+      executeTool: (...args) => {
+        executions += 1;
+        const outcomes = [
+          { ok: false, error: new Error("first failure"), evidence: {} },
+          { ok: false, error: new Error("second failure"), evidence: {} },
+        ];
+        return mockedToolExecutor(outcomes)(...args);
+      },
+    }, { message: "Segment customers" });
+    assert.equal(executions, 2);
+    assert.equal(response.toolCallsExecuted, 2);
+    assert.equal(response.traces.some((trace) => trace.resultSummary?.includes("suppressed")), false);
+  });
+
+  it("charges suppressed calls to the budget and preserves the eight-call cutoff", async () => {
+    const calls = Array.from({ length: 8 }, (_, index) => ({
+      id: `budget-${index}`,
+      name: "analyzeSales",
+      args: { dayType: "all" },
+    }));
+    let executions = 0;
+    const gemini = makeMockGemini([toolBatch(calls)]);
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: gemini,
+      sessionStore: new SessionStore(),
+      executeTool: (...args) => {
+        executions += 1;
+        return mockedToolExecutor([readResult({ baseline: { dateRange: { startDate: "2026-10-31", endDate: "2026-11-27" } } })])(...args);
+      },
+    }, { message: "Analyze sales" });
+    assert.equal(executions, 1);
+    assert.equal(response.toolCallsExecuted, 8);
+    assert.equal(response.status, "tool_limit_reached");
+    assert.equal(response.traces.length, 8);
+    assert.equal(response.salesAnalyses.length, 1);
+    assert.equal(gemini.calls.length, 1);
+  });
+
+  it("isolates successful cache entries across query turns", async () => {
+    const store = new SessionStore();
+    let executions = 0;
+    const executeTool = (...args) => {
+      executions += 1;
+      return mockedToolExecutor([readResult()])(...args);
+    };
+    const gemini = makeMockGemini([
+      toolBatch([{ id: "turn-one", name: "analyzeSales", args: { dayType: "all" } }]),
+      finalGeminiResponse(),
+      toolBatch([{ id: "turn-two", name: "analyzeSales", args: { dayType: "all" } }]),
+      finalGeminiResponse(),
+    ]);
+    const first = await runInvestigationTurn({ bundle, geminiClient: gemini, sessionStore: store, executeTool }, { message: "Analyze sales" });
+    await runInvestigationTurn({ bundle, geminiClient: gemini, sessionStore: store, executeTool }, {
+      sessionId: first.sessionId,
+      investigationId: first.investigationId,
+      message: "Analyze sales again",
+    });
+    assert.equal(executions, 2);
+  });
+
+  it("logs raw and backend-normalized analyzeSales arguments separately", async () => {
+    const rawArgs = {
+      baselinePeriod: { startDate: "2026-10-31", endDate: "2026-12-25" },
+      currentPeriod: { startDate: "2026-10-31", endDate: "2026-12-25" },
+    };
+    const call = { id: "date-call", name: "analyzeSales", args: rawArgs };
+    const logLines = [];
+    const originalInfo = console.info;
+    console.info = (line) => logLines.push(line);
+    try {
+      await runInvestigationTurn({
+        bundle,
+        geminiClient: makeMockGemini([toolBatch([call]), finalGeminiResponse()]),
+        sessionStore: new SessionStore(),
+        executeTool: executeRegisteredTool,
+      }, { message: "Show total completed sales revenue." });
+    } finally {
+      console.info = originalInfo;
+    }
+    const events = logLines.map((line) => JSON.parse(line));
+    const raw = events.find((event) => event.event === "function_call");
+    const effective = events.find((event) => event.event === "effective_arguments");
+    assert.deepEqual(raw.arguments, rawArgs);
+    assert.deepEqual(effective.arguments.baselinePeriod, { startDate: "2026-10-31", endDate: "2026-11-27" });
+    assert.deepEqual(effective.arguments.currentPeriod, { startDate: "2026-11-28", endDate: "2026-12-25" });
+  });
+
+  it("never suppresses validateCampaign and preserves proposal invalidation behavior", async () => {
+    const store = new SessionStore();
+    const calls = ["validation-one", "validation-two"].map((id) => ({
+      id,
+      name: "validateCampaign",
+      args: { campaignId: "CAMP-REPEAT", targetSegment: "frequent", assumptions: validAssumptions },
+    }));
+    const validation = {
+      valid: true,
+      campaignId: "CAMP-REPEAT",
+      recalculatedFinancials: {},
+      assumptionsUsed: validAssumptions,
+    };
+    let executions = 0;
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([toolBatch(calls), finalGeminiResponse()]),
+      sessionStore: store,
+      executeTool: (...args) => {
+        executions += 1;
+        return mockedToolExecutor([{ ok: true, data: validation, evidence: {} }, { ok: true, data: validation, evidence: {} }])(...args);
+      },
+    }, { message: "Validate this campaign" });
+    const proposals = [...store.requireSession(response.sessionId).proposals.values()];
+    assert.equal(executions, 2);
+    assert.equal(response.toolCallsExecuted, 2);
+    assert.equal(proposals.length, 2);
+    assert.equal(proposals.filter((proposal) => proposal.status === "INVALIDATED").length, 1);
+    assert.equal(proposals.filter((proposal) => proposal.status === "PENDING_APPROVAL").length, 1);
+    assert.equal(response.traces.some((trace) => trace.resultSummary?.includes("suppressed")), false);
   });
 });
 
@@ -873,14 +1265,14 @@ describe("Stage 4C.6 backend-controlled sales analysis", () => {
     const second = makeAnalysis("second", 200);
     const batch = {
       candidateContent: { role: "model", parts: [
-        { functionCall: { id: "sales-a", name: "analyzeSales", args: {} } },
-        { functionCall: { id: "sales-b", name: "analyzeSales", args: {} } },
-        { functionCall: { id: "sales-fail", name: "analyzeSales", args: {} } },
+        { functionCall: { id: "sales-a", name: "analyzeSales", args: { dayType: "all" } } },
+        { functionCall: { id: "sales-b", name: "analyzeSales", args: { dayType: "weekend" } } },
+        { functionCall: { id: "sales-fail", name: "analyzeSales", args: { channel: "delivery" } } },
       ] },
       functionCalls: [
-        { id: "sales-a", name: "analyzeSales", args: {} },
-        { id: "sales-b", name: "analyzeSales", args: {} },
-        { id: "sales-fail", name: "analyzeSales", args: {} },
+        { id: "sales-a", name: "analyzeSales", args: { dayType: "all" } },
+        { id: "sales-b", name: "analyzeSales", args: { dayType: "weekend" } },
+        { id: "sales-fail", name: "analyzeSales", args: { channel: "delivery" } },
       ],
     };
     const gemini = makeMockGemini([batch, finalGeminiResponse()]);

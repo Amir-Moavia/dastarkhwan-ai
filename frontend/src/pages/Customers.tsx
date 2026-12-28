@@ -3,7 +3,8 @@ import {
   SEGMENT_LABELS,
   type AgentQueryResponse,
   type CustomerSegmentName,
-  type DashboardData,
+  type Customer,
+  type SaleOrder,
 } from "../types";
 import { postAgentQuery } from "../services/api";
 import { formatChannel, formatPkr } from "../utils/format";
@@ -11,7 +12,7 @@ import { MetricCard } from "../components/ui/MetricCard";
 import { AgentInsightPanel } from "../components/ui/AgentInsightPanel";
 
 interface CustomersProps {
-  data: DashboardData;
+  data: { customers: Customer[]; sales: SaleOrder[] };
 }
 
 const BACKEND_SEGMENTS: CustomerSegmentName[] = [

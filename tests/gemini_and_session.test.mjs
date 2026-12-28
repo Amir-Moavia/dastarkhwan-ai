@@ -65,6 +65,88 @@ function makeProposal(proposalId, investigationId, status) {
 }
 
 describe("Phase 2C Stage 2 — GeminiClient", () => {
+  function makeClientWithSdkResponses(responses, options = {}) {
+    const client = new GoogleGeminiClient({
+      apiKey: "test-key-not-used-for-network",
+      retryBaseDelayMs: 1,
+      random: () => 0,
+      ...options,
+    });
+    let index = 0;
+    client.sdk.models.generateContent = async () => {
+      const response = responses[index++];
+      if (typeof response === "function") return response();
+      if (response instanceof Error) throw response;
+      return response;
+    };
+    return { client, get requestCount() { return index; } };
+  }
+
+  const successfulResponse = {
+    candidates: [{ content: { role: "model", parts: [{ text: "ready" }] } }],
+    text: "ready",
+  };
+
+  it("makes exactly one provider request when the first attempt succeeds", async () => {
+    const mock = makeClientWithSdkResponses([successfulResponse]);
+    const result = await mock.client.generateContent({ contents: [] });
+    assert.equal(result.text, "ready");
+    assert.equal(mock.requestCount, 1);
+  });
+
+  it("retries one 503 and succeeds on the second provider request", async () => {
+    const mock = makeClientWithSdkResponses([
+      Object.assign(new Error("UNAVAILABLE"), { status: 503 }),
+      successfulResponse,
+    ]);
+    const result = await mock.client.generateContent({ contents: [] });
+    assert.equal(result.text, "ready");
+    assert.equal(mock.requestCount, 2);
+  });
+
+  it("stops after three total attempts when 503 persists", async () => {
+    const unavailable = () => Object.assign(new Error("UNAVAILABLE"), { status: 503 });
+    const mock = makeClientWithSdkResponses([unavailable(), unavailable(), unavailable(), successfulResponse]);
+    await assert.rejects(
+      mock.client.generateContent({ contents: [] }),
+      (err) => err instanceof GeminiClientError && err.code === "GEMINI_API_ERROR"
+    );
+    assert.equal(mock.requestCount, 3);
+  });
+
+  it("does not retry non-503 provider errors", async () => {
+    const mock = makeClientWithSdkResponses([
+      Object.assign(new Error("Bad request"), { status: 400 }),
+      successfulResponse,
+    ]);
+    await assert.rejects(mock.client.generateContent({ contents: [] }));
+    assert.equal(mock.requestCount, 1);
+  });
+
+  it("uses one overall timeout across attempts and stops during backoff", async () => {
+    const mock = makeClientWithSdkResponses(
+      [Object.assign(new Error("UNAVAILABLE"), { status: 503 }), successfulResponse],
+      { timeoutMs: 20, retryBaseDelayMs: 100 }
+    );
+    await assert.rejects(
+      mock.client.generateContent({ contents: [] }),
+      (err) => err instanceof GeminiClientError && err.code === "GEMINI_TIMEOUT"
+    );
+    assert.equal(mock.requestCount, 1);
+  });
+
+  it("does not continue retrying after the caller aborts during backoff", async () => {
+    const mock = makeClientWithSdkResponses(
+      [Object.assign(new Error("UNAVAILABLE"), { status: 503 }), successfulResponse],
+      { timeoutMs: 1000, retryBaseDelayMs: 100 }
+    );
+    const abortController = new AbortController();
+    const pending = mock.client.generateContent({ contents: [], signal: abortController.signal });
+    setTimeout(() => abortController.abort(), 10);
+    await assert.rejects(pending, (err) => err instanceof GeminiClientError && err.code === "GEMINI_TIMEOUT");
+    assert.equal(mock.requestCount, 1);
+  });
+
   it("throws GEMINI_NOT_CONFIGURED (503) when GEMINI_API_KEY is missing", async () => {
     const client = new GoogleGeminiClient({ apiKey: "" });
     await assert.rejects(

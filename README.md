@@ -1,44 +1,220 @@
 # Dastarkhwan AI
 
-AI-powered Restaurant Growth Agent for **BuildSprint 2026**.
+**Restaurant intelligence and campaign decision support for Pakistani restaurants.**
 
-Dastarkhwan AI analyzes synthetic Pakistani restaurant sales data, segments customers, diagnoses genuine causes behind sales changes, compares marketing campaigns using deterministic PKR financial calculations, enforces merchant constraints, and recommends evidence-backed campaigns with human-in-the-loop merchant approval.
+Dastarkhwan AI brings sales investigation, customer segmentation, menu performance, and campaign planning into one workspace. Gemini helps explain findings from deterministic backend tools; the backend remains authoritative for business metrics, financial calculations, and campaign validation. Merchants retain control of proposal decisions.
 
-> **Safety Notice:** This application uses synthetic datasets only and never sends real marketing messages or contacts real customers.
+> **Demonstration scope:** This repository uses synthetic restaurant datasets. Campaign approval records a merchant decision only; the application does not send or execute campaigns.
 
-## Project Structure
+## The problem
+
+Restaurant decisions often require information spread across sales, customer, menu, and promotion data. A sales change needs to be examined in the right period and order scope. Menu profitability needs to account for food cost. A promotion needs to be evaluated against explicit assumptions and merchant constraints—not treated as a guaranteed outcome.
+
+## What the project does
+
+Dastarkhwan AI combines deterministic analysis with a conversational investigation workflow. It presents structured results alongside an AI-generated explanation, so operators can inspect the evidence and the assumptions behind a recommendation.
+
+### Core capabilities
+
+- **Sales investigation** — Compare completed revenue, order counts, average order value, cancellations, and channel-level results across supported date ranges.
+- **Customer segmentation** — Summarize customer groups using transaction-derived activity and spend measures.
+- **Menu performance** — Review item and category units sold, gross revenue, food cost, contribution profit, and contribution margin.
+- **Campaign comparison and simulation** — Compare candidate scenarios using explicit eligibility, redemption, discount, channel, schedule, and basket assumptions.
+- **Campaign constraint validation** — Validate a candidate against session rules such as budget, discount, margin, channel, and excluded weekdays.
+- **Merchant decision workflow** — Review proposals and record an explicit approval or rejection. Approval does not launch or send a campaign.
+- **Evidence-backed AI interpretation** — Gemini explains tool results. Structured backend results remain separately available in the investigation conversation.
+
+## How it works
 
 ```text
-dastarkhwan-ai/
-├── frontend/   # React + Vite + TypeScript + Tailwind CSS
-├── backend/    # Node.js + Express + Gemini API + Deterministic Finance Engine
-├── data/       # Synthetic JSON datasets (customers, orders, menu, constraints)
-├── docs/       # PRD, Architecture, Data Model, Agent Workflow, Test Plan
-├── tests/      # Integration and unit test plans/suites
-├── .gitignore
+React application
+       │ /api requests
+       ▼
+Express API ── loads and validates synthetic JSON datasets
+       │
+       ├── deterministic tools calculate sales, segment, menu,
+       │   campaign simulation, and validation results
+       │
+       └── Gemini orchestrator interprets tool results
+                    │
+                    ▼
+        structured results + AI interpretation
+                    │
+                    ▼
+        investigation and campaign review UI
+```
+
+Gemini can request registered backend tools during an investigation. The backend validates tool arguments and calculates the authoritative results. Campaign validation is distinct from comparison: a simulated candidate is not automatically a validated proposal. A validated proposal remains pending until a merchant records a decision.
+
+## Technology
+
+Versions below are the dependency ranges declared in the package manifests.
+
+| Area | Technology | Manifest version |
+| --- | --- | --- |
+| Frontend | React | `^19.0.0` |
+| Frontend | Vite | `^6.0.0` |
+| Frontend | TypeScript | `^5.7.2` |
+| Frontend styling | Tailwind CSS | `^4.0.0` |
+| Backend | Node.js / Express | Express `^4.21.2` |
+| Backend | TypeScript | `^5.7.2` |
+| AI provider SDK | `@google/genai` | `^1.0.0` |
+
+Node.js and npm are required. The repository does not declare a specific minimum Node.js version.
+
+## Repository structure
+
+```text
+.
+├── backend/
+│   ├── src/
+│   │   ├── agent/       # Gemini client, prompts, orchestration, sessions, traces
+│   │   ├── routes/      # REST and agent endpoints
+│   │   ├── services/    # Dataset loading and coverage
+│   │   ├── tools/       # Deterministic analysis and campaign tools
+│   │   └── validation/  # Dataset and request validation
+│   ├── .env.example
+│   └── package.json
+├── data/                # Synthetic JSON demonstration datasets
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── state/
+│   └── package.json
+├── tests/               # Backend Node.js test suite
 └── README.md
 ```
 
-## Documentation
+## Local setup
 
-- [Product Requirements Document (PRD)](./docs/PRD.md)
-- [System Architecture](./docs/ARCHITECTURE.md)
-- [Data Model](./docs/DATA_MODEL.md)
-- [Agent Workflow](./docs/AGENT_WORKFLOW.md)
-- [Test Plan](./docs/TEST_PLAN.md)
+### Prerequisites
 
-## Getting Started (Phase 0 Foundation)
+- Node.js and npm.
+- A Gemini API key for investigation requests.
 
-### Backend
+### Configure the backend
+
+The backend reads `backend/.env` when present; otherwise, it falls back to a repository-root `.env`. Start from the committed example:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Set `GEMINI_API_KEY` in that file. Do not commit credentials. The environment variable names and defaults are:
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Backend Gemini credential | No default; required for Gemini requests |
+| `GEMINI_MODEL` | Gemini model name | `gemini-3-flash-preview` |
+| `GEMINI_REQUEST_TIMEOUT_MS` | Overall Gemini generation request timeout | `30000` ms |
+| `PORT` | Backend HTTP port | `8080` |
+| `CORS_ORIGIN` | Comma-separated allowed browser origins | `http://localhost:5173` |
+
+### Install dependencies
+
+In the repository root, install each package separately:
+
 ```bash
 cd backend
 npm install
+
+cd ../frontend
+npm install
+```
+
+### Run the application
+
+Run the backend and frontend in separate terminals.
+
+**Terminal 1 — backend**
+
+```bash
+cd backend
 npm run dev
 ```
 
-### Frontend
+The backend listens on port `8080` by default.
+
+**Terminal 2 — frontend**
+
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
+
+Open the local Vite address printed in the terminal (normally `http://localhost:5173`). The Vite development server proxies `/api` requests to `http://localhost:8080`.
+
+## API surface
+
+The Express application exposes read-only data routes and agent workflows:
+
+| Route | Purpose |
+| --- | --- |
+| `GET /api/health` | Backend health response |
+| `GET /api/customers` | Customer dataset |
+| `GET /api/sales` | Sales dataset |
+| `GET /api/menu` | Menu dataset |
+| `GET /api/campaign-rules` | Initial campaign rules |
+| `POST /api/agent/query` | Start or continue an investigation |
+| `POST /api/agent/constraints` | Update session-scoped campaign rules |
+| `POST /api/agent/approve` | Record merchant approval for a pending proposal |
+| `POST /api/agent/reject` | Record merchant rejection and feedback |
+
+## Build and test
+
+### Backend
+
+```bash
+cd backend
+npm run build
+npm test
+```
+
+`npm test` builds the backend and runs the Node.js test files in the repository’s `tests/` directory.
+
+### Frontend
+
+```bash
+cd frontend
+npm run build
+node --test tests/*.test.mjs
+```
+
+The frontend build runs the TypeScript project build and Vite production build. Frontend tests use Node’s built-in test runner; no frontend `test` script is declared in `frontend/package.json`.
+
+## Financial methodology
+
+Financial values are calculated by backend tools. The interface and AI interpretation should preserve the distinctions below.
+
+| Measure | Meaning in this project |
+| --- | --- |
+| Completed revenue | Sum of `total_amount_pkr` for completed orders in the requested scope. |
+| Cancelled potential value | Value attached to cancelled orders, reported separately; it is not completed revenue. |
+| Food cost | Menu food cost multiplied by the relevant sold or simulated item quantities. |
+| Discount expenditure | For campaign scenarios, the discount percentage applied to eligible gross revenue under the candidate’s basket and redemption assumptions. |
+| Contribution profit | Discounted revenue less food cost in the campaign model; for menu analysis, gross revenue less food cost. It is not net profit. |
+| Contribution margin | Backend-calculated contribution profit as a percentage of the relevant revenue denominator. |
+
+Campaign financials are projections built from explicit assumptions, including eligible customers and expected redemption. They are not observed campaign results or guarantees of future performance.
+
+## AI and data integrity
+
+- Gemini interprets results returned by deterministic backend tools; it is not the source of truth for financial calculations or validation outcomes.
+- Structured sales and campaign results are returned separately from Gemini’s written interpretation.
+- Historical completed-order findings, campaign assumptions, projected outcomes, and recommendations are distinct concepts. Separate aggregate results do not establish customer-level relationships unless a tool explicitly returns them.
+- Backend campaign validation applies the current session’s rules and budget scope.
+- A validated proposal is not an approved campaign. Merchant approval or rejection is a separate, explicit action.
+- Approval records a decision only. No SMS, WhatsApp, email, or campaign execution is implemented.
+
+## Dataset and demonstration limitations
+
+The files in `data/` are synthetic demonstration datasets, not a live restaurant integration. Their coverage and records determine what the application can analyze. Customer segments and campaign projections are therefore demonstrations of the implemented methods, not claims about a real restaurant or population.
+
+Backend sessions are stored in memory. They can be lost when the backend restarts and are not shared across multiple backend instances. Approved discount spend is tracked within a session; it is not durable restaurant-wide budget accounting.
+
+## Future development opportunities
+
+Potential next steps include durable session storage, authenticated restaurant data connections, role-based access, persistent audit history, and measured campaign outcome ingestion. These are opportunities, not capabilities currently provided by this repository.

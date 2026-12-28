@@ -10,12 +10,12 @@ import type {
   EvidenceReferences,
   ValidateCampaignOutput,
 } from "../types/agent.js";
-import { executeRegisteredTool } from "../tools/registry.js";
+import { executeRegisteredTool, type ToolExecutionResult } from "../tools/registry.js";
 import {
   calculateDatasetCoverage,
   resolveDefaultSalesComparisonPeriods,
 } from "../services/datasetCoverage.js";
-import type { ToolExecutionTrace } from "./executionTrace.js";
+import { sanitizeArgs, type ToolExecutionTrace } from "./executionTrace.js";
 import { GeminiClientError, type GeminiClient } from "./geminiClient.js";
 import { buildSystemInstructionWithDatasetCoverage } from "./prompts.js";
 import { SessionStore, SessionStoreError } from "./sessionStore.js";
@@ -39,6 +39,68 @@ export interface OrchestratorDeps {
   sessionStore: SessionStore;
   now?: () => number;
   executeTool?: typeof executeRegisteredTool;
+}
+
+function sanitizeDiagnosticArgs(value: unknown): unknown {
+  const sanitized = sanitizeArgs(value);
+  const redactPersonalFields = (entry: unknown): unknown => {
+    if (Array.isArray(entry)) return entry.map(redactPersonalFields);
+    if (typeof entry !== "object" || entry === null) return entry;
+    return Object.fromEntries(
+      Object.entries(entry as Record<string, unknown>).map(([key, child]) => [
+        key,
+        /customer.?id|customer.?name|full.?name|e.?mail|phone|address|personal/i.test(key)
+          ? "[REDACTED]"
+          : redactPersonalFields(child),
+      ])
+    );
+  };
+  return redactPersonalFields(sanitized);
+}
+
+function diagnosticLog(entry: Record<string, unknown>): void {
+  console.info(JSON.stringify({ diagnostic: "gemini_tool_call", ...entry }));
+}
+
+const READ_ONLY_CACHEABLE_TOOLS = new Set([
+  "analyzeSales",
+  "segmentCustomers",
+  "analyzeCustomer",
+  "analyzeMenuPerformance",
+  "compareCampaigns",
+]);
+
+function canonicalSerialize(value: unknown): string {
+  if (value === null) return "null";
+  if (value === undefined) return "undefined";
+  if (typeof value === "string") return `string:${JSON.stringify(value)}`;
+  if (typeof value === "number") {
+    if (Number.isNaN(value)) return "number:NaN";
+    if (value === Infinity) return "number:+Infinity";
+    if (value === -Infinity) return "number:-Infinity";
+    return `number:${Object.is(value, -0) ? "-0" : String(value)}`;
+  }
+  if (typeof value === "boolean") return `boolean:${value}`;
+  if (Array.isArray(value)) {
+    return `array:[${value.map((item) => canonicalSerialize(item)).join(",")}]`;
+  }
+  if (typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return `object:{${Object.keys(record)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonicalSerialize(record[key])}`)
+      .join(",")}}`;
+  }
+  return `${typeof value}:${String(value)}`;
+}
+
+function readOnlyToolCacheKey(toolName: string, effectiveArgs: unknown): string {
+  return crypto
+    .createHash("sha256")
+    .update(toolName)
+    .update("\0")
+    .update(canonicalSerialize(effectiveArgs))
+    .digest("hex");
 }
 
 const MONTH_NAMES =
@@ -276,6 +338,8 @@ export async function runInvestigationTurn(
   });
 
   const turnTraces: ToolExecutionTrace[] = [];
+  const diagnosticTurnId = crypto.randomUUID();
+  const readOnlyToolResults = new Map<string, ToolExecutionResult>();
   const turnCampaignComparisons: CompareCampaignsOutput[] = [];
   const turnSalesAnalyses: AnalyzeSalesOutput[] = [];
   const executeTool = deps.executeTool ?? executeRegisteredTool;
@@ -284,11 +348,30 @@ export async function runInvestigationTurn(
     ? session.proposals.get(investigation.activeProposalId)
     : undefined;
 
+  let generation = 0;
   while (true) {
+    generation += 1;
     const geminiResult = await deps.geminiClient.generateContent({
       contents: workingContents,
       systemInstruction,
     });
+
+    diagnosticLog({
+      event: "generation",
+      turnId: diagnosticTurnId,
+      generation,
+      functionCallCount: geminiResult.functionCalls.length,
+    });
+    for (const call of geminiResult.functionCalls) {
+      diagnosticLog({
+        event: "function_call",
+        turnId: diagnosticTurnId,
+        generation,
+        functionName: typeof call.name === "string" ? call.name.slice(0, 128) : "[INVALID]",
+        functionCallId: typeof call.id === "string" ? call.id.slice(0, 128) : null,
+        arguments: sanitizeDiagnosticArgs(call.args),
+      });
+    }
 
     if (geminiResult.functionCalls.length === 0) {
       // Preserve candidateContent directly without reconstructing it (thoughtSignature safe)
@@ -338,11 +421,13 @@ export async function runInvestigationTurn(
     const functionResponseParts: Part[] = [];
 
     for (const call of callsToExecute) {
+      const toolName = call.name!;
+      const functionCallId = call.id!;
       let effectiveArgs: unknown = call.args;
 
       // Authoritative backend injection: Gemini can NEVER override campaignRules
       // or previouslyApprovedDiscountSpendPkr.
-      if (call.name === "validateCampaign") {
+      if (toolName === "validateCampaign") {
         const rawObj = isPlainObject(call.args) ? { ...call.args } : {};
         effectiveArgs = {
           ...rawObj,
@@ -350,16 +435,62 @@ export async function runInvestigationTurn(
           previouslyApprovedDiscountSpendPkr: session.sessionApprovedDiscountSpendPkr,
         };
       }
-      if (call.name === "analyzeSales") {
+      if (toolName === "analyzeSales") {
         effectiveArgs = resolveAnalyzeSalesCallArgs(call.args, request.message, datasetCoverage);
       }
 
-      const execResult = executeTool(
-        call.name!,
-        deps.bundle,
-        effectiveArgs,
-        session.tracer
-      );
+      diagnosticLog({
+        event: "effective_arguments",
+        turnId: diagnosticTurnId,
+        generation,
+        functionName: toolName.slice(0, 128),
+        functionCallId: functionCallId.slice(0, 128),
+        arguments: sanitizeDiagnosticArgs(effectiveArgs),
+      });
+
+      const canCache = READ_ONLY_CACHEABLE_TOOLS.has(toolName);
+      const cacheKey = canCache ? readOnlyToolCacheKey(toolName, effectiveArgs) : null;
+      const cachedResult = cacheKey === null ? undefined : readOnlyToolResults.get(cacheKey);
+      let wasSuppressed = false;
+      let execResult: ToolExecutionResult;
+      if (cachedResult) {
+        wasSuppressed = true;
+        const timestamp = new Date(nowFn()).toISOString();
+        const trace = session.tracer.record({
+          toolName,
+          status: "success",
+          startedAt: timestamp,
+          completedAt: timestamp,
+          durationMs: 0,
+          sanitizedArgs: sanitizeArgs(effectiveArgs),
+          resultSummary: "Duplicate read-only request suppressed; prior result reused without executing the tool.",
+          evidence: structuredClone(cachedResult.evidence),
+        });
+        execResult = {
+          ...structuredClone(cachedResult),
+          trace,
+        };
+      } else {
+        execResult = executeTool(
+          toolName,
+          deps.bundle,
+          effectiveArgs,
+          session.tracer
+        );
+        if (cacheKey !== null && execResult.ok) {
+          readOnlyToolResults.set(cacheKey, structuredClone(execResult));
+        }
+      }
+
+      diagnosticLog({
+        event: "tool_execution",
+        turnId: diagnosticTurnId,
+        generation,
+        functionName: toolName.slice(0, 128),
+        functionCallId: functionCallId.slice(0, 128),
+        traceId: execResult.trace.traceId,
+        outcome: wasSuppressed ? "suppressed" : execResult.ok ? "success" : "failure",
+      });
 
       deps.sessionStore.recordToolAttempt(
         session.sessionId,
@@ -370,17 +501,17 @@ export async function runInvestigationTurn(
 
       turnTraces.push(structuredClone(execResult.trace));
       turnEvidence = mergeEvidence(turnEvidence, execResult.evidence);
-      if (call.name === "compareCampaigns" && execResult.ok && execResult.data) {
+      if (!wasSuppressed && toolName === "compareCampaigns" && execResult.ok && execResult.data) {
         turnCampaignComparisons.push(
           structuredClone(execResult.data as CompareCampaignsOutput)
         );
       }
-      if (call.name === "analyzeSales" && execResult.ok && execResult.data) {
+      if (!wasSuppressed && toolName === "analyzeSales" && execResult.ok && execResult.data) {
         turnSalesAnalyses.push(structuredClone(execResult.data as AnalyzeSalesOutput));
       }
 
       // Proposal creation strictly from backend-verified validateCampaign output
-      if (call.name === "validateCampaign" && execResult.ok && execResult.data) {
+      if (toolName === "validateCampaign" && execResult.ok && execResult.data) {
         const valOut = execResult.data as ValidateCampaignOutput;
         if (valOut.valid && valOut.recalculatedFinancials !== null) {
           const proposalId = `prop_${crypto.randomUUID()}`;
@@ -414,13 +545,13 @@ export async function runInvestigationTurn(
       }
 
       const responsePayload = execResult.ok
-        ? formatToolResultForModel(call.name!, execResult.data)
+        ? formatToolResultForModel(toolName, execResult.data)
         : { error: execResult.error };
 
       functionResponseParts.push({
         functionResponse: {
-          id: call.id,
-          name: call.name,
+          id: functionCallId,
+          name: toolName,
           response: responsePayload,
         },
       });

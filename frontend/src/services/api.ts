@@ -12,7 +12,6 @@ import type {
   CampaignProposal,
   CampaignRules,
   Customer,
-  DashboardData,
   EvidenceReferences,
   MenuItem,
   SaleOrder,
@@ -145,20 +144,33 @@ async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-export async function fetchDashboardData(signal?: AbortSignal): Promise<DashboardData> {
-  const [customers, sales, menu, campaignRules] = await Promise.all([
-    fetchJson<{ count: number; data: Customer[] }>("/api/customers", { signal }),
-    fetchJson<{ count: number; data: SaleOrder[] }>("/api/sales", { signal }),
-    fetchJson<{ count: number; data: MenuItem[] }>("/api/menu", { signal }),
-    fetchJson<{ data: CampaignRules }>("/api/campaign-rules", { signal }),
-  ]);
+export async function fetchCustomers(signal?: AbortSignal): Promise<Customer[]> {
+  const response = await fetchJson<{ count: number; data: Customer[] }>(
+    "/api/customers",
+    { signal }
+  );
+  return response.data;
+}
 
-  return {
-    customers: customers.data,
-    sales: sales.data,
-    menu: menu.data,
-    campaignRules: campaignRules.data,
-  };
+export async function fetchSales(signal?: AbortSignal): Promise<SaleOrder[]> {
+  const response = await fetchJson<{ count: number; data: SaleOrder[] }>("/api/sales", {
+    signal,
+  });
+  return response.data;
+}
+
+export async function fetchMenu(signal?: AbortSignal): Promise<MenuItem[]> {
+  const response = await fetchJson<{ count: number; data: MenuItem[] }>("/api/menu", {
+    signal,
+  });
+  return response.data;
+}
+
+export async function fetchCampaignRules(signal?: AbortSignal): Promise<CampaignRules> {
+  const response = await fetchJson<{ data: CampaignRules }>("/api/campaign-rules", {
+    signal,
+  });
+  return response.data;
 }
 
 function isToolExecutionTrace(value: unknown): boolean {

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { AgentQueryResponse, DashboardData } from "../types";
+import type { AgentQueryResponse, MenuItem, SaleOrder } from "../types";
 import { postAgentQuery } from "../services/api";
 import { formatPct, formatPkr } from "../utils/format";
 import { MetricCard } from "../components/ui/MetricCard";
 import { AgentInsightPanel } from "../components/ui/AgentInsightPanel";
 
 interface MenuPerformanceProps {
-  data: DashboardData;
+  data: { menu: MenuItem[]; sales: SaleOrder[] };
 }
 
 export function MenuPerformance({ data }: MenuPerformanceProps) {

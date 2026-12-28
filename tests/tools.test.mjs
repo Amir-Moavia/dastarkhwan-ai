@@ -205,6 +205,46 @@ const baseAssumptions = {
 };
 
 describe("analyzeSales", () => {
+  it("keeps increased cancellations separate from a decrease in completed revenue", () => {
+    const fixture = makeFixture();
+    fixture.sales = [
+      {
+        order_id: "BASE-COMPLETE", customer_id: "C-FREQ", order_date: "2026-11-01",
+        items: [{ item_id: "M-BBQ", quantity: 1, unit_price_pkr: 4000 }],
+        channel: "delivery", order_status: "completed", total_amount_pkr: 1000,
+      },
+      {
+        order_id: "CURRENT-COMPLETE", customer_id: "C-FREQ", order_date: "2026-12-01",
+        items: [{ item_id: "M-BBQ", quantity: 1, unit_price_pkr: 4000 }],
+        channel: "delivery", order_status: "completed", total_amount_pkr: 400,
+      },
+      {
+        order_id: "CURRENT-CANCEL-1", customer_id: "C-FREQ", order_date: "2026-12-02",
+        items: [{ item_id: "M-BBQ", quantity: 1, unit_price_pkr: 4000 }],
+        channel: "delivery", order_status: "cancelled", total_amount_pkr: 500,
+      },
+      {
+        order_id: "CURRENT-CANCEL-2", customer_id: "C-FREQ", order_date: "2026-12-03",
+        items: [{ item_id: "M-BBQ", quantity: 1, unit_price_pkr: 4000 }],
+        channel: "delivery", order_status: "cancelled", total_amount_pkr: 700,
+      },
+    ];
+
+    const result = analyzeSales(fixture, {
+      baselinePeriod: { startDate: "2026-11-01", endDate: "2026-11-01" },
+      currentPeriod: { startDate: "2026-12-01", endDate: "2026-12-03" },
+      channel: "delivery",
+    });
+
+    assert.equal(result.baseline.completedRevenuePkr, 1000);
+    assert.equal(result.current.completedRevenuePkr, 400);
+    assert.equal(result.deltaRevenuePkr, -600);
+    assert.equal(result.baseline.cancelledOrderCount, 0);
+    assert.equal(result.current.cancelledOrderCount, 2);
+    assert.equal(result.current.cancelledPotentialValuePkr, 1200);
+    assert.equal(result.byChannel[0].deltaRevenuePkr, -600);
+  });
+
   it("calculates exact weekend completed revenue and excludes cancelled orders", () => {
     const fixture = makeFixture();
     const res = analyzeSales(fixture, {
@@ -320,6 +360,20 @@ describe("segmentCustomers", () => {
 });
 
 describe("analyzeCustomer & analyzeMenuPerformance", () => {
+  it("does not expose a customer-segment-to-menu-item relationship in separate aggregate outputs", () => {
+    const fixture = makeFixture();
+    const segments = segmentCustomers(fixture, { referenceDate: "2026-12-25" });
+    const menu = analyzeMenuPerformance(fixture);
+
+    assert.ok(segments.segments.some((segment) => segment.segment === "recently_inactive_high_ticket"));
+    assert.ok(menu.items.some((item) => item.name === "BBQ Platter"));
+    assert.equal(Object.hasOwn(menu, "customerItemRelationships"), false);
+    assert.equal(Object.hasOwn(menu.evidence, "customerIds"), false);
+    assert.equal(Object.hasOwn(segments, "itemPerformanceBySegment"), false);
+    assert.equal(Object.hasOwn(segments.evidence, "itemIds"), false);
+    assert.equal(Object.hasOwn(menu.items[0], "customerIds"), false);
+  });
+
   it("analyzes customer history and rejects unknown ID", () => {
     const fixture = makeFixture();
     const hi = analyzeCustomer(fixture, { customerId: "C-INACT-HI" });
@@ -356,6 +410,55 @@ describe("analyzeCustomer & analyzeMenuPerformance", () => {
 
     assert.equal(unused.unitsSold, 0);
     assert.equal(unused.zeroDenominatorFlagged, true);
+  });
+
+  it("keeps campaign projection assumptions and validated proposal assumptions as separate snapshots", () => {
+    const fixture = makeFixture();
+    const comparisonDays = ["Friday", "Saturday", "Sunday"];
+    const validatedDays = ["Saturday", "Sunday"];
+    const comparison = compareCampaigns(fixture, {
+      candidates: [
+        {
+          campaignId: "CAMP-FRI-WEEKEND",
+          name: "Friday-inclusive scenario",
+          assumptions: { ...baseAssumptions, scheduledDays: comparisonDays },
+        },
+        {
+          campaignId: "CAMP-WEEKEND",
+          name: "Weekend scenario",
+          assumptions: { ...baseAssumptions, scheduledDays: validatedDays },
+        },
+      ],
+    });
+
+    const rejectedValidation = validateCampaign(fixture, {
+      campaignId: "CAMP-FRI-WEEKEND",
+      assumptions: {
+        ...baseAssumptions,
+        scheduledDays: comparisonDays,
+        simulationPeriod: { startDate: "2026-12-25", endDate: "2026-12-27" },
+      },
+      campaignRules: fixture.campaignRules,
+    });
+    const acceptedValidation = validateCampaign(fixture, {
+      campaignId: "CAMP-FRI-WEEKEND",
+      assumptions: {
+        ...baseAssumptions,
+        scheduledDays: validatedDays,
+        simulationPeriod: { startDate: "2026-12-25", endDate: "2026-12-27" },
+      },
+      campaignRules: fixture.campaignRules,
+    });
+
+    assert.deepEqual(comparison.simulations[0].assumptions.scheduledDays, comparisonDays);
+    assert.equal(Object.hasOwn(comparison.simulations[0].projectedFinancials, "actualRedemptionCount"), false);
+    assert.equal(Object.hasOwn(comparison.simulations[0].projectedFinancials, "actualContributionMarginPct"), false);
+    assert.equal(rejectedValidation.valid, false);
+    assert.deepEqual(rejectedValidation.assumptionsUsed.scheduledDays, comparisonDays);
+    assert.equal(acceptedValidation.valid, true);
+    assert.deepEqual(acceptedValidation.assumptionsUsed.scheduledDays, validatedDays);
+    assert.deepEqual(comparison.simulations[0].assumptions.scheduledDays, comparisonDays);
+    assert.equal(acceptedValidation.campaignId, comparison.simulations[0].campaignId);
   });
 });
 

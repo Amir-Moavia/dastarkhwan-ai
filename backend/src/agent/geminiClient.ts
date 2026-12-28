@@ -11,6 +11,9 @@ import { sanitizeErrorMessage } from "./executionTrace.js";
 
 export const DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview";
 export const DEFAULT_GEMINI_TIMEOUT_MS = 30000;
+export const GEMINI_MAX_GENERATION_ATTEMPTS = 3;
+export const DEFAULT_GEMINI_RETRY_BASE_DELAY_MS = 250;
+const MAX_GEMINI_RETRY_DELAY_MS = 1000;
 
 export type GeminiErrorCode =
   | "GEMINI_NOT_CONFIGURED"
@@ -39,6 +42,7 @@ export interface GeminiGenerateRequest {
   functionDeclarations?: FunctionDeclaration[];
   model?: string;
   timeoutMs?: number;
+  signal?: AbortSignal;
 }
 
 export interface GeminiGenerateResult {
@@ -57,6 +61,8 @@ export interface GoogleGeminiClientOptions {
   apiKey?: string;
   model?: string;
   timeoutMs?: number;
+  retryBaseDelayMs?: number;
+  random?: () => number;
 }
 
 function parseTimeoutMs(value: number | string | undefined): number {
@@ -211,12 +217,19 @@ export class GoogleGeminiClient implements GeminiClient {
   private readonly apiKey: string | undefined;
   private readonly model: string;
   private readonly timeoutMs: number;
+  private readonly retryBaseDelayMs: number;
+  private readonly random: () => number;
   private readonly sdk: GoogleGenAI | null;
 
   constructor(options: GoogleGeminiClientOptions = {}) {
     this.apiKey = options.apiKey ?? process.env.GEMINI_API_KEY;
     this.model = options.model ?? (process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL);
     this.timeoutMs = parseTimeoutMs(options.timeoutMs ?? process.env.GEMINI_REQUEST_TIMEOUT_MS);
+    this.retryBaseDelayMs = Math.min(
+      MAX_GEMINI_RETRY_DELAY_MS,
+      parseTimeoutMs(options.retryBaseDelayMs ?? DEFAULT_GEMINI_RETRY_BASE_DELAY_MS)
+    );
+    this.random = options.random ?? Math.random;
     this.sdk =
       this.apiKey && this.apiKey.trim().length > 0
         ? new GoogleGenAI({ apiKey: this.apiKey.trim() })
@@ -235,30 +248,81 @@ export class GoogleGeminiClient implements GeminiClient {
     const effectiveTimeout = parseTimeoutMs(request.timeoutMs ?? this.timeoutMs);
     const controller = new AbortController();
     let timedOut = false;
+    const abortFromCaller = () => controller.abort();
+    request.signal?.addEventListener("abort", abortFromCaller, { once: true });
     const timer = setTimeout(() => {
       timedOut = true;
       controller.abort();
     }, effectiveTimeout);
 
     try {
-      const response = await this.sdk.models.generateContent({
-        model: request.model ?? this.model,
-        contents: request.contents,
-        config: {
-          systemInstruction: request.systemInstruction ?? DASTARKHWAN_SYSTEM_PROMPT,
-          tools: [
-            {
-              functionDeclarations: request.functionDeclarations ?? GEMINI_TOOL_DECLARATIONS,
+      if (request.signal?.aborted) controller.abort();
+      let lastError: unknown;
+      for (let attempt = 1; attempt <= GEMINI_MAX_GENERATION_ATTEMPTS; attempt += 1) {
+        if (controller.signal.aborted) {
+          throw normalizeGeminiError(new Error("Gemini request aborted"), timedOut);
+        }
+        try {
+          const response = await this.sdk.models.generateContent({
+            model: request.model ?? this.model,
+            contents: request.contents,
+            config: {
+              systemInstruction: request.systemInstruction ?? DASTARKHWAN_SYSTEM_PROMPT,
+              tools: [
+                {
+                  functionDeclarations: request.functionDeclarations ?? GEMINI_TOOL_DECLARATIONS,
+                },
+              ],
+              abortSignal: controller.signal,
             },
-          ],
-          abortSignal: controller.signal,
-        },
-      });
-      return parseGenerateContentResponse(response);
+          });
+          if (timedOut) throw normalizeGeminiError(new Error("Gemini request timed out"), true);
+          if (request.signal?.aborted) {
+            throw normalizeGeminiError(new Error("Gemini request aborted"));
+          }
+          return parseGenerateContentResponse(response);
+        } catch (err) {
+          lastError = err;
+          if (timedOut || request.signal?.aborted) {
+            throw normalizeGeminiError(err, timedOut);
+          }
+          const status =
+            typeof err === "object" && err !== null && "status" in err
+              ? (err as { status?: unknown }).status
+              : undefined;
+          if (status !== 503 || attempt === GEMINI_MAX_GENERATION_ATTEMPTS) {
+            throw normalizeGeminiError(err);
+          }
+
+          const exponentialDelay = Math.min(
+            MAX_GEMINI_RETRY_DELAY_MS,
+            this.retryBaseDelayMs * 2 ** (attempt - 1)
+          );
+          const jitter = 0.5 + Math.min(1, Math.max(0, this.random()));
+          const delayMs = Math.min(MAX_GEMINI_RETRY_DELAY_MS, exponentialDelay * jitter);
+          await new Promise<void>((resolve, reject) => {
+            if (controller.signal.aborted) {
+              reject(new Error("Gemini retry wait aborted"));
+              return;
+            }
+            const onAbort = () => {
+              clearTimeout(retryTimer);
+              reject(new Error("Gemini retry wait aborted"));
+            };
+            const retryTimer = setTimeout(() => {
+              controller.signal.removeEventListener("abort", onAbort);
+              resolve();
+            }, delayMs);
+            controller.signal.addEventListener("abort", onAbort, { once: true });
+          });
+        }
+      }
+      throw normalizeGeminiError(lastError);
     } catch (err) {
       throw normalizeGeminiError(err, timedOut);
     } finally {
       clearTimeout(timer);
+      request.signal?.removeEventListener("abort", abortFromCaller);
     }
   }
 }

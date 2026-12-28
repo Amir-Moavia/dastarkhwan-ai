@@ -287,4 +287,25 @@ describe("Stage 3 Investigation Reasoning System Prompt", () => {
       /If no projection was calculated, omit the Projections section or state that no projection was made/i
     );
   });
+
+  it("sets cross-tool grounding boundaries for customer/menu relationships and campaign projections", () => {
+    assert.match(prompt, /Separate aggregate outputs do not establish a relationship between their underlying records/i);
+    assert.match(prompt, /combining `segmentCustomers` with `analyzeMenuPerformance` does not show which menu items a customer segment purchased/i);
+    assert.match(prompt, /never infer segment-specific item preferences unless a tool explicitly returns that customer-to-item relationship/i);
+    assert.match(prompt, /conditional model projections under the candidate's explicit assumptions/i);
+    assert.match(prompt, /Do not present expected redemption as observed redemption/i);
+    assert.match(prompt, /Do not .*claim actual re-engagement, sales lift, or campaign effectiveness without measured campaign outcomes/i);
+    assert.match(prompt, /Recommendations may be offered, but state their uncertainty/i);
+  });
+
+  it("separates cancellations from completed-revenue causes and comparison from validation snapshots", () => {
+    assert.match(prompt, /Report cancellation counts and potential value separately/i);
+    assert.match(prompt, /Increased cancellations occurring alongside a completed-revenue decline do not establish that cancellations caused the decline/i);
+    assert.match(prompt, /supported completed-revenue comparisons/i);
+    assert.match(prompt, /Treat each `compareCampaigns` candidate and each `validateCampaign` result as separate snapshots/i);
+    assert.match(prompt, /use the assumptions returned by validation for that proposal/i);
+    assert.match(prompt, /explicitly name changed assumptions when both snapshots are available/i);
+    assert.match(prompt, /Never describe a comparison-only schedule or other assumption as part of the validated proposal/i);
+    assert.match(prompt, /Approval is a merchant decision only; it is not evidence of execution, delivery, redemption, or campaign effectiveness/i);
+  });
 });
