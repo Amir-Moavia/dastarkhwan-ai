@@ -115,6 +115,7 @@ describe("Phase 2C Stage 4 — Express Agent Routes", () => {
       assert.equal(ok.status, 200);
       assert.equal(ok.body.answer, "Analysis ready.");
       assert.equal(ok.body.budgetScope.scope, "session_in_memory_only");
+      assert.deepEqual(ok.body.salesAnalyses, []);
 
       const emptyMsg = await postJson(`${base}/api/agent/query`, { message: "   " });
       assert.equal(emptyMsg.status, 400);

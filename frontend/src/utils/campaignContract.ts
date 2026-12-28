@@ -6,6 +6,8 @@ import type {
   CampaignProposal,
   CampaignRules,
   CampaignSimulationResult,
+  AnalyzeSalesOutput,
+  ChannelSalesComparison,
   Channel,
   CompareCampaignsOutput,
   CustomerSegmentName,
@@ -14,6 +16,7 @@ import type {
   DiscountScope,
   EligibleCustomerCountSource,
   EvidenceReferences,
+  PeriodSalesMetrics,
   ProposalStatus,
   ValidateCampaignOutput,
   ValidationCheck,
@@ -113,6 +116,127 @@ export function parseEvidenceReferences(value: unknown): EvidenceReferences | nu
   if (value.itemIds !== undefined) evidence.itemIds = [...value.itemIds];
   if (dateRanges !== undefined) evidence.dateRanges = dateRanges;
   return evidence;
+}
+
+function parsePeriodSalesMetrics(value: unknown): PeriodSalesMetrics | null {
+  if (!isRecord(value)) return null;
+  const dateRange = parseDateRange(value.dateRange);
+  if (
+    !dateRange ||
+    !isFiniteNumber(value.completedRevenuePkr) ||
+    !isFiniteNumber(value.completedOrderCount) ||
+    !Number.isInteger(value.completedOrderCount) ||
+    value.completedOrderCount < 0 ||
+    !isFiniteNumber(value.cancelledOrderCount) ||
+    !Number.isInteger(value.cancelledOrderCount) ||
+    value.cancelledOrderCount < 0 ||
+    !isFiniteNumber(value.cancelledPotentialValuePkr) ||
+    !isFiniteNumber(value.averageOrderValuePkr) ||
+    typeof value.zeroDenominatorFlagged !== "boolean"
+  ) {
+    return null;
+  }
+  return {
+    dateRange,
+    completedRevenuePkr: value.completedRevenuePkr,
+    completedOrderCount: value.completedOrderCount,
+    cancelledOrderCount: value.cancelledOrderCount,
+    cancelledPotentialValuePkr: value.cancelledPotentialValuePkr,
+    averageOrderValuePkr: value.averageOrderValuePkr,
+    zeroDenominatorFlagged: value.zeroDenominatorFlagged,
+  };
+}
+
+function isValidSalesDateRange(range: DateRange): boolean {
+  const validIsoDate = (value: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  };
+  return (
+    validIsoDate(range.startDate) &&
+    validIsoDate(range.endDate) &&
+    range.startDate <= range.endDate
+  );
+}
+
+function parseChannelSalesComparison(value: unknown): ChannelSalesComparison | null {
+  if (!isRecord(value) || !isNonEmptyString(value.channel)) return null;
+  const numericFields = [
+    "baselineCompletedRevenuePkr",
+    "currentCompletedRevenuePkr",
+    "deltaRevenuePkr",
+    "baselineCompletedOrders",
+    "currentCompletedOrders",
+    "baselineCancelledOrders",
+    "currentCancelledOrders",
+  ] as const;
+  if (numericFields.some((field) => !isFiniteNumber(value[field]))) return null;
+  if (
+    numericFields.slice(3).some(
+      (field) => !Number.isInteger(value[field]) || (value[field] as number) < 0
+    )
+  ) {
+    return null;
+  }
+  return {
+    channel: value.channel,
+    baselineCompletedRevenuePkr: value.baselineCompletedRevenuePkr as number,
+    currentCompletedRevenuePkr: value.currentCompletedRevenuePkr as number,
+    deltaRevenuePkr: value.deltaRevenuePkr as number,
+    baselineCompletedOrders: value.baselineCompletedOrders as number,
+    currentCompletedOrders: value.currentCompletedOrders as number,
+    baselineCancelledOrders: value.baselineCancelledOrders as number,
+    currentCancelledOrders: value.currentCancelledOrders as number,
+  };
+}
+
+export function parseAnalyzeSalesOutput(value: unknown): AnalyzeSalesOutput | null {
+  if (!isRecord(value)) return null;
+  if (
+    (value.dayType !== "all" && value.dayType !== "weekend" && value.dayType !== "weekday") ||
+    (value.channelFilter !== "all" && !CHANNELS.has(value.channelFilter as Channel)) ||
+    !isFiniteNumber(value.deltaRevenuePkr) ||
+    !isFiniteNumber(value.deltaRevenuePct) ||
+    typeof value.percentageDenominatorZeroFlagged !== "boolean" ||
+    !Array.isArray(value.byChannel)
+  ) {
+    return null;
+  }
+  const baseline = parsePeriodSalesMetrics(value.baseline);
+  const current = parsePeriodSalesMetrics(value.current);
+  const evidence = parseEvidenceReferences(value.evidence);
+  if (
+    !baseline ||
+    !current ||
+    !isValidSalesDateRange(baseline.dateRange) ||
+    !isValidSalesDateRange(current.dateRange) ||
+    !evidence ||
+    evidence.customerIds !== undefined ||
+    evidence.itemIds !== undefined ||
+    !Array.isArray(evidence.dateRanges) ||
+    evidence.dateRanges.length !== 2 ||
+    !evidence.dateRanges.every(isValidSalesDateRange)
+  ) {
+    return null;
+  }
+  const byChannel: ChannelSalesComparison[] = [];
+  for (const entry of value.byChannel) {
+    const parsed = parseChannelSalesComparison(entry);
+    if (!parsed) return null;
+    byChannel.push(parsed);
+  }
+  return {
+    dayType: value.dayType,
+    channelFilter: value.channelFilter as AnalyzeSalesOutput["channelFilter"],
+    baseline,
+    current,
+    deltaRevenuePkr: value.deltaRevenuePkr,
+    deltaRevenuePct: value.deltaRevenuePct,
+    percentageDenominatorZeroFlagged: value.percentageDenominatorZeroFlagged,
+    byChannel,
+    evidence,
+  };
 }
 
 export function parseCampaignRules(value: unknown): CampaignRules | null {

@@ -4,13 +4,17 @@ import type { DatasetBundle } from "../types/data.js";
 import type {
   AgentQueryRequest,
   AgentQueryResponse,
+  AnalyzeSalesOutput,
   CampaignProposal,
   CompareCampaignsOutput,
   EvidenceReferences,
   ValidateCampaignOutput,
 } from "../types/agent.js";
 import { executeRegisteredTool } from "../tools/registry.js";
-import { calculateDatasetCoverage } from "../services/datasetCoverage.js";
+import {
+  calculateDatasetCoverage,
+  resolveDefaultSalesComparisonPeriods,
+} from "../services/datasetCoverage.js";
 import type { ToolExecutionTrace } from "./executionTrace.js";
 import { GeminiClientError, type GeminiClient } from "./geminiClient.js";
 import { buildSystemInstructionWithDatasetCoverage } from "./prompts.js";
@@ -35,6 +39,112 @@ export interface OrchestratorDeps {
   sessionStore: SessionStore;
   now?: () => number;
   executeTool?: typeof executeRegisteredTool;
+}
+
+const MONTH_NAMES =
+  "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+const USER_DATE_TOKEN_PATTERN = new RegExp(
+  `\\b(?:\\d{4}-\\d{2}-\\d{2}|(?:${MONTH_NAMES})\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+(?:${MONTH_NAMES})\\s+\\d{4})\\b`,
+  "gi"
+);
+const DATE_LIKE_PATTERN = new RegExp(
+  `\\b(?:\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|(?:${MONTH_NAMES})\\s+\\d{1,2}|\\d{1,2}\\s+(?:${MONTH_NAMES}))\\b`,
+  "i"
+);
+const EXPLICIT_RANGE_SEPARATOR = /^\s*(?:to|through|until|–|—|-)\s*$/i;
+
+function normalizeUserDateToken(token: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(token)) return token;
+  const monthDayYear = token.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  const dayMonthYear = token.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  const monthText = monthDayYear?.[1] ?? dayMonthYear?.[2] ?? "";
+  const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    .indexOf(monthText.slice(0, 3).toLowerCase()) + 1;
+  const day = Number(monthDayYear?.[2] ?? dayMonthYear?.[1]);
+  const year = Number(monthDayYear?.[3] ?? dayMonthYear?.[3]);
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function extractExplicitDateRanges(message: string): {
+  ranges: Array<{ startDate: string; endDate: string }>;
+  hasDateTokens: boolean;
+} {
+  const tokens = [...message.matchAll(USER_DATE_TOKEN_PATTERN)].map((match) => ({
+    date: normalizeUserDateToken(match[0]),
+    start: match.index ?? 0,
+    end: (match.index ?? 0) + match[0].length,
+  }));
+  const ranges: Array<{ startDate: string; endDate: string }> = [];
+  for (let index = 0; index + 1 < tokens.length; index += 1) {
+    const first = tokens[index];
+    const second = tokens[index + 1];
+    if (EXPLICIT_RANGE_SEPARATOR.test(message.slice(first.end, second.start))) {
+      ranges.push({ startDate: first.date, endDate: second.date });
+    }
+  }
+  return { ranges, hasDateTokens: tokens.length > 0 || DATE_LIKE_PATTERN.test(message) };
+}
+
+function sameDateRange(value: unknown, expected: { startDate: string; endDate: string }): boolean {
+  return (
+    isPlainObject(value) &&
+    value.startDate === expected.startDate &&
+    value.endDate === expected.endDate
+  );
+}
+
+/**
+ * Only date ranges stated by the user in this query turn may control the tool.
+ * Gemini-supplied ranges are otherwise replaced with backend-derived defaults.
+ * An incomplete/ambiguous explicit date request is deliberately sent as invalid
+ * ranges so it cannot silently fall back to defaults.
+ */
+function resolveAnalyzeSalesCallArgs(
+  args: unknown,
+  userMessage: string,
+  coverage: ReturnType<typeof calculateDatasetCoverage>
+): unknown {
+  const rawArgs = isPlainObject(args) ? { ...args } : {};
+  const { ranges: explicitRanges, hasDateTokens } = extractExplicitDateRanges(userMessage);
+
+  if (explicitRanges.length > 0) {
+    const requestedBaseline = (rawArgs as Record<string, unknown>).baselinePeriod;
+    const requestedCurrent = (rawArgs as Record<string, unknown>).currentPeriod;
+    if (explicitRanges.length === 2) {
+      return {
+        ...rawArgs,
+        baselinePeriod: explicitRanges[0],
+        currentPeriod: explicitRanges[1],
+      };
+    }
+    if (
+      explicitRanges.length > 2 &&
+      explicitRanges.some((range) => sameDateRange(requestedBaseline, range)) &&
+      explicitRanges.some((range) => sameDateRange(requestedCurrent, range))
+    ) {
+      return rawArgs;
+    }
+    return {
+      ...rawArgs,
+      baselinePeriod: { startDate: "", endDate: "" },
+      currentPeriod: { startDate: "", endDate: "" },
+    };
+  }
+
+  if (hasDateTokens) {
+    return {
+      ...rawArgs,
+      baselinePeriod: { startDate: "", endDate: "" },
+      currentPeriod: { startDate: "", endDate: "" },
+    };
+  }
+
+  const defaults = resolveDefaultSalesComparisonPeriods(coverage);
+  return {
+    ...rawArgs,
+    baselinePeriod: defaults?.baselinePeriod ?? { startDate: "", endDate: "" },
+    currentPeriod: defaults?.currentPeriod ?? { startDate: "", endDate: "" },
+  };
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -167,6 +277,7 @@ export async function runInvestigationTurn(
 
   const turnTraces: ToolExecutionTrace[] = [];
   const turnCampaignComparisons: CompareCampaignsOutput[] = [];
+  const turnSalesAnalyses: AnalyzeSalesOutput[] = [];
   const executeTool = deps.executeTool ?? executeRegisteredTool;
   let turnEvidence: EvidenceReferences = {};
   let activeProposal: CampaignProposal | undefined = investigation.activeProposalId
@@ -199,6 +310,7 @@ export async function runInvestigationTurn(
         evidence: turnEvidence,
         traces: turnTraces,
         campaignComparisons: turnCampaignComparisons,
+        salesAnalyses: turnSalesAnalyses,
         ...(activeProposal ? { proposal: structuredClone(activeProposal) } : {}),
         budgetScope: deps.sessionStore.getBudgetScope(session.sessionId),
       };
@@ -238,6 +350,9 @@ export async function runInvestigationTurn(
           previouslyApprovedDiscountSpendPkr: session.sessionApprovedDiscountSpendPkr,
         };
       }
+      if (call.name === "analyzeSales") {
+        effectiveArgs = resolveAnalyzeSalesCallArgs(call.args, request.message, datasetCoverage);
+      }
 
       const execResult = executeTool(
         call.name!,
@@ -259,6 +374,9 @@ export async function runInvestigationTurn(
         turnCampaignComparisons.push(
           structuredClone(execResult.data as CompareCampaignsOutput)
         );
+      }
+      if (call.name === "analyzeSales" && execResult.ok && execResult.data) {
+        turnSalesAnalyses.push(structuredClone(execResult.data as AnalyzeSalesOutput));
       }
 
       // Proposal creation strictly from backend-verified validateCampaign output
@@ -332,6 +450,7 @@ export async function runInvestigationTurn(
         evidence: turnEvidence,
         traces: turnTraces,
         campaignComparisons: turnCampaignComparisons,
+        salesAnalyses: turnSalesAnalyses,
         ...(activeProposal ? { proposal: structuredClone(activeProposal) } : {}),
         budgetScope: deps.sessionStore.getBudgetScope(session.sessionId),
       };

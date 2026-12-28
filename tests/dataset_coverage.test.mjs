@@ -1,7 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { loadDatasets } from "../backend/dist/services/dataService.js";
-import { calculateDatasetCoverage } from "../backend/dist/services/datasetCoverage.js";
+import {
+  calculateDatasetCoverage,
+  resolveDefaultSalesComparisonPeriods,
+} from "../backend/dist/services/datasetCoverage.js";
 import {
   DASTARKHWAN_SYSTEM_PROMPT,
   RUNTIME_DATASET_COVERAGE_HEADING,
@@ -22,6 +25,42 @@ function makeOrder(orderId, orderDate, orderStatus) {
 }
 
 describe("Dataset Coverage", () => {
+  it("resolves two dynamically derived adjacent 28-day default comparison periods", () => {
+    const coverage = calculateDatasetCoverage(loadDatasets().sales);
+    const periods = resolveDefaultSalesComparisonPeriods(coverage);
+
+    assert.deepEqual(periods, {
+      baselinePeriod: { startDate: "2026-10-31", endDate: "2026-11-27" },
+      currentPeriod: { startDate: "2026-11-28", endDate: "2026-12-25" },
+    });
+    const days = (range) =>
+      (Date.parse(`${range.endDate}T00:00:00Z`) - Date.parse(`${range.startDate}T00:00:00Z`)) /
+        86_400_000 +
+      1;
+    assert.equal(days(periods.baselinePeriod), 28);
+    assert.equal(days(periods.currentPeriod), 28);
+    assert.equal(periods.baselinePeriod.endDate, "2026-11-27");
+    assert.equal(periods.currentPeriod.startDate, "2026-11-28");
+  });
+
+  it("derives default periods from alternate coverage and declines insufficient coverage", () => {
+    const coverage = calculateDatasetCoverage([
+      makeOrder("O-1", "2031-01-01", "completed"),
+      makeOrder("O-2", "2031-03-25", "completed"),
+    ]);
+    const periods = resolveDefaultSalesComparisonPeriods(coverage);
+    assert.deepEqual(periods, {
+      baselinePeriod: { startDate: "2031-01-29", endDate: "2031-02-25" },
+      currentPeriod: { startDate: "2031-02-26", endDate: "2031-03-25" },
+    });
+    assert.equal(
+      resolveDefaultSalesComparisonPeriods(
+        calculateDatasetCoverage([makeOrder("O-short", "2031-01-01", "completed")])
+      ),
+      null
+    );
+  });
+
   it("calculates coverage dynamically from the loaded sales dataset", () => {
     const bundle = loadDatasets();
     const coverage = calculateDatasetCoverage(bundle.sales);

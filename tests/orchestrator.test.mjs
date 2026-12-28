@@ -9,6 +9,7 @@ import {
 } from "../backend/dist/agent/prompts.js";
 import { SessionStore, SessionStoreError } from "../backend/dist/agent/sessionStore.js";
 import { GeminiClientError } from "../backend/dist/agent/geminiClient.js";
+import { executeRegisteredTool } from "../backend/dist/tools/registry.js";
 
 const bundle = loadDatasets();
 
@@ -728,5 +729,189 @@ describe("Stage 4C.1 structured campaign comparisons", () => {
     assert.deepEqual(secondTurn.campaignComparisons, []);
     assert.equal(secondTurn.sessionId, firstTurn.sessionId);
     assert.equal(secondTurn.investigationId, firstTurn.investigationId);
+  });
+});
+
+describe("Stage 4C.6 backend-controlled sales analysis", () => {
+  const callWithArgs = (name, id, args) => ({
+    candidateContent: { role: "model", parts: [{ functionCall: { id, name, args } }] },
+    functionCalls: [{ id, name, args }],
+  });
+
+  it("overrides Gemini's generic dates with backend defaults and traces the exact dates used", async () => {
+    const gemini = makeMockGemini([
+      callWithArgs("analyzeSales", "sales-default", {
+        baselinePeriod: { startDate: "2026-10-31", endDate: "2026-11-23" },
+        currentPeriod: { startDate: "2026-11-28", endDate: "2026-12-21" },
+        dayType: "weekend",
+        channel: "delivery",
+      }),
+      finalGeminiResponse("The model may describe the result, but structured dates are authoritative."),
+    ]);
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: gemini,
+      sessionStore: new SessionStore(),
+      executeTool: executeRegisteredTool,
+    }, { message: "Compare the latest two periods for delivery weekends." });
+
+    const expectedBaseline = { startDate: "2026-10-31", endDate: "2026-11-27" };
+    const expectedCurrent = { startDate: "2026-11-28", endDate: "2026-12-25" };
+    assert.deepEqual(response.salesAnalyses[0].baseline.dateRange, expectedBaseline);
+    assert.deepEqual(response.salesAnalyses[0].current.dateRange, expectedCurrent);
+    assert.deepEqual(response.salesAnalyses[0].evidence.dateRanges, [expectedBaseline, expectedCurrent]);
+    assert.deepEqual(response.traces[0].sanitizedArgs.baselinePeriod, expectedBaseline);
+    assert.deepEqual(response.traces[0].sanitizedArgs.currentPeriod, expectedCurrent);
+    assert.equal(response.salesAnalyses[0].dayType, "weekend");
+    assert.equal(response.salesAnalyses[0].channelFilter, "delivery");
+  });
+
+  it("preserves explicit user ranges and rejects explicit out-of-coverage ranges", async () => {
+    const explicitArgs = {
+      baselinePeriod: { startDate: "2026-10-31", endDate: "2026-11-27" },
+      currentPeriod: { startDate: "2026-11-28", endDate: "2026-12-25" },
+      dayType: "all",
+    };
+    const good = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([
+        callWithArgs("analyzeSales", "sales-explicit", {
+          ...explicitArgs,
+          baselinePeriod: { startDate: "2026-10-31", endDate: "2026-11-23" },
+        }),
+        finalGeminiResponse(),
+      ]),
+      sessionStore: new SessionStore(),
+      executeTool: executeRegisteredTool,
+    }, { message: "Compare 2026-10-31 to 2026-11-27 and 2026-11-28 to 2026-12-25." });
+    assert.deepEqual(good.traces[0].sanitizedArgs.baselinePeriod, explicitArgs.baselinePeriod);
+    assert.deepEqual(good.traces[0].sanitizedArgs.currentPeriod, explicitArgs.currentPeriod);
+    assert.equal(good.traces[0].status, "success");
+
+    const naturalLanguage = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([
+        callWithArgs("analyzeSales", "sales-month-name", {
+          baselinePeriod: { startDate: "2026-10-31", endDate: "2026-11-23" },
+          currentPeriod: { startDate: "2026-11-28", endDate: "2026-12-21" },
+        }),
+        finalGeminiResponse(),
+      ]),
+      sessionStore: new SessionStore(),
+      executeTool: executeRegisteredTool,
+    }, {
+      message: "Compare from October 31, 2026 through November 27, 2026 and November 28, 2026 through December 25, 2026.",
+    });
+    assert.deepEqual(naturalLanguage.traces[0].sanitizedArgs.baselinePeriod, explicitArgs.baselinePeriod);
+    assert.deepEqual(naturalLanguage.traces[0].sanitizedArgs.currentPeriod, explicitArgs.currentPeriod);
+
+    const incompleteExplicit = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([
+        callWithArgs("analyzeSales", "sales-incomplete-date", {
+          baselinePeriod: { startDate: "2026-10-31", endDate: "2026-11-23" },
+          currentPeriod: { startDate: "2026-11-28", endDate: "2026-12-21" },
+        }),
+        finalGeminiResponse(),
+      ]),
+      sessionStore: new SessionStore(),
+      executeTool: executeRegisteredTool,
+    }, { message: "Compare October 31 to November 27." });
+    assert.equal(incompleteExplicit.traces[0].status, "error");
+    assert.deepEqual(incompleteExplicit.traces[0].sanitizedArgs.baselinePeriod, {
+      startDate: "",
+      endDate: "",
+    });
+
+    const outsideArgs = {
+      baselinePeriod: { startDate: "2026-10-01", endDate: "2026-10-28" },
+      currentPeriod: { startDate: "2026-10-29", endDate: "2026-11-25" },
+    };
+    const outside = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([
+        callWithArgs("analyzeSales", "sales-outside", outsideArgs),
+        finalGeminiResponse(),
+      ]),
+      sessionStore: new SessionStore(),
+      executeTool: executeRegisteredTool,
+    }, { message: "Compare 2026-10-01 to 2026-10-28 and 2026-10-29 to 2026-11-25." });
+    assert.equal(outside.traces[0].status, "error");
+    assert.match(outside.traces[0].error, /outside available sales coverage/);
+    assert.deepEqual(outside.traces[0].sanitizedArgs.baselinePeriod, outsideArgs.baselinePeriod);
+  });
+
+  it("returns complete successful outputs in execution order and excludes failed calls", async () => {
+    const makeAnalysis = (label, count) => ({
+      dayType: "all",
+      channelFilter: "all",
+      baseline: {
+        dateRange: { startDate: "2026-10-31", endDate: "2026-11-27" },
+        completedRevenuePkr: count,
+        completedOrderCount: 1,
+        cancelledOrderCount: 0,
+        cancelledPotentialValuePkr: 0,
+        averageOrderValuePkr: count,
+        zeroDenominatorFlagged: false,
+      },
+      current: {
+        dateRange: { startDate: "2026-11-28", endDate: "2026-12-25" },
+        completedRevenuePkr: count + 10,
+        completedOrderCount: 1,
+        cancelledOrderCount: 0,
+        cancelledPotentialValuePkr: 0,
+        averageOrderValuePkr: count + 10,
+        zeroDenominatorFlagged: false,
+      },
+      deltaRevenuePkr: 10,
+      deltaRevenuePct: 1,
+      percentageDenominatorZeroFlagged: false,
+      byChannel: [],
+      evidence: { orderIds: Array.from({ length: 100 }, (_, i) => `${label}-${i}`), dateRanges: [] },
+    });
+    const first = makeAnalysis("first", 100);
+    const second = makeAnalysis("second", 200);
+    const batch = {
+      candidateContent: { role: "model", parts: [
+        { functionCall: { id: "sales-a", name: "analyzeSales", args: {} } },
+        { functionCall: { id: "sales-b", name: "analyzeSales", args: {} } },
+        { functionCall: { id: "sales-fail", name: "analyzeSales", args: {} } },
+      ] },
+      functionCalls: [
+        { id: "sales-a", name: "analyzeSales", args: {} },
+        { id: "sales-b", name: "analyzeSales", args: {} },
+        { id: "sales-fail", name: "analyzeSales", args: {} },
+      ],
+    };
+    const gemini = makeMockGemini([batch, finalGeminiResponse()]);
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: gemini,
+      sessionStore: new SessionStore(),
+      executeTool: mockedToolExecutor([
+        { ok: true, data: first, evidence: first.evidence },
+        { ok: true, data: second, evidence: second.evidence },
+        { ok: false, error: { code: "INVALID_ARGUMENTS", message: "failed" }, evidence: {} },
+      ]),
+    }, { message: "Compare sales." });
+
+    assert.deepEqual(response.salesAnalyses, [first, second]);
+    assert.equal(response.salesAnalyses[0].evidence.orderIds.length, 100);
+    assert.equal(response.traces[2].status, "error");
+    assert.deepEqual(response.campaignComparisons, []);
+    const modelToolResult = gemini.calls[1].contents
+      .flatMap((content) => content.parts ?? [])
+      .find((part) => part.functionResponse?.name === "analyzeSales")
+      .functionResponse.response.output;
+    assert.equal(modelToolResult.evidenceSummary.totalOrderIdsCount, 100);
+  });
+
+  it("returns an empty array when no analyzeSales call succeeds", async () => {
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([finalGeminiResponse()]),
+      sessionStore: new SessionStore(),
+    }, { message: "Hello" });
+    assert.deepEqual(response.salesAnalyses, []);
   });
 });

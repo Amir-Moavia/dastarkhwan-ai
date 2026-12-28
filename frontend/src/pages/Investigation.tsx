@@ -215,6 +215,7 @@ export function Investigation() {
         evidence: res.evidence,
         traces: res.traces,
         campaignComparisons: res.campaignComparisons,
+        salesAnalyses: res.salesAnalyses,
       };
 
       setSessionFailure(null);

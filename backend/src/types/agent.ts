@@ -408,6 +408,7 @@ export interface AgentQueryResponse {
   evidence: EvidenceReferences;
   traces: ToolExecutionTrace[];
   campaignComparisons: CompareCampaignsOutput[];
+  salesAnalyses: AnalyzeSalesOutput[];
   proposal?: CampaignProposal;
   budgetScope: BudgetScopeInfo;
 }

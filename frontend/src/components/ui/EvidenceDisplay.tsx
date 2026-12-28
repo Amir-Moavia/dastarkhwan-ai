@@ -118,9 +118,6 @@ export function EvidenceDisplay({
         <span className="eyebrow" style={{ marginBottom: 0 }}>
           EVIDENCE
         </span>
-        {responseSource === "gemini_analysis" && (
-          <span className="panel-tag">AI INTERPRETATION</span>
-        )}
         {responseSource === "deterministic_limit_summary" && (
           <span className="panel-tag">DETERMINISTIC LIMIT SUMMARY</span>
         )}

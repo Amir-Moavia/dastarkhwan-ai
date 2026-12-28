@@ -73,6 +73,39 @@ export interface DateRange {
   endDate: string;
 }
 
+export interface PeriodSalesMetrics {
+  dateRange: DateRange;
+  completedRevenuePkr: number;
+  completedOrderCount: number;
+  cancelledOrderCount: number;
+  cancelledPotentialValuePkr: number;
+  averageOrderValuePkr: number;
+  zeroDenominatorFlagged: boolean;
+}
+
+export interface ChannelSalesComparison {
+  channel: string;
+  baselineCompletedRevenuePkr: number;
+  currentCompletedRevenuePkr: number;
+  deltaRevenuePkr: number;
+  baselineCompletedOrders: number;
+  currentCompletedOrders: number;
+  baselineCancelledOrders: number;
+  currentCancelledOrders: number;
+}
+
+export interface AnalyzeSalesOutput {
+  dayType: "all" | "weekend" | "weekday";
+  channelFilter: Channel | "all";
+  baseline: PeriodSalesMetrics;
+  current: PeriodSalesMetrics;
+  deltaRevenuePkr: number;
+  deltaRevenuePct: number;
+  percentageDenominatorZeroFlagged: boolean;
+  byChannel: ChannelSalesComparison[];
+  evidence: EvidenceReferences;
+}
+
 export interface EvidenceReferences {
   orderIds?: string[];
   customerIds?: string[];
@@ -259,6 +292,7 @@ export interface AgentQueryResponse {
   evidence: EvidenceReferences;
   traces: ToolExecutionTrace[];
   campaignComparisons: CompareCampaignsOutput[];
+  salesAnalyses: AnalyzeSalesOutput[];
   proposal?: CampaignProposal;
   budgetScope: BudgetScopeInfo;
 }

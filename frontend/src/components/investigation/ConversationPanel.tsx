@@ -2,6 +2,7 @@ import { useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
 import type { StoredInvestigation, WorkspaceError } from "../../types/investigation";
 import { CampaignComparison } from "../CampaignComparison";
 import { EvidenceDisplay } from "../ui/EvidenceDisplay";
+import { SalesAnalysis } from "../SalesAnalysis";
 import { MessageText } from "./MessageText";
 
 const EXAMPLE_QUESTIONS = [
@@ -141,8 +142,15 @@ export function ConversationPanel({
             )}
 
             <div className="chat-bubble-text">
+              {msg.role === "assistant" && msg.responseSource === "gemini_analysis" && (
+                <div className="eyebrow chat-answer-label">AI INTERPRETATION</div>
+              )}
               <MessageText text={msg.text} role={msg.role} />
             </div>
+
+            {msg.role === "assistant" && msg.salesAnalyses && msg.salesAnalyses.length > 0 && (
+              <SalesAnalysis analyses={msg.salesAnalyses} />
+            )}
 
             {msg.role === "assistant" && msg.campaignComparisons && msg.campaignComparisons.length > 0 && (
               <CampaignComparison comparisons={msg.campaignComparisons} />

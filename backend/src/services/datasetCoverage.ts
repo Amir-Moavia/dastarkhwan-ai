@@ -1,6 +1,39 @@
-import type { DatasetCoverage } from "../types/agent.js";
+import type { DatasetCoverage, DateRange } from "../types/agent.js";
 import type { SaleOrder } from "../types/data.js";
-import { assertValidIsoDate } from "../tools/finance.js";
+import { addDaysUtc, assertValidIsoDate } from "../tools/finance.js";
+
+export interface SalesComparisonPeriods {
+  baselinePeriod: DateRange;
+  currentPeriod: DateRange;
+}
+
+/**
+ * Resolves the default comparison to the latest two consecutive 28-calendar-day
+ * windows fully contained in dataset coverage. Returns null when coverage is
+ * unavailable or too short for both windows.
+ */
+export function resolveDefaultSalesComparisonPeriods(
+  coverage: DatasetCoverage
+): SalesComparisonPeriods | null {
+  if (
+    !coverage.hasUsableSalesDateCoverage ||
+    !coverage.earliestOrderDate ||
+    !coverage.latestOrderDate
+  ) {
+    return null;
+  }
+
+  const currentEnd = coverage.latestOrderDate;
+  const currentStart = addDaysUtc(currentEnd, -27);
+  const baselineEnd = addDaysUtc(currentStart, -1);
+  const baselineStart = addDaysUtc(baselineEnd, -27);
+  if (baselineStart < coverage.earliestOrderDate) return null;
+
+  return {
+    baselinePeriod: { startDate: baselineStart, endDate: baselineEnd },
+    currentPeriod: { startDate: currentStart, endDate: currentEnd },
+  };
+}
 
 /**
  * Derives backend-authoritative sales date coverage from actual order records.

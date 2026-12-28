@@ -1182,6 +1182,164 @@ td {
   word-break: break-word;
 }
 
+.chat-answer-label {
+  margin-bottom: 5px;
+  color: #777d74;
+  font-size: 8px;
+}
+
+.sales-analysis-panel {
+  min-width: 0;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e1e5dc;
+  color: #252b27;
+}
+
+.sales-analysis-heading p,
+.sales-analysis-scope {
+  margin: 4px 0 9px;
+  color: #777d74;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.sales-analysis-periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sales-analysis-period {
+  min-width: 0;
+  padding: 9px 0;
+  border-top: 1px solid #eeece4;
+}
+
+.sales-analysis-period h4,
+.sales-analysis-result > h3 {
+  margin: 0;
+  color: #294333;
+  font-size: 11px;
+}
+
+.sales-analysis-range {
+  margin: 3px 0 7px;
+  color: #68716a;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.sales-analysis-metrics {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.sales-analysis-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+}
+
+.sales-analysis-metrics dt {
+  color: #68716a;
+}
+
+.sales-analysis-metrics dd {
+  margin: 0;
+  color: #294333;
+  font-weight: 600;
+  text-align: right;
+}
+
+.sales-analysis-delta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #eeece4;
+  color: #526c59;
+  font-size: 10px;
+}
+
+.sales-analysis-delta strong {
+  text-align: right;
+}
+
+.sales-analysis-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 4px 0 8px;
+  border-top: 1px solid #eeece4;
+}
+
+.sales-analysis-table {
+  width: 100%;
+  min-width: 610px;
+  border-collapse: collapse;
+  font-size: 9px;
+}
+
+.sales-analysis-table th,
+.sales-analysis-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eeece4;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sales-analysis-table th:first-child,
+.sales-analysis-table td:first-child {
+  text-align: left;
+}
+
+.sales-analysis-table thead th {
+  color: #68716a;
+  font-weight: 600;
+}
+
+.sales-analysis-table tbody th {
+  color: #294333;
+  font-weight: 600;
+}
+
+.sales-analysis-evidence {
+  display: grid;
+  gap: 3px;
+  padding-top: 7px;
+  color: #777d74;
+  font-size: 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.sales-analysis-evidence strong {
+  color: #526c59;
+}
+
+.sales-analysis-result + .sales-analysis-result {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e1e5dc;
+}
+
+@media (max-width: 560px) {
+  .sales-analysis-periods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sales-analysis-delta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sales-analysis-delta strong {
+    text-align: left;
+  }
+}
+
 .campaign-comparison {
   min-width: 0;
   margin-top: 15px;

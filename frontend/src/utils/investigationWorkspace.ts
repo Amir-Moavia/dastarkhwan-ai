@@ -2,6 +2,7 @@ import type {
   AgentQueryResponse,
   AgentConstraintsResponse,
   AgentResponseSource,
+  AnalyzeSalesOutput,
   BudgetScopeInfo,
   CampaignProposal,
   CompareCampaignsOutput,
@@ -20,6 +21,7 @@ import {
   parseCampaignRules,
   parseCampaignProposal,
   parseCompareCampaignsOutput,
+  parseAnalyzeSalesOutput,
 } from "./campaignContract";
 
 export const STORAGE_KEY = "dastarkhwan_investigation_workspace_v1";
@@ -471,6 +473,21 @@ function normalizeMessage(value: unknown): ChatMessage | null {
         comparisons.push(comparison);
       }
       if (valid) message.campaignComparisons = comparisons;
+    }
+  }
+  if (value.role === "assistant" && value.salesAnalyses !== undefined) {
+    if (Array.isArray(value.salesAnalyses)) {
+      const analyses: AnalyzeSalesOutput[] = [];
+      let valid = true;
+      for (const rawAnalysis of value.salesAnalyses) {
+        const analysis = parseAnalyzeSalesOutput(rawAnalysis);
+        if (!analysis) {
+          valid = false;
+          break;
+        }
+        analyses.push(analysis);
+      }
+      if (valid) message.salesAnalyses = analyses;
     }
   }
   const proposal = normalizeProposal(value.proposal);
