@@ -178,6 +178,29 @@ export type ProposalFinancials = CampaignFinancials;
 
 export type EligibleCustomerCountSource = "verified_segment" | "explicit_assumption";
 
+export interface CampaignSimulationResult {
+  campaignId: string;
+  name: string;
+  targetSegment?: CustomerSegmentName;
+  eligibleCustomerCountSource: EligibleCustomerCountSource;
+  assumptions: CampaignAssumptions;
+  pricingReference: {
+    referenceDate: string;
+    menuItemsUsed: Array<{
+      itemId: string;
+      sellingPricePkr: number;
+      foodCostPkr: number;
+    }>;
+  };
+  projectedFinancials: CampaignFinancials;
+  evidence: EvidenceReferences;
+}
+
+export interface CompareCampaignsOutput {
+  simulations: CampaignSimulationResult[];
+  evidence: EvidenceReferences;
+}
+
 export interface ValidationCheck {
   name: string;
   passed: boolean;
@@ -235,6 +258,7 @@ export interface AgentQueryResponse {
   answer: string;
   evidence: EvidenceReferences;
   traces: ToolExecutionTrace[];
+  campaignComparisons: CompareCampaignsOutput[];
   proposal?: CampaignProposal;
   budgetScope: BudgetScopeInfo;
 }

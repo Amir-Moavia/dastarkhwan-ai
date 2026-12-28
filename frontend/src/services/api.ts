@@ -7,6 +7,7 @@ import type {
   AgentRejectRequest,
   AgentRejectResponse,
   BudgetScopeInfo,
+  CompareCampaignsOutput,
   CampaignProposal,
   CampaignRules,
   Customer,
@@ -23,6 +24,7 @@ import {
   parseBudgetScopeInfo,
   parseCampaignRules,
   parseCampaignProposal,
+  parseCompareCampaignsOutput,
   parseEvidenceReferences,
   parseValidationViolation,
 } from "../utils/campaignContract";
@@ -211,11 +213,20 @@ function assertAgentQueryResponse(body: unknown): AgentQueryResponse {
   if (body.proposal !== undefined && parseCampaignProposal(body.proposal) === null) {
     throw invalid();
   }
+  let campaignComparisons: CompareCampaignsOutput[] = [];
+  if (body.campaignComparisons !== undefined) {
+    if (!Array.isArray(body.campaignComparisons)) throw invalid();
+    for (const comparison of body.campaignComparisons) {
+      const parsedComparison = parseCompareCampaignsOutput(comparison);
+      if (!parsedComparison) throw invalid();
+      campaignComparisons.push(parsedComparison);
+    }
+  }
   if (parseBudgetScopeInfo(body.budgetScope) === null) {
     throw invalid();
   }
 
-  return body as unknown as AgentQueryResponse;
+  return { ...body, campaignComparisons } as unknown as AgentQueryResponse;
 }
 
 function assertAgentApproveResponse(body: unknown): AgentApproveResponse {

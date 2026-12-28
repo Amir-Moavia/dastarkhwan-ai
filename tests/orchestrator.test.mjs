@@ -509,3 +509,224 @@ describe("Phase 2C Stage 3 — Agent Orchestrator", () => {
     );
   });
 });
+
+const mockFinancials = {
+  derivedRedemptionCount: 6,
+  grossRevenuePkr: 18000,
+  eligibleGrossRevenuePkr: 9000,
+  discountExpenditurePkr: 900,
+  discountedRevenuePkr: 8100,
+  foodCostPkr: 3000,
+  contributionProfitPkr: 5100,
+  contributionMarginPct: 62.96,
+  zeroDenominatorFlagged: false,
+};
+
+function mockComparison(label) {
+  const simulation = (campaignId, name) => ({
+    campaignId,
+    name,
+    targetSegment: "frequent",
+    eligibleCustomerCountSource: "verified_segment",
+    assumptions: validAssumptions,
+    pricingReference: {
+      referenceDate: validAssumptions.referenceDate,
+      menuItemsUsed: [{ itemId: "ITEM-007", sellingPricePkr: 1500, foodCostPkr: 500 }],
+    },
+    projectedFinancials: mockFinancials,
+    evidence: { itemIds: ["ITEM-007"], dateRanges: [] },
+  });
+  return {
+    simulations: [
+      simulation(`${label}-a`, `${label} candidate A`),
+      simulation(`${label}-b`, `${label} candidate B`),
+    ],
+    evidence: { itemIds: ["ITEM-007"] },
+  };
+}
+
+function mockedToolExecutor(results) {
+  let index = 0;
+  return (toolName, _bundle, args) => {
+    const result = results[index++];
+    const timestamp = new Date().toISOString();
+    return {
+      ...result,
+      evidence: result.evidence ?? {},
+      trace: {
+        traceId: `mock-trace-${index}`,
+        toolName,
+        status: result.ok ? "success" : "error",
+        startedAt: timestamp,
+        completedAt: timestamp,
+        durationMs: 0,
+        sanitizedArgs: args,
+        ...(result.ok ? { resultSummary: `${toolName} mock result` } : { error: "mock failure" }),
+      },
+    };
+  };
+}
+
+function functionCall(name, id) {
+  const call = { id, name, args: name === "compareCampaigns" ? { candidates: [] } : {} };
+  return {
+    candidateContent: { role: "model", parts: [{ functionCall: call }] },
+    functionCalls: [call],
+  };
+}
+
+function finalGeminiResponse(text = "Done.") {
+  return {
+    candidateContent: { role: "model", parts: [{ text }] },
+    text,
+    functionCalls: [],
+  };
+}
+
+describe("Stage 4C.1 structured campaign comparisons", () => {
+  it("returns one complete successful comparison and preserves session/investigation IDs", async () => {
+    const store = new SessionStore();
+    const comparison = mockComparison("one");
+    const gemini = makeMockGemini([functionCall("compareCampaigns", "cmp-1"), finalGeminiResponse()]);
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: gemini,
+      sessionStore: store,
+      executeTool: mockedToolExecutor([{ ok: true, data: comparison, evidence: comparison.evidence }]),
+    }, { message: "Compare two options" });
+
+    assert.deepEqual(response.campaignComparisons, [comparison]);
+    assert.equal(response.sessionId, store.requireSession(response.sessionId).sessionId);
+    assert.equal(response.investigationId, store.requireInvestigation(response.sessionId, response.investigationId).investigationId);
+    assert.equal(response.proposal, undefined);
+  });
+
+  it("preserves multiple successful comparison outputs in execution order", async () => {
+    const store = new SessionStore();
+    const first = mockComparison("first");
+    const second = mockComparison("second");
+    const batch = {
+      candidateContent: { role: "model", parts: [{ functionCall: { id: "cmp-a", name: "compareCampaigns", args: {} } }, { functionCall: { id: "cmp-b", name: "compareCampaigns", args: {} } }] },
+      functionCalls: [
+        { id: "cmp-a", name: "compareCampaigns", args: {} },
+        { id: "cmp-b", name: "compareCampaigns", args: {} },
+      ],
+    };
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([batch, finalGeminiResponse()]),
+      sessionStore: store,
+      executeTool: mockedToolExecutor([
+        { ok: true, data: first, evidence: first.evidence },
+        { ok: true, data: second, evidence: second.evidence },
+      ]),
+    }, { message: "Compare two sets" });
+    assert.deepEqual(response.campaignComparisons, [first, second]);
+  });
+
+  it("excludes failed comparisons and returns an empty array when none succeeded", async () => {
+    const failed = { ok: false, error: { code: "EXECUTION_ERROR", message: "invalid comparison" } };
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([functionCall("compareCampaigns", "cmp-fail"), finalGeminiResponse()]),
+      sessionStore: new SessionStore(),
+      executeTool: mockedToolExecutor([failed]),
+    }, { message: "Compare invalid options" });
+    assert.deepEqual(response.campaignComparisons, []);
+    assert.equal(response.traces[0].status, "error");
+  });
+
+  it("keeps a comparison when a later validation creates the existing pending proposal", async () => {
+    const store = new SessionStore();
+    const comparison = mockComparison("validated");
+    const validation = {
+      campaignId: "validated-a",
+      valid: true,
+      eligibleCustomerCountSource: "verified_segment",
+      checks: [],
+      violations: [],
+      recalculatedFinancials: mockFinancials,
+      assumptionsUsed: validAssumptions,
+      remainingBudgetBeforePkr: 150000,
+      remainingBudgetAfterPkr: 149100,
+      evidence: { itemIds: ["ITEM-007"] },
+    };
+    const batch = {
+      candidateContent: { role: "model", parts: [{ functionCall: { id: "cmp-v", name: "compareCampaigns", args: {} } }, { functionCall: { id: "val-v", name: "validateCampaign", args: {} } }] },
+      functionCalls: [
+        { id: "cmp-v", name: "compareCampaigns", args: {} },
+        { id: "val-v", name: "validateCampaign", args: { campaignId: "validated-a", assumptions: validAssumptions } },
+      ],
+    };
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: makeMockGemini([batch, finalGeminiResponse("Proposal available.")]),
+      sessionStore: store,
+      executeTool: mockedToolExecutor([
+        { ok: true, data: comparison, evidence: comparison.evidence },
+        { ok: true, data: validation, evidence: validation.evidence },
+      ]),
+      now: () => 1_800_000_000_000,
+    }, { message: "Compare and validate" });
+    assert.deepEqual(response.campaignComparisons, [comparison]);
+    assert.equal(response.proposal.status, "PENDING_APPROVAL");
+    assert.equal(response.proposal.executed, false);
+    assert.equal(response.proposal.campaignId, validation.campaignId);
+  });
+
+  it("preserves collected comparisons in deterministic eight-call limit responses", async () => {
+    const store = new SessionStore();
+    const first = mockComparison("limit-first");
+    const second = mockComparison("limit-second");
+    const calls = Array.from({ length: 8 }, (_, index) => ({
+      id: `limit-${index}`,
+      name: index === 1 || index === 6 ? "compareCampaigns" : "analyzeCustomer",
+      args: {},
+    }));
+    const batch = {
+      candidateContent: { role: "model", parts: calls.map((functionCall) => ({ functionCall })) },
+      functionCalls: calls,
+    };
+    const results = calls.map((call) => {
+      if (call.name !== "compareCampaigns") return { ok: true, data: {}, evidence: {} };
+      const data = call.id === "limit-1" ? first : second;
+      return { ok: true, data, evidence: data.evidence };
+    });
+    const gemini = makeMockGemini([batch]);
+    const response = await runInvestigationTurn({
+      bundle,
+      geminiClient: gemini,
+      sessionStore: store,
+      executeTool: mockedToolExecutor(results),
+    }, { message: "Use the full tool budget" });
+    assert.equal(response.status, "tool_limit_reached");
+    assert.deepEqual(response.campaignComparisons, [first, second]);
+    assert.equal(gemini.calls.length, 1);
+  });
+
+  it("does not leak comparison results from an earlier query turn", async () => {
+    const store = new SessionStore();
+    const comparison = mockComparison("first-turn");
+    const gemini = makeMockGemini([
+      functionCall("compareCampaigns", "turn-one-cmp"),
+      finalGeminiResponse("First turn complete."),
+      finalGeminiResponse("Second turn has no comparison."),
+    ]);
+    const deps = {
+      bundle,
+      geminiClient: gemini,
+      sessionStore: store,
+      executeTool: mockedToolExecutor([{ ok: true, data: comparison, evidence: comparison.evidence }]),
+    };
+    const firstTurn = await runInvestigationTurn(deps, { message: "Compare options" });
+    const secondTurn = await runInvestigationTurn(deps, {
+      sessionId: firstTurn.sessionId,
+      investigationId: firstTurn.investigationId,
+      message: "Tell me more without a new comparison",
+    });
+    assert.deepEqual(firstTurn.campaignComparisons, [comparison]);
+    assert.deepEqual(secondTurn.campaignComparisons, []);
+    assert.equal(secondTurn.sessionId, firstTurn.sessionId);
+    assert.equal(secondTurn.investigationId, firstTurn.investigationId);
+  });
+});

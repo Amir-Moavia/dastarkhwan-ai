@@ -5,7 +5,9 @@ import type {
   CampaignFinancials,
   CampaignProposal,
   CampaignRules,
+  CampaignSimulationResult,
   Channel,
+  CompareCampaignsOutput,
   CustomerSegmentName,
   DateRange,
   DayOfWeek,
@@ -232,6 +234,98 @@ export function parseCampaignFinancials(value: unknown): CampaignFinancials | nu
     contributionMarginPct: value.contributionMarginPct as number,
     zeroDenominatorFlagged: value.zeroDenominatorFlagged,
   };
+}
+
+export function parseCampaignSimulationResult(value: unknown): CampaignSimulationResult | null {
+  if (
+    !isRecord(value) ||
+    !isNonEmptyString(value.campaignId) ||
+    !isNonEmptyString(value.name) ||
+    typeof value.eligibleCustomerCountSource !== "string" ||
+    !ELIGIBLE_CUSTOMER_COUNT_SOURCES.has(
+      value.eligibleCustomerCountSource as EligibleCustomerCountSource
+    )
+  ) {
+    return null;
+  }
+  if (
+    value.targetSegment !== undefined &&
+    !isCustomerSegmentName(value.targetSegment)
+  ) {
+    return null;
+  }
+
+  const assumptions = parseCampaignAssumptions(value.assumptions);
+  const projectedFinancials = parseCampaignFinancials(value.projectedFinancials);
+  const evidence = parseEvidenceReferences(value.evidence);
+  if (
+    !assumptions ||
+    !Number.isSafeInteger(assumptions.eligibleCustomerCount) ||
+    assumptions.eligibleCustomerCount < 0 ||
+    assumptions.expectedRedemptionRate < 0 ||
+    assumptions.expectedRedemptionRate > 1 ||
+    assumptions.discountPct < 0 ||
+    assumptions.discountPct > 100 ||
+    assumptions.scheduledDays.length === 0 ||
+    !projectedFinancials ||
+    !evidence ||
+    !isRecord(value.pricingReference)
+  ) {
+    return null;
+  }
+
+  const pricingReference = value.pricingReference;
+  if (
+    !isNonEmptyString(pricingReference.referenceDate) ||
+    !Array.isArray(pricingReference.menuItemsUsed)
+  ) {
+    return null;
+  }
+  const menuItemsUsed: CampaignSimulationResult["pricingReference"]["menuItemsUsed"] = [];
+  for (const item of pricingReference.menuItemsUsed) {
+    if (
+      !isRecord(item) ||
+      !isNonEmptyString(item.itemId) ||
+      !isFiniteNumber(item.sellingPricePkr) ||
+      !isFiniteNumber(item.foodCostPkr)
+    ) {
+      return null;
+    }
+    menuItemsUsed.push({
+      itemId: item.itemId,
+      sellingPricePkr: item.sellingPricePkr,
+      foodCostPkr: item.foodCostPkr,
+    });
+  }
+
+  return {
+    campaignId: value.campaignId,
+    name: value.name,
+    ...(value.targetSegment !== undefined
+      ? { targetSegment: value.targetSegment }
+      : {}),
+    eligibleCustomerCountSource:
+      value.eligibleCustomerCountSource as EligibleCustomerCountSource,
+    assumptions,
+    pricingReference: { referenceDate: pricingReference.referenceDate, menuItemsUsed },
+    projectedFinancials,
+    evidence,
+  };
+}
+
+export function parseCompareCampaignsOutput(value: unknown): CompareCampaignsOutput | null {
+  if (!isRecord(value) || !Array.isArray(value.simulations) || value.simulations.length < 2) {
+    return null;
+  }
+  const evidence = parseEvidenceReferences(value.evidence);
+  if (!evidence) return null;
+  const simulations: CampaignSimulationResult[] = [];
+  for (const item of value.simulations) {
+    const simulation = parseCampaignSimulationResult(item);
+    if (!simulation) return null;
+    simulations.push(simulation);
+  }
+  return { simulations, evidence };
 }
 
 function isValidationValue(value: unknown): value is string | number | boolean {

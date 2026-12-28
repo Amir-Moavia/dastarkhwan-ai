@@ -214,6 +214,7 @@ export function Investigation() {
         maxToolCalls: res.maxToolCalls,
         evidence: res.evidence,
         traces: res.traces,
+        campaignComparisons: res.campaignComparisons,
       };
 
       setSessionFailure(null);

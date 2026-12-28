@@ -4,6 +4,7 @@ import type {
   AgentResponseSource,
   BudgetScopeInfo,
   CampaignProposal,
+  CompareCampaignsOutput,
   DateRange,
   EvidenceReferences,
   InvestigationStatus,
@@ -18,6 +19,7 @@ import {
   parseBudgetScopeInfo,
   parseCampaignRules,
   parseCampaignProposal,
+  parseCompareCampaignsOutput,
 } from "./campaignContract";
 
 export const STORAGE_KEY = "dastarkhwan_investigation_workspace_v1";
@@ -455,6 +457,21 @@ function normalizeMessage(value: unknown): ChatMessage | null {
     message.traces = value.traces
       .map((trace) => normalizeTrace(trace))
       .filter((trace): trace is ToolExecutionTrace => trace !== null);
+  }
+  if (value.role === "assistant" && value.campaignComparisons !== undefined) {
+    if (Array.isArray(value.campaignComparisons)) {
+      const comparisons: CompareCampaignsOutput[] = [];
+      let valid = true;
+      for (const rawComparison of value.campaignComparisons) {
+        const comparison = parseCompareCampaignsOutput(rawComparison);
+        if (!comparison) {
+          valid = false;
+          break;
+        }
+        comparisons.push(comparison);
+      }
+      if (valid) message.campaignComparisons = comparisons;
+    }
   }
   const proposal = normalizeProposal(value.proposal);
   if (proposal) message.proposal = proposal;

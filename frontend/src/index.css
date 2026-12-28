@@ -1182,6 +1182,232 @@ td {
   word-break: break-word;
 }
 
+.campaign-comparison {
+  min-width: 0;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #e1e5dc;
+}
+
+.campaign-comparison-heading,
+.campaign-comparison-output > h4 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.campaign-comparison-heading h3 {
+  margin: 3px 0 0;
+  color: #193b30;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.campaign-comparison-heading > p {
+  max-width: 360px;
+  margin: 0;
+  color: #68716a;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.campaign-comparison-output {
+  min-width: 0;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid #e9ebe4;
+}
+
+.campaign-comparison-output > h4 {
+  align-items: baseline;
+  margin: 0 0 9px;
+  color: #294333;
+  font-size: 11px;
+}
+
+.campaign-comparison-output > h4 span {
+  color: #777d74;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.campaign-comparison-candidates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.campaign-comparison-candidate {
+  min-width: 0;
+  padding: 11px;
+  border-left: 2px solid #8a9d83;
+  background: #f8f8f3;
+}
+
+.campaign-comparison-candidate-heading {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e3e6de;
+}
+
+.campaign-comparison-candidate-heading h4 {
+  width: 100%;
+  margin: 0;
+  color: #193b30;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.campaign-comparison-candidate-heading code {
+  max-width: 100%;
+  color: #6c756c;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.campaign-comparison-segment {
+  color: #526c59;
+  font-size: 9px;
+}
+
+.campaign-comparison-block {
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.campaign-comparison-block h5 {
+  margin: 0 0 6px;
+  color: #35543d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+
+.campaign-comparison-details,
+.campaign-comparison-financials {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.campaign-comparison-details > div,
+.campaign-comparison-financial-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.campaign-comparison-details dt,
+.campaign-comparison-financial-row > span {
+  color: #71786f;
+}
+
+.campaign-comparison-details dd,
+.campaign-comparison-financial-row > strong {
+  min-width: 0;
+  margin: 0;
+  color: #303832;
+  font-size: 9px;
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.campaign-comparison-note,
+.campaign-comparison-reference,
+.campaign-comparison-empty {
+  margin: 6px 0 0;
+  color: #777d74;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.campaign-comparison-flag {
+  color: #845c19;
+  font-weight: 650;
+}
+
+.campaign-comparison-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.campaign-comparison-pricing {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9px;
+}
+
+.campaign-comparison-pricing th,
+.campaign-comparison-pricing td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #e5e8e0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.campaign-comparison-pricing th {
+  color: #68716a;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.campaign-comparison-pricing td {
+  color: #303832;
+}
+
+.campaign-comparison-evidence-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campaign-comparison-evidence-list li {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.55fr) minmax(0, 1.45fr);
+  gap: 8px;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.campaign-comparison-evidence-list li span { color: #71786f; }
+.campaign-comparison-evidence-list li strong { min-width: 0; color: #303832; font-size: 9px; font-weight: 550; overflow-wrap: anywhere; }
+.campaign-comparison-customer-refs details { min-width: 0; color: #59645b; font-size: 9px; }
+.campaign-comparison-customer-refs summary { cursor: pointer; }
+.campaign-comparison-customer-refs details div { margin-top: 4px; color: #303832; overflow-wrap: anywhere; }
+
+.campaign-comparison-output-evidence {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e8e0;
+}
+
+.campaign-comparison-output-evidence > strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #59645b;
+  font-size: 9px;
+}
+
+.campaign-comparison-output-evidence .campaign-comparison-empty { margin-top: 0; }
+
 .msg-body {
   display: flex;
   flex-direction: column;
@@ -1955,4 +2181,8 @@ td {
   .campaign-action-buttons { justify-content: flex-end; }
   .campaign-proposal-heading { flex-direction: column; }
   .campaign-proposal-badges { align-items: flex-start; }
+  .campaign-comparison-heading { flex-direction: column; }
+  .campaign-comparison-heading > p { text-align: left; }
+  .campaign-comparison-candidates { grid-template-columns: minmax(0, 1fr); }
+  .campaign-comparison-candidate { padding: 10px; }
 }

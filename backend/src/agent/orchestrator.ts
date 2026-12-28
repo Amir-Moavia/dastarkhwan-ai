@@ -5,6 +5,7 @@ import type {
   AgentQueryRequest,
   AgentQueryResponse,
   CampaignProposal,
+  CompareCampaignsOutput,
   EvidenceReferences,
   ValidateCampaignOutput,
 } from "../types/agent.js";
@@ -33,6 +34,7 @@ export interface OrchestratorDeps {
   geminiClient: GeminiClient;
   sessionStore: SessionStore;
   now?: () => number;
+  executeTool?: typeof executeRegisteredTool;
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -164,6 +166,8 @@ export async function runInvestigationTurn(
   });
 
   const turnTraces: ToolExecutionTrace[] = [];
+  const turnCampaignComparisons: CompareCampaignsOutput[] = [];
+  const executeTool = deps.executeTool ?? executeRegisteredTool;
   let turnEvidence: EvidenceReferences = {};
   let activeProposal: CampaignProposal | undefined = investigation.activeProposalId
     ? session.proposals.get(investigation.activeProposalId)
@@ -194,6 +198,7 @@ export async function runInvestigationTurn(
         answer: geminiResult.text ?? "",
         evidence: turnEvidence,
         traces: turnTraces,
+        campaignComparisons: turnCampaignComparisons,
         ...(activeProposal ? { proposal: structuredClone(activeProposal) } : {}),
         budgetScope: deps.sessionStore.getBudgetScope(session.sessionId),
       };
@@ -234,7 +239,7 @@ export async function runInvestigationTurn(
         };
       }
 
-      const execResult = executeRegisteredTool(
+      const execResult = executeTool(
         call.name!,
         deps.bundle,
         effectiveArgs,
@@ -250,6 +255,11 @@ export async function runInvestigationTurn(
 
       turnTraces.push(structuredClone(execResult.trace));
       turnEvidence = mergeEvidence(turnEvidence, execResult.evidence);
+      if (call.name === "compareCampaigns" && execResult.ok && execResult.data) {
+        turnCampaignComparisons.push(
+          structuredClone(execResult.data as CompareCampaignsOutput)
+        );
+      }
 
       // Proposal creation strictly from backend-verified validateCampaign output
       if (call.name === "validateCampaign" && execResult.ok && execResult.data) {
@@ -321,6 +331,7 @@ export async function runInvestigationTurn(
         ),
         evidence: turnEvidence,
         traces: turnTraces,
+        campaignComparisons: turnCampaignComparisons,
         ...(activeProposal ? { proposal: structuredClone(activeProposal) } : {}),
         budgetScope: deps.sessionStore.getBudgetScope(session.sessionId),
       };

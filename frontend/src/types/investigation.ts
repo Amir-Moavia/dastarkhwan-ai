@@ -1,6 +1,7 @@
 import type {
   AgentResponseSource,
   BudgetScopeInfo,
+  CompareCampaignsOutput,
   CampaignRules,
   CampaignProposalSummary,
   EvidenceReferences,
@@ -18,6 +19,7 @@ export interface ChatMessage {
   maxToolCalls?: number;
   evidence?: EvidenceReferences;
   traces?: ToolExecutionTrace[];
+  campaignComparisons?: CompareCampaignsOutput[];
   proposal?: CampaignProposalSummary;
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
 import type { StoredInvestigation, WorkspaceError } from "../../types/investigation";
+import { CampaignComparison } from "../CampaignComparison";
 import { EvidenceDisplay } from "../ui/EvidenceDisplay";
 import { MessageText } from "./MessageText";
 
@@ -142,6 +143,10 @@ export function ConversationPanel({
             <div className="chat-bubble-text">
               <MessageText text={msg.text} role={msg.role} />
             </div>
+
+            {msg.role === "assistant" && msg.campaignComparisons && msg.campaignComparisons.length > 0 && (
+              <CampaignComparison comparisons={msg.campaignComparisons} />
+            )}
 
             {msg.role === "assistant" && msg.traces && msg.traces.length > 0 && (
               <div className="turn-tools">

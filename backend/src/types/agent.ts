@@ -407,6 +407,7 @@ export interface AgentQueryResponse {
   answer: string;
   evidence: EvidenceReferences;
   traces: ToolExecutionTrace[];
+  campaignComparisons: CompareCampaignsOutput[];
   proposal?: CampaignProposal;
   budgetScope: BudgetScopeInfo;
 }
