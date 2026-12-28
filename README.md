@@ -6,6 +6,46 @@ Dastarkhwan AI brings sales investigation, customer segmentation, menu performan
 
 > **Demonstration scope:** This repository uses synthetic restaurant datasets. Campaign approval records a merchant decision only; the application does not send or execute campaigns.
 
+## Application Screenshots
+
+The following screenshots were captured from the running application using its synthetic demonstration data. Campaign projections are scenario outputs, and the proposal shown in Campaigns is pending merchant review.
+
+### Overview
+
+Restaurant-wide recorded performance totals and recent order activity.
+
+![Dastarkhwan AI Overview](docs/screenshots/overview.png)
+
+### Sales
+
+Completed revenue comparisons, order activity, and channel breakdown.
+
+![Dastarkhwan AI Sales Analysis](docs/screenshots/sales.png)
+
+### Customers
+
+Customer directory and segment information from the demonstration dataset.
+
+![Dastarkhwan AI Customers](docs/screenshots/customers.png)
+
+### Menu Performance
+
+Menu item and category performance, including backend-provided contribution metrics.
+
+![Dastarkhwan AI Menu Performance](docs/screenshots/menu-performance.png)
+
+### Investigation
+
+An investigation response with structured campaign simulations, assumptions, and projected financials. The comparison remains distinct from proposal validation and merchant approval.
+
+![Dastarkhwan AI Investigation](docs/screenshots/investigation.png)
+
+### Campaigns
+
+A validated proposal awaiting a merchant decision, with backend financials and validation checks. It has not been approved or executed.
+
+![Dastarkhwan AI Campaigns](docs/screenshots/campaigns.png)
+
 ## The problem
 
 Restaurant decisions often require information spread across sales, customer, menu, and promotion data. A sales change needs to be examined in the right period and order scope. Menu profitability needs to account for food cost. A promotion needs to be evaluated against explicit assumptions and merchant constraints—not treated as a guaranteed outcome.
