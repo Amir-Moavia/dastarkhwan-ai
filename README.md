@@ -150,8 +150,30 @@ Set `GEMINI_API_KEY` in that file. Do not commit credentials. The environment va
 | `GEMINI_API_KEY` | Backend Gemini credential | No default; required for Gemini requests |
 | `GEMINI_MODEL` | Gemini model name | `gemini-3-flash-preview` |
 | `GEMINI_REQUEST_TIMEOUT_MS` | Overall Gemini generation request timeout | `30000` ms |
+| `FIREBASE_PROJECT_ID` | Firebase Admin token-verification project | `gdp-event-fts7a2` |
 | `PORT` | Backend HTTP port | `8080` |
 | `CORS_ORIGIN` | Comma-separated allowed browser origins | `http://localhost:5173` |
+
+The backend uses Firebase Admin SDK Application Default Credentials (ADC) to verify ID tokens. For local development, authenticate the Google Cloud CLI with an identity authorized to use the Firebase project, then set up ADC with `gcloud auth application-default login`. On managed Google Cloud runtimes, use the runtime's attached service identity. Do not put service-account private keys in the repository.
+
+### Configure Firebase Authentication
+
+Google is the supported sign-in provider. Enable it in Firebase Authentication and ensure the local frontend host (normally `localhost`) is present in Firebase Authentication's authorized domains.
+
+Create `frontend/.env.local` with the Firebase Web app configuration values from project `gdp-event-fts7a2`:
+
+```dotenv
+VITE_FIREBASE_API_KEY=your_firebase_web_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
+VITE_FIREBASE_PROJECT_ID=gdp-event-fts7a2
+VITE_FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
+VITE_FIREBASE_APP_ID=your_firebase_app_id
+```
+
+These are frontend Firebase Web app configuration values, not backend credentials. Keep local configuration files out of version control and never place Firebase Admin credentials or Gemini credentials in `VITE_*` variables.
+
+The frontend waits for Firebase auth state, uses Google popup sign-in, and obtains the current Firebase ID token for each API request. Express verifies each bearer token with Firebase Admin before allowing access to data or agent routes. `GET /api/health` is intentionally public. CORS handles browser preflight requests before authentication middleware.
 
 ### Install dependencies
 
@@ -193,15 +215,15 @@ The Express application exposes read-only data routes and agent workflows:
 
 | Route | Purpose |
 | --- | --- |
-| `GET /api/health` | Backend health response |
-| `GET /api/customers` | Customer dataset |
-| `GET /api/sales` | Sales dataset |
-| `GET /api/menu` | Menu dataset |
-| `GET /api/campaign-rules` | Initial campaign rules |
-| `POST /api/agent/query` | Start or continue an investigation |
-| `POST /api/agent/constraints` | Update session-scoped campaign rules |
-| `POST /api/agent/approve` | Record merchant approval for a pending proposal |
-| `POST /api/agent/reject` | Record merchant rejection and feedback |
+| `GET /api/health` | Public backend health response |
+| `GET /api/customers` | Customer dataset (Firebase authentication required) |
+| `GET /api/sales` | Sales dataset (Firebase authentication required) |
+| `GET /api/menu` | Menu dataset (Firebase authentication required) |
+| `GET /api/campaign-rules` | Initial campaign rules (Firebase authentication required) |
+| `POST /api/agent/query` | Start or continue an investigation (Firebase authentication required) |
+| `POST /api/agent/constraints` | Update session-scoped campaign rules (Firebase authentication required) |
+| `POST /api/agent/approve` | Record merchant approval for a pending proposal (Firebase authentication required) |
+| `POST /api/agent/reject` | Record merchant rejection and feedback (Firebase authentication required) |
 
 ## Build and test
 

@@ -57,6 +57,14 @@ export class ApiError extends Error {
   }
 }
 
+export type ApiIdTokenProvider = () => Promise<string>;
+
+let apiIdTokenProvider: ApiIdTokenProvider | null = null;
+
+export function configureApiIdTokenProvider(provider: ApiIdTokenProvider | null): void {
+  apiIdTokenProvider = provider;
+}
+
 function parseValidationViolations(value: unknown): ValidationViolation[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const violations: ValidationViolation[] = [];
@@ -123,7 +131,19 @@ function parseErrorBody(
 }
 
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  if (!apiIdTokenProvider) {
+    throw new Error("Firebase Authentication is not initialized.");
+  }
+  if (init?.signal?.aborted) {
+    throw new DOMException("The request was aborted.", "AbortError");
+  }
+  const token = await apiIdTokenProvider();
+  if (init?.signal?.aborted) {
+    throw new DOMException("The request was aborted.", "AbortError");
+  }
+  const headers = new Headers(init?.headers);
+  headers.set("Authorization", `Bearer ${token}`);
+  const res = await fetch(url, { ...init, headers });
   let body: unknown = null;
   try {
     body = await res.json();

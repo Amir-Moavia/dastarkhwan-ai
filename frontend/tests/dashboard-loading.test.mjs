@@ -17,6 +17,7 @@ async function loadBundle(entry) {
 }
 
 const api = await loadBundle("services/api.ts");
+api.configureApiIdTokenProvider(async () => "test-firebase-id-token");
 const { createLatestRequestGuard } = await loadBundle("utils/latestRequestGuard.ts");
 const appSource = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
 

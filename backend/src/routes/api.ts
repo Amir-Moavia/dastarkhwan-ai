@@ -1,12 +1,14 @@
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import type { DatasetBundle } from "../types/data.js";
 
-export function createApiRouter(getData: () => DatasetBundle): Router {
+export function createApiRouter(getData: () => DatasetBundle, authenticate: RequestHandler): Router {
   const router = Router();
 
   router.get("/health", (_req, res) => {
     res.json({ status: "ok", service: "dastarkhwan-ai-backend" });
   });
+
+  router.use(authenticate);
 
   router.get("/customers", (_req, res) => {
     const { customers } = getData();

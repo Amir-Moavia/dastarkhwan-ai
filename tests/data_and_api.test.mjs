@@ -86,7 +86,12 @@ describe("Synthetic Dataset & Validation", () => {
 
 describe("Backend Read-Only API Endpoints", () => {
   it("serves /api/health, /api/customers, /api/sales, /api/menu, /api/campaign-rules", async () => {
-    const app = createApp();
+    const app = createApp({
+      verifyIdToken: async (token) => {
+        if (token !== "test-firebase-id-token") throw new Error("invalid test token");
+        return { uid: "test-user", aud: "gdp-event-fts7a2" };
+      },
+    });
     const server = http.createServer(app);
     await new Promise((resolve) => server.listen(0, resolve));
     const { port } = server.address();
@@ -96,16 +101,17 @@ describe("Backend Read-Only API Endpoints", () => {
       const health = await fetch(`${base}/api/health`).then((r) => r.json());
       assert.equal(health.status, "ok");
 
-      const customers = await fetch(`${base}/api/customers`).then((r) => r.json());
+      const headers = { Authorization: "Bearer test-firebase-id-token" };
+      const customers = await fetch(`${base}/api/customers`, { headers }).then((r) => r.json());
       assert.equal(customers.count, 100);
 
-      const sales = await fetch(`${base}/api/sales`).then((r) => r.json());
+      const sales = await fetch(`${base}/api/sales`, { headers }).then((r) => r.json());
       assert.equal(sales.count, 256);
 
-      const menu = await fetch(`${base}/api/menu`).then((r) => r.json());
+      const menu = await fetch(`${base}/api/menu`, { headers }).then((r) => r.json());
       assert.equal(menu.count, 18);
 
-      const rules = await fetch(`${base}/api/campaign-rules`).then((r) => r.json());
+      const rules = await fetch(`${base}/api/campaign-rules`, { headers }).then((r) => r.json());
       assert.equal(rules.data.max_discount_pct, 20);
     } finally {
       await new Promise((resolve) => server.close(resolve));

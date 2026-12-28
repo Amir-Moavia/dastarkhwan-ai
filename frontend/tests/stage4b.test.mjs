@@ -18,6 +18,7 @@ async function loadBundle(entry) {
 
 const contract = await loadBundle("utils/campaignContract.ts");
 const api = await loadBundle("services/api.ts");
+api.configureApiIdTokenProvider(async () => "test-firebase-id-token");
 const workspaceUtil = await loadBundle("utils/investigationWorkspace.ts");
 
 const rules = {
@@ -189,7 +190,8 @@ test("constraints API sends the exact payload and accepts a valid response", asy
     assert.deepEqual(await api.postAgentConstraints("session-1", rules), responseBody);
     assert.equal(captured.url, "/api/agent/constraints");
     assert.equal(captured.init.method, "POST");
-    assert.equal(captured.init.headers["Content-Type"], "application/json");
+    assert.equal(new Headers(captured.init.headers).get("Content-Type"), "application/json");
+    assert.equal(new Headers(captured.init.headers).get("Authorization"), "Bearer test-firebase-id-token");
     assert.deepEqual(JSON.parse(captured.init.body), { sessionId: "session-1", campaignRules: rules });
   } finally {
     globalThis.fetch = priorFetch;

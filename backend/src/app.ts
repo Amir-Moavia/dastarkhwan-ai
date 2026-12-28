@@ -7,12 +7,15 @@ import { GoogleGeminiClient, type GeminiClient } from "./agent/geminiClient.js";
 import { SessionStore } from "./agent/sessionStore.js";
 import { sanitizeErrorMessage } from "./agent/executionTrace.js";
 import type { DatasetBundle } from "./types/data.js";
+import { createFirebaseAuthMiddleware, type FirebaseIdTokenVerifier } from "./auth/firebaseAuth.js";
+import { verifyFirebaseIdToken } from "./auth/firebaseAdmin.js";
 
 export interface CreateAppOptions {
   dataDir?: string;
   geminiClient?: GeminiClient;
   sessionStore?: SessionStore;
   now?: () => number;
+  verifyIdToken?: FirebaseIdTokenVerifier;
 }
 
 export function createApp(optionsOrDataDir?: string | CreateAppOptions) {
@@ -50,8 +53,9 @@ export function createApp(optionsOrDataDir?: string | CreateAppOptions) {
 
   const geminiClient = options.geminiClient ?? new GoogleGeminiClient();
   const sessionStore = options.sessionStore ?? new SessionStore();
+  const authenticate = createFirebaseAuthMiddleware(options.verifyIdToken ?? verifyFirebaseIdToken);
 
-  app.use("/api", createApiRouter(getData));
+  app.use("/api", createApiRouter(getData, authenticate));
   app.use(
     "/api/agent",
     createAgentRouter({

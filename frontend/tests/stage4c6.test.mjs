@@ -18,6 +18,7 @@ async function loadBundle(entry) {
 
 const contract = await loadBundle("utils/campaignContract.ts");
 const api = await loadBundle("services/api.ts");
+api.configureApiIdTokenProvider(async () => "test-firebase-id-token");
 const workspace = await loadBundle("utils/investigationWorkspace.ts");
 const { SalesAnalysis } = await loadBundle("components/SalesAnalysis.tsx");
 

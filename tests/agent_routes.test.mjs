@@ -39,7 +39,14 @@ function makeMockGemini(responses) {
 }
 
 async function withServer(options, fn) {
-  const app = createApp(options);
+  const appOptions = typeof options === "string" ? { dataDir: options } : (options ?? {});
+  const app = createApp({
+    ...appOptions,
+    verifyIdToken: appOptions.verifyIdToken ?? (async (token) => {
+      if (token !== "test-firebase-id-token") throw new Error("invalid test token");
+      return { uid: "test-user", aud: "gdp-event-fts7a2" };
+    }),
+  });
   const server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, resolve));
   const { port } = server.address();
@@ -54,7 +61,10 @@ async function withServer(options, fn) {
 async function postJson(url, body) {
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer test-firebase-id-token",
+    },
     body: JSON.stringify(body),
   });
   const json = await res.json();
@@ -152,7 +162,10 @@ describe("Phase 2C Stage 4 — Express Agent Routes", () => {
 
       const badJsonRes = await fetch(`${base}/api/agent/query`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer test-firebase-id-token",
+        },
         body: "{bad json",
       });
       assert.equal(badJsonRes.status, 400);
