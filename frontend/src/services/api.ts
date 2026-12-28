@@ -313,6 +313,7 @@ export async function postAgentConstraints(
   if (
     !isRecord(body) ||
     !isNonEmptyString(body.sessionId) ||
+    body.sessionId !== sessionId ||
     parseCampaignRules(body.activeRules) === null ||
     !Array.isArray(body.invalidatedProposals) ||
     !body.invalidatedProposals.every((proposal) => parseCampaignProposal(proposal) !== null) ||

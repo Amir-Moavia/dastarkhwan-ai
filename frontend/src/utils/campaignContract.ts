@@ -126,10 +126,12 @@ export function parseCampaignRules(value: unknown): CampaignRules | null {
     value.min_profit_margin_pct > 100 ||
     !isStringArray(value.allowed_campaign_channels) ||
     value.allowed_campaign_channels.length === 0 ||
+    !value.allowed_campaign_channels.every((channel) => CHANNELS.has(channel as Channel)) ||
     !isStringArray(value.excluded_days)
   ) {
     return null;
   }
+  if (!value.excluded_days.every((day) => WEEKDAYS.has(day as DayOfWeek))) return null;
   return {
     monthly_budget_pkr: value.monthly_budget_pkr,
     max_discount_pct: value.max_discount_pct,

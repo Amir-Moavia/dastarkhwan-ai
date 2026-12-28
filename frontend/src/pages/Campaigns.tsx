@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type { CampaignProposal, DashboardData } from "../types";
+import type { CampaignProposal, CampaignRules, DashboardData } from "../types";
 import { SEGMENT_LABELS } from "../types";
-import { ApiError, postAgentApprove, postAgentReject } from "../services/api";
+import { ApiError, postAgentApprove, postAgentConstraints, postAgentReject } from "../services/api";
 import { useWorkspace } from "../state/WorkspaceContext";
 import { formatChannel, formatPkr, formatPct } from "../utils/format";
 
@@ -13,6 +13,64 @@ type Decision =
   | { kind: "approve"; proposal: CampaignProposal }
   | { kind: "reject"; proposal: CampaignProposal; feedback: string };
 
+interface CampaignRulesDraft {
+  monthly_budget_pkr: string;
+  max_discount_pct: string;
+  min_profit_margin_pct: string;
+  allowed_campaign_channels: string[];
+  excluded_days: string[];
+}
+
+const CHANNEL_OPTIONS = [
+  ["dine_in", "Dine-in"],
+  ["takeaway", "Takeaway"],
+  ["delivery", "Delivery"],
+] as const;
+const WEEKDAY_OPTIONS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+function toRulesDraft(rules: CampaignRules): CampaignRulesDraft {
+  return {
+    monthly_budget_pkr: String(rules.monthly_budget_pkr),
+    max_discount_pct: String(rules.max_discount_pct),
+    min_profit_margin_pct: String(rules.min_profit_margin_pct),
+    allowed_campaign_channels: [...rules.allowed_campaign_channels],
+    excluded_days: [...rules.excluded_days],
+  };
+}
+
+function checkedRules(draft: CampaignRulesDraft): { rules?: CampaignRules; error?: string } {
+  const parseNumber = (value: string): number | undefined => {
+    if (value.trim() === "") return undefined;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : undefined;
+  };
+  const budget = parseNumber(draft.monthly_budget_pkr);
+  const maxDiscount = parseNumber(draft.max_discount_pct);
+  const minMargin = parseNumber(draft.min_profit_margin_pct);
+  if (budget === undefined) return { error: "Monthly budget must be a finite number greater than zero." };
+  if (budget <= 0) return { error: "Monthly budget must be greater than zero." };
+  if (maxDiscount === undefined || maxDiscount < 0 || maxDiscount > 100) {
+    return { error: "Maximum discount must be a finite number from 0 to 100." };
+  }
+  if (minMargin === undefined || minMargin < 0 || minMargin > 100) {
+    return { error: "Minimum contribution margin must be a finite number from 0 to 100." };
+  }
+  if (draft.allowed_campaign_channels.length === 0) {
+    return { error: "Select at least one allowed campaign channel." };
+  }
+  const channelOrder = CHANNEL_OPTIONS.map(([channel]) => channel);
+  const weekdayOrder = [...WEEKDAY_OPTIONS];
+  return {
+    rules: {
+      monthly_budget_pkr: budget,
+      max_discount_pct: maxDiscount,
+      min_profit_margin_pct: minMargin,
+      allowed_campaign_channels: channelOrder.filter((item) => draft.allowed_campaign_channels.includes(item)),
+      excluded_days: weekdayOrder.filter((item) => draft.excluded_days.includes(item)),
+    },
+  };
+}
+
 function formattedDate(value: string): string {
   const timestamp = Date.parse(value);
   return Number.isNaN(timestamp) ? value : new Date(timestamp).toLocaleString();
@@ -22,7 +80,7 @@ function available(value: number | null | undefined, formatter: (number: number)
   return value === null || value === undefined ? "Not available" : formatter(value);
 }
 
-export function Campaigns(_props: CampaignsProps) {
+export function Campaigns({ data }: CampaignsProps) {
   const {
     sessionId,
     budgetScope,
@@ -34,6 +92,8 @@ export function Campaigns(_props: CampaignsProps) {
     markSessionExpired,
     markProposalUnavailable,
     clearProposalUnavailable,
+    workspace,
+    applyConstraintsResponse,
   } = useWorkspace();
   const [feedbackByProposal, setFeedbackByProposal] = useState<Record<string, string>>({});
   const [decision, setDecision] = useState<Decision | null>(null);
@@ -43,6 +103,75 @@ export function Campaigns(_props: CampaignsProps) {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const sessionExpired = Boolean(sessionId && expiredSessionId === sessionId);
+  const rulesSnapshot = workspace.campaignRulesSnapshot?.sessionId === sessionId
+    ? workspace.campaignRulesSnapshot
+    : null;
+  const [rulesDraft, setRulesDraft] = useState<CampaignRulesDraft>(() =>
+    toRulesDraft(rulesSnapshot?.rules ?? data.campaignRules)
+  );
+  const [constraintsBusy, setConstraintsBusy] = useState(false);
+  const constraintsPending = useRef(false);
+  const activeSessionRef = useRef(sessionId);
+  activeSessionRef.current = sessionId;
+  const [constraintsError, setConstraintsError] = useState<string | null>(null);
+  const [constraintsNotice, setConstraintsNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    setRulesDraft(toRulesDraft(rulesSnapshot?.rules ?? data.campaignRules));
+    setConstraintsError(null);
+  }, [sessionId, rulesSnapshot, data.campaignRules]);
+
+  function cancelRulesEdit() {
+    setRulesDraft(toRulesDraft(rulesSnapshot?.rules ?? data.campaignRules));
+    setConstraintsError(null);
+    setConstraintsNotice(null);
+  }
+
+  async function saveRules() {
+    if (constraintsPending.current || !sessionId || sessionExpired) return;
+    const checked = checkedRules(rulesDraft);
+    if (!checked.rules) {
+      setConstraintsError(checked.error ?? "Review the campaign rules and try again.");
+      setConstraintsNotice(null);
+      return;
+    }
+    const submittedSessionId = sessionId;
+    constraintsPending.current = true;
+    setConstraintsBusy(true);
+    setConstraintsError(null);
+    setConstraintsNotice(null);
+    try {
+      const response = await postAgentConstraints(submittedSessionId, checked.rules);
+      if (activeSessionRef.current !== submittedSessionId) {
+        setConstraintsError("The active session changed while this request was pending. The response was not applied to the current workspace.");
+        return;
+      }
+      applyConstraintsResponse(response);
+      setRulesDraft(toRulesDraft(response.activeRules));
+      setConstraintsNotice(
+        `${response.invalidatedProposals.length} pending proposal${response.invalidatedProposals.length === 1 ? " was" : "s were"} invalidated. Each requires fresh validation and merchant approval; no replacement proposal was generated and no campaign was executed.`
+      );
+    } catch (cause) {
+      if (cause instanceof ApiError) {
+        const detail = `${cause.code ? `${cause.code}: ` : ""}${cause.message}`;
+        if (cause.code === "SESSION_NOT_FOUND_OR_EXPIRED" || cause.code === "SESSION_EXPIRED_PROTECTED") {
+          markSessionExpired(submittedSessionId);
+          setConstraintsError(cause.code === "SESSION_NOT_FOUND_OR_EXPIRED"
+            ? `The backend session is unavailable or expired. No replacement session was created and this request was not retried. ${detail}`
+            : `The backend reports that this session expired while protected proposals remain. No retry was made. ${detail}`);
+        } else if (cause.code === "INVALID_REQUEST") {
+          setConstraintsError(`The backend rejected the constraint values. Review the fields and try again. ${detail}`);
+        } else {
+          setConstraintsError(detail);
+        }
+      } else {
+        setConstraintsError(cause instanceof Error ? cause.message : "Unable to save campaign constraints.");
+      }
+    } finally {
+      constraintsPending.current = false;
+      setConstraintsBusy(false);
+    }
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -161,6 +290,79 @@ export function Campaigns(_props: CampaignsProps) {
         <div><span>Rejected</span><strong>{counts.rejected}</strong></div>
         <div><span>Invalidated</span><strong>{counts.invalidated}</strong></div>
         <p>Counts reflect locally persisted proposal snapshots, not a live backend list.</p>
+      </section>
+
+      <section className="campaign-constraints panel" aria-labelledby="campaign-constraints-title">
+        <div className="panel-heading">
+          <div><div className="eyebrow">SESSION CAMPAIGN RULES</div><h2 id="campaign-constraints-title">Campaign constraints</h2></div>
+          <span className="panel-tag">{rulesSnapshot ? "Locally saved snapshot" : "Baseline defaults"}</span>
+        </div>
+        <p className="campaign-constraints-intro">
+          {rulesSnapshot
+            ? `Restored from this browser's workspace for session ${rulesSnapshot.sessionId}. This snapshot has not been independently verified against the backend.`
+            : "These are baseline/default values, not verified active rules for a backend session."}
+        </p>
+        <p className="campaign-session-note campaign-rules-scope-note">
+          Rules are session-scoped. The backend stores sessions in memory and they may expire. Locally persisted rules are snapshots, not proof of current backend state. Saving changed constraints can invalidate every pending proposal in this session. This is not a permanent restaurant-wide setting.
+        </p>
+        {budgetScope && (
+          <div className="campaign-budget-scope" aria-label="Backend-returned session budget scope">
+            <span>Session-approved discount spend</span><strong>{formatPkr(budgetScope.sessionApprovedDiscountSpendPkr)}</strong>
+            <span>Monthly budget limit</span><strong>{formatPkr(budgetScope.monthlyBudgetLimitPkr)}</strong>
+            <p>{budgetScope.note} Previously approved spend is not reversed if the limit is lowered; spend may exceed the current limit.</p>
+          </div>
+        )}
+        <div className="campaign-rules-fields">
+          <label className="field">
+            <span>MONTHLY BUDGET (PKR)</span>
+            <input type="number" min="0.01" step="any" inputMode="decimal" value={rulesDraft.monthly_budget_pkr} disabled={constraintsBusy} onChange={(event) => setRulesDraft((current) => ({ ...current, monthly_budget_pkr: event.currentTarget.value }))} />
+          </label>
+          <label className="field">
+            <span>MAXIMUM DISCOUNT (%)</span>
+            <input type="number" min="0" max="100" step="any" inputMode="decimal" value={rulesDraft.max_discount_pct} disabled={constraintsBusy} onChange={(event) => setRulesDraft((current) => ({ ...current, max_discount_pct: event.currentTarget.value }))} />
+          </label>
+          <label className="field">
+            <span>MINIMUM CONTRIBUTION MARGIN (%)</span>
+            <input type="number" min="0" max="100" step="any" inputMode="decimal" value={rulesDraft.min_profit_margin_pct} disabled={constraintsBusy} onChange={(event) => setRulesDraft((current) => ({ ...current, min_profit_margin_pct: event.currentTarget.value }))} />
+          </label>
+        </div>
+        <fieldset className="campaign-rules-choice-group" disabled={constraintsBusy}>
+          <legend>Allowed campaign channels <span>(select at least one)</span></legend>
+          <div className="campaign-rules-options">
+            {CHANNEL_OPTIONS.map(([value, label]) => (
+              <label key={value}>
+                <input type="checkbox" checked={rulesDraft.allowed_campaign_channels.includes(value)} onChange={(event) => {
+                  const checked = event.currentTarget.checked;
+                  setRulesDraft((current) => ({ ...current, allowed_campaign_channels: checked ? [...current.allowed_campaign_channels, value] : current.allowed_campaign_channels.filter((item) => item !== value) }));
+                }} />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset className="campaign-rules-choice-group" disabled={constraintsBusy}>
+          <legend>Excluded weekdays <span>(none is valid)</span></legend>
+          <div className="campaign-rules-options campaign-weekday-options">
+            {WEEKDAY_OPTIONS.map((day) => (
+              <label key={day}>
+                <input type="checkbox" checked={rulesDraft.excluded_days.includes(day)} onChange={(event) => {
+                  const checked = event.currentTarget.checked;
+                  setRulesDraft((current) => ({ ...current, excluded_days: checked ? [...current.excluded_days, day] : current.excluded_days.filter((item) => item !== day) }));
+                }} />
+                {day}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p className="campaign-constraints-warning" role="note">Changing any constraint value invalidates all pending proposals in this session. Approved and rejected proposals are not changed by this endpoint.</p>
+        {constraintsError && <div className="campaign-feedback campaign-feedback-error" role="alert">{constraintsError}</div>}
+        {constraintsNotice && <div className="campaign-feedback" role="status">{constraintsNotice}</div>}
+        {!sessionId && <p className="campaign-note">Start an investigation to create a backend session before saving constraints.</p>}
+        {sessionExpired && <p className="campaign-note">The backend session is known to be expired or unavailable. Saving constraints is disabled; start a fresh investigation to create a new session.</p>}
+        <div className="campaign-rules-actions">
+          <button className="btn-secondary" type="button" disabled={constraintsBusy} onClick={cancelRulesEdit}>Cancel</button>
+          <button className="btn-primary" type="button" disabled={constraintsBusy || !sessionId || sessionExpired} onClick={() => void saveRules()}>{constraintsBusy ? "Saving…" : "Save changes"}</button>
+        </div>
       </section>
 
       <section className="panel">

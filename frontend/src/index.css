@@ -1786,6 +1786,28 @@ td {
 .campaign-status-summary strong { color: #193b30; font-size: 16px; }
 .campaign-status-summary p { grid-column: 1 / -1; margin: 0; color: #777d74; font-size: 9px; }
 
+.campaign-constraints { margin-bottom: 16px; }
+.campaign-constraints-intro { margin: 0 0 8px; color: #59645b; font-size: 11px; line-height: 1.5; }
+.campaign-rules-scope-note { margin: 8px 0 14px; padding-left: 10px; border-left: 2px solid #9caa91; }
+.campaign-rules-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.campaign-rules-fields input { width: 100%; min-height: 36px; padding: 8px 9px; border: 1px solid #d7ddd2; border-radius: 4px; background: #fffefa; color: #303832; font: inherit; }
+.campaign-rules-fields input:focus-visible,
+.campaign-rules-options input:focus-visible,
+.campaign-rules-actions button:focus-visible { outline: 2px solid #527b5b; outline-offset: 2px; }
+.campaign-rules-choice-group { min-width: 0; margin: 12px 0; padding: 10px 12px 12px; border: 1px solid #e1e5dc; border-radius: 5px; }
+.campaign-rules-choice-group legend { padding: 0 5px; color: #294333; font-size: 11px; font-weight: 700; }
+.campaign-rules-choice-group legend span { color: #777d74; font-size: 9px; font-weight: 400; }
+.campaign-rules-options { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.campaign-rules-options label { display: inline-flex; align-items: center; gap: 6px; color: #454d46; font-size: 11px; }
+.campaign-rules-options input { accent-color: #355d41; }
+.campaign-weekday-options { gap: 8px 14px; }
+.campaign-budget-scope { display: grid; grid-template-columns: 1fr auto; gap: 5px 14px; margin: 12px 0; padding: 10px 12px; border-left: 3px solid #527b5b; background: #f4f5ef; font-size: 10px; }
+.campaign-budget-scope span { color: #68716a; }
+.campaign-budget-scope strong { color: #294333; text-align: right; }
+.campaign-budget-scope p { grid-column: 1 / -1; margin: 3px 0 0; color: #777d74; line-height: 1.45; }
+.campaign-constraints-warning { margin: 12px 0; padding: 9px 11px; border-left: 3px solid #a67a36; background: #faf4e7; color: #684f26; font-size: 10px; line-height: 1.5; }
+.campaign-rules-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
 .campaign-count {
   display: inline-flex;
   min-width: 23px;
@@ -1927,6 +1949,8 @@ td {
 
 @media (max-width: 760px) {
   .campaign-status-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campaign-rules-fields { grid-template-columns: 1fr; }
+  .campaign-budget-scope { grid-template-columns: 1fr auto; }
   .campaign-actions { grid-template-columns: 1fr; }
   .campaign-action-buttons { justify-content: flex-end; }
   .campaign-proposal-heading { flex-direction: column; }

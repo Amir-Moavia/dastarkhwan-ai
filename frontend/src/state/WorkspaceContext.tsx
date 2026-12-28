@@ -9,13 +9,16 @@ import {
 } from "react";
 import type {
   AgentQueryResponse,
+  AgentConstraintsResponse,
   BudgetScopeInfo,
   CampaignProposal,
 } from "../types";
 import type { ChatMessage, PersistedWorkspace } from "../types/investigation";
 import {
   applyProposalUpdateToWorkspace,
+  applyConstraintsResponseToWorkspace,
   applyQueryResponseToWorkspace,
+  clearRulesWhenSessionChanges,
   getWorkspaceProposals,
   loadWorkspace,
   saveWorkspace,
@@ -42,6 +45,7 @@ export interface WorkspaceContextValue {
     proposal: CampaignProposal,
     budgetScope?: BudgetScopeInfo | null
   ) => void;
+  applyConstraintsResponse: (response: AgentConstraintsResponse) => void;
   expiredSessionId: string | null;
   unavailableProposals: {
     sessionId: string;
@@ -79,9 +83,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, [workspace]);
 
   const updateWorkspace = useCallback((update: WorkspaceUpdate) => {
-    setWorkspace((current) =>
-      typeof update === "function" ? update(current) : update
-    );
+    setWorkspace((current) => {
+      const next = typeof update === "function" ? update(current) : update;
+      return clearRulesWhenSessionChanges(current, next);
+    });
   }, []);
 
   const applyQueryResponse = useCallback(
@@ -112,6 +117,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     },
     [workspace.sessionId]
   );
+
+  const applyConstraintsResponse = useCallback((response: AgentConstraintsResponse) => {
+    if (workspace.sessionId !== response.sessionId) return;
+    setBackendConfirmedProposals((confirmed) => ({
+      sessionId: response.sessionId,
+      proposalIds: [...new Set([
+        ...(confirmed?.sessionId === response.sessionId ? confirmed.proposalIds : []),
+        ...response.invalidatedProposals.map((proposal) => proposal.proposalId),
+      ])],
+    }));
+    setWorkspace((current) => applyConstraintsResponseToWorkspace(current, response));
+  }, [workspace.sessionId]);
 
   const markSessionExpired = useCallback((id: string) => setExpiredSessionId(id), []);
   const markProposalUnavailable = useCallback((id: string, proposalId: string, reason: "not_found" | "not_approvable") => {
@@ -152,6 +169,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       updateWorkspace,
       applyQueryResponse,
       applyProposalUpdate,
+      applyConstraintsResponse,
       expiredSessionId,
       unavailableProposals,
       backendConfirmedProposals,
@@ -167,6 +185,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       updateWorkspace,
       applyQueryResponse,
       applyProposalUpdate,
+      applyConstraintsResponse,
       expiredSessionId,
       unavailableProposals,
       backendConfirmedProposals,

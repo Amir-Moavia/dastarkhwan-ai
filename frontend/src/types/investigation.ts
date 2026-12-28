@@ -1,6 +1,7 @@
 import type {
   AgentResponseSource,
   BudgetScopeInfo,
+  CampaignRules,
   CampaignProposalSummary,
   EvidenceReferences,
   InvestigationStatus,
@@ -35,6 +36,7 @@ export interface StoredInvestigation {
 
 export interface PersistedWorkspace {
   sessionId: string | null;
+  campaignRulesSnapshot?: { sessionId: string; rules: CampaignRules } | null;
   budgetScope: BudgetScopeInfo | null;
   investigations: StoredInvestigation[];
   activeLocalId: string;

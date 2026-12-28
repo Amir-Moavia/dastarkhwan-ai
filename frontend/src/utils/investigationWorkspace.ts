@@ -1,5 +1,6 @@
 import type {
   AgentQueryResponse,
+  AgentConstraintsResponse,
   AgentResponseSource,
   BudgetScopeInfo,
   CampaignProposal,
@@ -15,6 +16,7 @@ import type {
 } from "../types/investigation";
 import {
   parseBudgetScopeInfo,
+  parseCampaignRules,
   parseCampaignProposal,
 } from "./campaignContract";
 
@@ -72,10 +74,21 @@ export function createEmptyWorkspace(): PersistedWorkspace {
   const draft = makeDraftInvestigation();
   return {
     sessionId: null,
+    campaignRulesSnapshot: null,
     budgetScope: null,
     investigations: [draft],
     activeLocalId: draft.localId,
   };
+}
+
+/** Session-scoped rules never cross a workspace session transition. */
+export function clearRulesWhenSessionChanges(
+  current: PersistedWorkspace,
+  next: PersistedWorkspace
+): PersistedWorkspace {
+  return next.sessionId === current.sessionId
+    ? next
+    : { ...next, campaignRulesSnapshot: null };
 }
 
 export function mergeEvidence(
@@ -205,6 +218,45 @@ export function applyProposalUpdateToWorkspace(
   };
 }
 
+/** Applies one successful constraints response atomically, only to its session. */
+export function applyConstraintsResponseToWorkspace(
+  workspace: PersistedWorkspace,
+  response: AgentConstraintsResponse
+): PersistedWorkspace {
+  if (workspace.sessionId !== response.sessionId) return workspace;
+  const replacements = new Map(
+    response.invalidatedProposals.map((proposal) => [proposal.proposalId, proposal])
+  );
+  const investigations = workspace.investigations.map((investigation) => {
+    let changed = false;
+    const messages = investigation.messages.map((message) => {
+      const replacement = message.proposal
+        ? replacements.get(message.proposal.proposalId)
+        : undefined;
+      if (!replacement) return message;
+      changed = true;
+      return { ...message, proposal: replacement };
+    });
+    const replacement = investigation.proposal
+      ? replacements.get(investigation.proposal.proposalId)
+      : undefined;
+    if (replacement) changed = true;
+    return changed
+      ? {
+          ...investigation,
+          messages,
+          ...(replacement ? { proposal: replacement } : {}),
+        }
+      : investigation;
+  });
+  return {
+    ...workspace,
+    campaignRulesSnapshot: { sessionId: response.sessionId, rules: response.activeRules },
+    budgetScope: response.budgetScope,
+    investigations,
+  };
+}
+
 /**
  * Applies an authoritative /api/agent/query response. A newly created pending
  * proposal mirrors the backend's session-wide invalidation of previously
@@ -291,6 +343,10 @@ export function applyQueryResponseToWorkspace(
   return {
     ...workspace,
     sessionId: response.sessionId,
+    campaignRulesSnapshot:
+      workspace.sessionId === response.sessionId
+        ? workspace.campaignRulesSnapshot
+        : null,
     budgetScope: response.budgetScope,
     investigations,
   };
@@ -497,8 +553,23 @@ function normalizeWorkspace(value: unknown): PersistedWorkspace | null {
     typeof value.sessionId === "string" && value.sessionId.trim().length > 0
       ? value.sessionId
       : null;
+  const rawRulesSnapshot = value.campaignRulesSnapshot;
+  const rulesSnapshotSessionId =
+    isRecord(rawRulesSnapshot) && typeof rawRulesSnapshot.sessionId === "string"
+      ? rawRulesSnapshot.sessionId
+      : null;
+  const parsedRules =
+    sessionId !== null &&
+    rulesSnapshotSessionId === sessionId &&
+    isRecord(rawRulesSnapshot)
+      ? parseCampaignRules(rawRulesSnapshot.rules)
+      : null;
   return {
     sessionId,
+    campaignRulesSnapshot:
+      parsedRules && rulesSnapshotSessionId
+        ? { sessionId: rulesSnapshotSessionId, rules: parsedRules }
+        : null,
     budgetScope: normalizeBudgetScope(value.budgetScope),
     investigations,
     activeLocalId,
