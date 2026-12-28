@@ -1,21 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { AgentQueryRequest, AgentQueryResponse } from "../types";
-import type {
-  ChatMessage,
-  PersistedWorkspace,
-  WorkspaceError,
-} from "../types/investigation";
+import type { ChatMessage, WorkspaceError } from "../types/investigation";
 import { ApiError, postAgentQuery } from "../services/api";
+import { useWorkspace } from "../state/WorkspaceContext";
 import {
   BACKEND_MAX_TOOL_CALLS,
   findReusableDraft,
   hasInvestigationContent,
-  loadWorkspace,
   makeDraftInvestigation,
   makeMessageId,
   makeInvestigationTitle,
-  mergeEvidence,
-  saveWorkspace,
 } from "../utils/investigationWorkspace";
 import { InvestigationSidebar } from "../components/investigation/InvestigationSidebar";
 import { ConversationPanel } from "../components/investigation/ConversationPanel";
@@ -26,7 +20,12 @@ function isSessionErrorCode(code: string | undefined): boolean {
 }
 
 export function Investigation() {
-  const [workspace, setWorkspace] = useState<PersistedWorkspace>(() => loadWorkspace());
+  const {
+    workspace,
+    updateWorkspace,
+    applyQueryResponse,
+    storageWarning,
+  } = useWorkspace();
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<WorkspaceError | null>(null);
@@ -34,7 +33,6 @@ export function Investigation() {
   const [detailsOpen, setDetailsOpen] = useState(true);
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmNew, setConfirmNew] = useState(false);
-  const [storageWarning, setStorageWarning] = useState(false);
 
   const inFlightRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
@@ -42,11 +40,6 @@ export function Investigation() {
   const activeInv =
     workspace.investigations.find((inv) => inv.localId === workspace.activeLocalId) ??
     workspace.investigations[0];
-
-  useEffect(() => {
-    const saved = saveWorkspace(workspace);
-    setStorageWarning(!saved);
-  }, [workspace]);
 
   useEffect(() => {
     return () => {
@@ -58,7 +51,7 @@ export function Investigation() {
     setError(null);
     setConfirmNew(false);
     setConfirmReset(false);
-    setWorkspace((prev) => {
+    updateWorkspace((prev) => {
       const current = prev.investigations.find((inv) => inv.localId === prev.activeLocalId);
       if (current && !hasInvestigationContent(current)) {
         return prev;
@@ -108,7 +101,7 @@ export function Investigation() {
     setConfirmNew(false);
     setConfirmReset(false);
     setError(sessionFailure);
-    setWorkspace((prev) => ({ ...prev, activeLocalId: localId }));
+    updateWorkspace((prev) => ({ ...prev, activeLocalId: localId }));
   }
 
   function startFreshSession(options?: { prefillLastQuestion?: boolean }) {
@@ -124,7 +117,7 @@ export function Investigation() {
     setConfirmReset(false);
     setConfirmNew(false);
     const draft = makeDraftInvestigation();
-    setWorkspace({
+    updateWorkspace({
       sessionId: null,
       budgetScope: null,
       investigations: [draft],
@@ -188,7 +181,7 @@ export function Investigation() {
         text: trimmed,
         timestamp: new Date().toLocaleTimeString(),
       };
-      setWorkspace((prev) => ({
+      updateWorkspace((prev) => ({
         ...prev,
         investigations: prev.investigations.map((inv) =>
           inv.localId === targetLocalId
@@ -221,30 +214,10 @@ export function Investigation() {
         maxToolCalls: res.maxToolCalls,
         evidence: res.evidence,
         traces: res.traces,
-        proposal: res.proposal,
       };
 
       setSessionFailure(null);
-      setWorkspace((prev) => ({
-        ...prev,
-        sessionId: res.sessionId,
-        budgetScope: res.budgetScope,
-        investigations: prev.investigations.map((inv) =>
-          inv.localId === targetLocalId
-            ? {
-                ...inv,
-                investigationId: res.investigationId,
-                status: res.status,
-                toolCallsExecuted: res.toolCallsExecuted,
-                maxToolCalls: res.maxToolCalls,
-                messages: [...inv.messages, assistantMessage],
-                traces: [...inv.traces, ...res.traces],
-                evidence: mergeEvidence(inv.evidence, res.evidence),
-                proposal: res.proposal ?? inv.proposal,
-              }
-            : inv
-        ),
-      }));
+      applyQueryResponse(targetLocalId, res, assistantMessage);
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       let nextError: WorkspaceError;
@@ -254,7 +227,7 @@ export function Investigation() {
           setSessionFailure(nextError);
         }
         if (err.code === "INVESTIGATION_TOOL_LIMIT_REACHED") {
-          setWorkspace((prev) => ({
+          updateWorkspace((prev) => ({
             ...prev,
             investigations: prev.investigations.map((inv) =>
               inv.localId === targetLocalId

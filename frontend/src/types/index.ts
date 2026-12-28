@@ -118,28 +118,50 @@ export type ProposalStatus =
   | "REJECTED"
   | "INVALIDATED";
 
+export type Channel = "dine_in" | "takeaway" | "delivery";
+
+export type DayOfWeek =
+  | "Sunday"
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday";
+
 export interface CampaignBasketItem {
   item_id: string;
   quantity: number;
 }
 
 export type DiscountScope =
-  | { type: "full_basket"; basketItems: CampaignBasketItem[] }
-  | { type: "selected_items"; itemIds: string[]; basketItems: CampaignBasketItem[] }
-  | { type: "category"; categories: string[]; basketItems: CampaignBasketItem[] };
+  | {
+      type: "full_basket";
+      basketItems: CampaignBasketItem[];
+    }
+  | {
+      type: "selected_items";
+      itemIds: string[];
+      basketItems: CampaignBasketItem[];
+    }
+  | {
+      type: "category";
+      categories: string[];
+      basketItems: CampaignBasketItem[];
+    };
 
 export interface CampaignAssumptions {
   eligibleCustomerCount: number;
   expectedRedemptionRate: number;
   discountPct: number;
   discountScope: DiscountScope;
-  channel: string;
-  scheduledDays: string[];
+  channel: Channel;
+  scheduledDays: DayOfWeek[];
   referenceDate: string;
   simulationPeriod?: DateRange;
 }
 
-export interface ProposalFinancials {
+export interface CampaignFinancials {
   derivedRedemptionCount: number;
   grossRevenuePkr: number;
   eligibleGrossRevenuePkr: number;
@@ -151,7 +173,38 @@ export interface ProposalFinancials {
   zeroDenominatorFlagged: boolean;
 }
 
-export interface CampaignProposalSummary {
+/** Kept as an alias for existing imports; the backend calls this CampaignFinancials. */
+export type ProposalFinancials = CampaignFinancials;
+
+export type EligibleCustomerCountSource = "verified_segment" | "explicit_assumption";
+
+export interface ValidationCheck {
+  name: string;
+  passed: boolean;
+  actualValue: string | number | boolean;
+  limitValue: string | number | boolean;
+  message: string;
+}
+
+export interface ValidationViolation {
+  code: string;
+  message: string;
+}
+
+export interface ValidateCampaignOutput {
+  campaignId: string;
+  valid: boolean;
+  eligibleCustomerCountSource: EligibleCustomerCountSource;
+  checks: ValidationCheck[];
+  violations: ValidationViolation[];
+  recalculatedFinancials: CampaignFinancials | null;
+  assumptionsUsed: CampaignAssumptions;
+  remainingBudgetBeforePkr: number;
+  remainingBudgetAfterPkr: number | null;
+  evidence: EvidenceReferences;
+}
+
+export interface CampaignProposal {
   proposalId: string;
   campaignId: string;
   investigationId: string;
@@ -159,13 +212,18 @@ export interface CampaignProposalSummary {
   status: ProposalStatus;
   executed: false;
   createdAt: string;
-  assumptions?: CampaignAssumptions;
-  validation?: {
-    valid: boolean;
-    eligibleCustomerCountSource?: "verified_segment" | "explicit_assumption";
-    recalculatedFinancials: ProposalFinancials | null;
-  };
+  decidedAt?: string;
+  rejectionFeedback?: string;
+  invalidationReason?: string;
+  supersededByProposalId?: string;
+  assumptions: CampaignAssumptions;
+  validation: ValidateCampaignOutput;
+  rulesSnapshot: CampaignRules;
+  sessionApprovedSpendAtCreationPkr: number;
 }
+
+/** Kept as an alias for existing imports; the backend calls this CampaignProposal. */
+export type CampaignProposalSummary = CampaignProposal;
 
 export interface AgentQueryResponse {
   sessionId: string;
@@ -177,7 +235,40 @@ export interface AgentQueryResponse {
   answer: string;
   evidence: EvidenceReferences;
   traces: ToolExecutionTrace[];
-  proposal?: CampaignProposalSummary;
+  proposal?: CampaignProposal;
+  budgetScope: BudgetScopeInfo;
+}
+
+export interface AgentApproveRequest {
+  sessionId: string;
+  proposalId: string;
+}
+
+export interface AgentApproveResponse {
+  sessionId: string;
+  proposal: CampaignProposal;
+  idempotent: boolean;
+  executed: false;
+  budgetScope: BudgetScopeInfo;
+}
+
+export interface AgentRejectRequest {
+  sessionId: string;
+  proposalId: string;
+  feedback: string;
+}
+
+export interface AgentRejectResponse {
+  sessionId: string;
+  proposal: CampaignProposal;
+  executed: false;
+  budgetScope: BudgetScopeInfo;
+}
+
+export interface AgentConstraintsResponse {
+  sessionId: string;
+  activeRules: CampaignRules;
+  invalidatedProposals: CampaignProposal[];
   budgetScope: BudgetScopeInfo;
 }
 

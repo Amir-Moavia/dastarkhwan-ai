@@ -1,25 +1,28 @@
 import type {
+  AgentQueryResponse,
   AgentResponseSource,
-  CampaignAssumptions,
-  CampaignBasketItem,
-  CampaignProposalSummary,
-  CustomerSegmentName,
+  BudgetScopeInfo,
+  CampaignProposal,
   DateRange,
-  DiscountScope,
   EvidenceReferences,
   InvestigationStatus,
-  ProposalFinancials,
-  ProposalStatus,
   ToolExecutionTrace,
 } from "../types";
-import { SEGMENT_LABELS } from "../types";
 import type {
   ChatMessage,
   PersistedWorkspace,
   StoredInvestigation,
 } from "../types/investigation";
+import {
+  parseBudgetScopeInfo,
+  parseCampaignProposal,
+} from "./campaignContract";
 
 export const STORAGE_KEY = "dastarkhwan_investigation_workspace_v1";
+
+/** Mirrors the backend's session-wide invalidation reason when a newer proposal is created. */
+export const SUPERSEDED_PROPOSAL_REASON =
+  "Superseded by newly validated campaign proposal";
 
 /** Backend-enforced per-investigation cap. Each response confirms the actual maxToolCalls. */
 export const BACKEND_MAX_TOOL_CALLS = 8;
@@ -29,25 +32,6 @@ export const INVESTIGATION_STATUS_LABELS: Record<InvestigationStatus, string> = 
   active: "Active",
   tool_limit_reached: "Limit reached",
 };
-
-const PROPOSAL_STATUSES: ReadonlySet<ProposalStatus> = new Set([
-  "PROPOSED",
-  "PENDING_APPROVAL",
-  "APPROVED",
-  "REJECTED",
-  "INVALIDATED",
-]);
-
-const FINANCIAL_KEYS = [
-  "derivedRedemptionCount",
-  "grossRevenuePkr",
-  "eligibleGrossRevenuePkr",
-  "discountExpenditurePkr",
-  "discountedRevenuePkr",
-  "foodCostPkr",
-  "contributionProfitPkr",
-  "contributionMarginPct",
-] as const;
 
 function randomToken(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -123,6 +107,195 @@ export function findReusableDraft(workspace: PersistedWorkspace): StoredInvestig
   );
 }
 
+function proposalTimestamp(value: string): number {
+  const parsed = Date.parse(value);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function proposalMetadataScore(proposal: CampaignProposal): number {
+  let score = 0;
+  if (proposal.decidedAt !== undefined) score += 1;
+  if (proposal.rejectionFeedback !== undefined) score += 1;
+  if (proposal.invalidationReason !== undefined) score += 1;
+  if (proposal.supersededByProposalId !== undefined) score += 1;
+  if (proposal.status !== "PENDING_APPROVAL" && proposal.status !== "PROPOSED") score += 1;
+  return score;
+}
+
+function preferProposalSnapshot(
+  candidate: CampaignProposal,
+  existing: CampaignProposal
+): boolean {
+  const candidateDecided = candidate.decidedAt ? proposalTimestamp(candidate.decidedAt) : NaN;
+  const existingDecided = existing.decidedAt ? proposalTimestamp(existing.decidedAt) : NaN;
+  const candidateHasDecided = Number.isFinite(candidateDecided);
+  const existingHasDecided = Number.isFinite(existingDecided);
+  if (candidateHasDecided !== existingHasDecided) return candidateHasDecided;
+  if (candidateHasDecided && existingHasDecided && candidateDecided !== existingDecided) {
+    return candidateDecided > existingDecided;
+  }
+  const candidateMetadata = proposalMetadataScore(candidate);
+  const existingMetadata = proposalMetadataScore(existing);
+  if (candidateMetadata !== existingMetadata) return candidateMetadata > existingMetadata;
+  return proposalTimestamp(candidate.createdAt) >= proposalTimestamp(existing.createdAt);
+}
+
+export function getWorkspaceProposals(workspace: PersistedWorkspace): CampaignProposal[] {
+  const proposals = new Map<string, { proposal: CampaignProposal; order: number }>();
+  let order = 0;
+
+  const consider = (proposal: CampaignProposal | undefined) => {
+    if (!proposal) return;
+    const existing = proposals.get(proposal.proposalId);
+    if (!existing) {
+      proposals.set(proposal.proposalId, { proposal, order: order++ });
+      return;
+    }
+    if (preferProposalSnapshot(proposal, existing.proposal)) {
+      proposals.set(proposal.proposalId, { proposal, order: existing.order });
+    }
+  };
+
+  for (const investigation of workspace.investigations) {
+    consider(investigation.proposal);
+    for (const message of investigation.messages) {
+      consider(message.proposal);
+    }
+  }
+
+  return [...proposals.values()]
+    .sort((a, b) => {
+      const createdDiff =
+        proposalTimestamp(b.proposal.createdAt) - proposalTimestamp(a.proposal.createdAt);
+      if (createdDiff !== 0) return createdDiff;
+      return b.order - a.order;
+    })
+    .map((entry) => entry.proposal);
+}
+
+/**
+ * Applies an authoritative backend proposal snapshot (for example an approval,
+ * rejection, or 409 revalidation response) and an optional authoritative budget
+ * scope to every copy retained in the workspace.
+ */
+export function applyProposalUpdateToWorkspace(
+  workspace: PersistedWorkspace,
+  proposal: CampaignProposal,
+  budgetScope?: BudgetScopeInfo | null
+): PersistedWorkspace {
+  const investigations = workspace.investigations.map((investigation) => {
+    let changed = false;
+    const messages = investigation.messages.map((message) => {
+      if (message.proposal?.proposalId !== proposal.proposalId) return message;
+      changed = true;
+      return { ...message, proposal };
+    });
+    let next = changed ? { ...investigation, messages } : investigation;
+    if (investigation.proposal?.proposalId === proposal.proposalId) {
+      changed = true;
+      next = { ...next, proposal };
+    }
+    return changed ? next : investigation;
+  });
+
+  return {
+    ...workspace,
+    ...(budgetScope !== undefined ? { budgetScope } : {}),
+    investigations,
+  };
+}
+
+/**
+ * Applies an authoritative /api/agent/query response. A newly created pending
+ * proposal mirrors the backend's session-wide invalidation of previously
+ * pending proposals; all other proposal metadata changes still require a
+ * backend-returned proposal.
+ */
+export function applyQueryResponseToWorkspace(
+  workspace: PersistedWorkspace,
+  targetLocalId: string,
+  response: AgentQueryResponse,
+  assistantMessage: ChatMessage
+): PersistedWorkspace {
+  const existingProposalIds = new Set(
+    getWorkspaceProposals(workspace).map((proposal) => proposal.proposalId)
+  );
+  const incomingProposal = response.proposal;
+  const isNewValidPendingProposal =
+    incomingProposal !== undefined &&
+    incomingProposal.status === "PENDING_APPROVAL" &&
+    incomingProposal.validation.valid &&
+    !existingProposalIds.has(incomingProposal.proposalId);
+
+  const reconcileProposal = (proposal: CampaignProposal): CampaignProposal => {
+    if (incomingProposal && proposal.proposalId === incomingProposal.proposalId) {
+      return incomingProposal;
+    }
+    if (
+      isNewValidPendingProposal &&
+      incomingProposal &&
+      proposal.status === "PENDING_APPROVAL"
+    ) {
+      return {
+        ...proposal,
+        status: "INVALIDATED",
+        invalidationReason: SUPERSEDED_PROPOSAL_REASON,
+        supersededByProposalId: incomingProposal.proposalId,
+      };
+    }
+    return proposal;
+  };
+
+  const messageForStore: ChatMessage = incomingProposal
+    ? { ...assistantMessage, proposal: incomingProposal }
+    : assistantMessage;
+
+  const reconciledInvestigations = workspace.investigations.map((investigation) => {
+    let changed = false;
+    const messages = investigation.messages.map((message) => {
+      if (!message.proposal) return message;
+      const proposal = reconcileProposal(message.proposal);
+      if (proposal === message.proposal) return message;
+      changed = true;
+      return { ...message, proposal };
+    });
+    const proposal = investigation.proposal
+      ? reconcileProposal(investigation.proposal)
+      : undefined;
+    if (proposal !== undefined && proposal !== investigation.proposal) {
+      changed = true;
+    }
+    if (!changed) return investigation;
+    return {
+      ...investigation,
+      messages,
+      ...(proposal !== undefined ? { proposal } : {}),
+    };
+  });
+
+  const investigations = reconciledInvestigations.map((investigation) => {
+    if (investigation.localId !== targetLocalId) return investigation;
+    return {
+      ...investigation,
+      investigationId: response.investigationId,
+      status: response.status,
+      toolCallsExecuted: response.toolCallsExecuted,
+      maxToolCalls: response.maxToolCalls,
+      messages: [...investigation.messages, messageForStore],
+      traces: [...investigation.traces, ...response.traces],
+      evidence: mergeEvidence(investigation.evidence, response.evidence),
+      proposal: response.proposal ?? investigation.proposal,
+    };
+  });
+
+  return {
+    ...workspace,
+    sessionId: response.sessionId,
+    budgetScope: response.budgetScope,
+    investigations,
+  };
+}
+
 function getSessionStorage(): Storage | null {
   try {
     return typeof window !== "undefined" ? window.sessionStorage : null;
@@ -194,128 +367,8 @@ function normalizeTrace(value: unknown): ToolExecutionTrace | null {
   return trace;
 }
 
-function normalizeDiscountScope(value: unknown): DiscountScope | null {
-  if (!isRecord(value) || !Array.isArray(value.basketItems)) return null;
-  const basketItems: CampaignBasketItem[] = [];
-  for (const entry of value.basketItems) {
-    if (
-      !isRecord(entry) ||
-      typeof entry.item_id !== "string" ||
-      !isFiniteNumber(entry.quantity)
-    ) {
-      return null;
-    }
-    basketItems.push({ item_id: entry.item_id, quantity: entry.quantity });
-  }
-  if (value.type === "full_basket") {
-    return { type: "full_basket", basketItems };
-  }
-  if (value.type === "selected_items" && isStringArray(value.itemIds)) {
-    return { type: "selected_items", itemIds: value.itemIds, basketItems };
-  }
-  if (value.type === "category" && isStringArray(value.categories)) {
-    return { type: "category", categories: value.categories, basketItems };
-  }
-  return null;
-}
-
-function normalizeAssumptions(value: unknown): CampaignAssumptions | undefined {
-  if (!isRecord(value)) return undefined;
-  if (
-    !isFiniteNumber(value.eligibleCustomerCount) ||
-    !isFiniteNumber(value.expectedRedemptionRate) ||
-    !isFiniteNumber(value.discountPct) ||
-    typeof value.channel !== "string" ||
-    !isStringArray(value.scheduledDays) ||
-    typeof value.referenceDate !== "string"
-  ) {
-    return undefined;
-  }
-  const discountScope = normalizeDiscountScope(value.discountScope);
-  if (!discountScope) return undefined;
-  const assumptions: CampaignAssumptions = {
-    eligibleCustomerCount: value.eligibleCustomerCount,
-    expectedRedemptionRate: value.expectedRedemptionRate,
-    discountPct: value.discountPct,
-    discountScope,
-    channel: value.channel,
-    scheduledDays: value.scheduledDays,
-    referenceDate: value.referenceDate,
-  };
-  if (value.simulationPeriod !== undefined) {
-    const period = normalizeDateRange(value.simulationPeriod);
-    if (!period) return undefined;
-    assumptions.simulationPeriod = period;
-  }
-  return assumptions;
-}
-
-function normalizeValidation(
-  value: unknown
-): CampaignProposalSummary["validation"] | undefined {
-  if (!isRecord(value) || typeof value.valid !== "boolean") return undefined;
-  const source = value.eligibleCustomerCountSource;
-  if (
-    source !== undefined &&
-    source !== "verified_segment" &&
-    source !== "explicit_assumption"
-  ) {
-    return undefined;
-  }
-  let financials: ProposalFinancials | null;
-  if (value.recalculatedFinancials === null) {
-    financials = null;
-  } else if (isRecord(value.recalculatedFinancials)) {
-    const rawFinancials = value.recalculatedFinancials;
-    const hasAllNumbers = FINANCIAL_KEYS.every((key) =>
-      isFiniteNumber(rawFinancials[key])
-    );
-    if (!hasAllNumbers || typeof rawFinancials.zeroDenominatorFlagged !== "boolean") {
-      return undefined;
-    }
-    financials = rawFinancials as unknown as ProposalFinancials;
-  } else {
-    return undefined;
-  }
-  return {
-    valid: value.valid,
-    ...(source !== undefined ? { eligibleCustomerCountSource: source } : {}),
-    recalculatedFinancials: financials,
-  };
-}
-
-function normalizeProposal(value: unknown): CampaignProposalSummary | undefined {
-  if (!isRecord(value)) return undefined;
-  if (
-    typeof value.proposalId !== "string" ||
-    value.proposalId.trim().length === 0 ||
-    typeof value.campaignId !== "string" ||
-    value.campaignId.trim().length === 0 ||
-    typeof value.status !== "string" ||
-    !PROPOSAL_STATUSES.has(value.status as ProposalStatus) ||
-    typeof value.createdAt !== "string"
-  ) {
-    return undefined;
-  }
-  const proposal: CampaignProposalSummary = {
-    proposalId: value.proposalId,
-    campaignId: value.campaignId,
-    investigationId: typeof value.investigationId === "string" ? value.investigationId : "",
-    status: value.status as ProposalStatus,
-    executed: false,
-    createdAt: value.createdAt,
-  };
-  if (
-    typeof value.targetSegment === "string" &&
-    Object.prototype.hasOwnProperty.call(SEGMENT_LABELS, value.targetSegment)
-  ) {
-    proposal.targetSegment = value.targetSegment as CustomerSegmentName;
-  }
-  const assumptions = normalizeAssumptions(value.assumptions);
-  if (assumptions) proposal.assumptions = assumptions;
-  const validation = normalizeValidation(value.validation);
-  if (validation) proposal.validation = validation;
-  return proposal;
+function normalizeProposal(value: unknown): CampaignProposal | undefined {
+  return parseCampaignProposal(value) ?? undefined;
 }
 
 function normalizeMessage(value: unknown): ChatMessage | null {
@@ -417,21 +470,7 @@ function normalizeInvestigation(value: unknown): StoredInvestigation | null {
 }
 
 function normalizeBudgetScope(value: unknown): PersistedWorkspace["budgetScope"] {
-  if (!isRecord(value)) return null;
-  if (
-    value.scope !== "session_in_memory_only" ||
-    !isFiniteNumber(value.sessionApprovedDiscountSpendPkr) ||
-    !isFiniteNumber(value.monthlyBudgetLimitPkr) ||
-    typeof value.note !== "string"
-  ) {
-    return null;
-  }
-  return {
-    scope: "session_in_memory_only",
-    sessionApprovedDiscountSpendPkr: value.sessionApprovedDiscountSpendPkr,
-    monthlyBudgetLimitPkr: value.monthlyBudgetLimitPkr,
-    note: value.note,
-  };
+  return parseBudgetScopeInfo(value);
 }
 
 function normalizeWorkspace(value: unknown): PersistedWorkspace | null {
@@ -458,7 +497,6 @@ function normalizeWorkspace(value: unknown): PersistedWorkspace | null {
     typeof value.sessionId === "string" && value.sessionId.trim().length > 0
       ? value.sessionId
       : null;
-
   return {
     sessionId,
     budgetScope: normalizeBudgetScope(value.budgetScope),

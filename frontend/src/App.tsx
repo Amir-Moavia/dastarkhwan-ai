@@ -10,8 +10,9 @@ import { Customers } from "./pages/Customers";
 import { MenuPerformance } from "./pages/MenuPerformance";
 import { Investigation } from "./pages/Investigation";
 import { Campaigns } from "./pages/Campaigns";
+import { WorkspaceProvider } from "./state/WorkspaceContext";
 
-function App() {
+function AppShell() {
   const [page, setPage] = useState<Page>("Overview");
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -83,6 +84,14 @@ function App() {
         </div>
       </main>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <WorkspaceProvider>
+      <AppShell />
+    </WorkspaceProvider>
   );
 }
 
