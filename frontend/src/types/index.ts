@@ -107,6 +107,10 @@ export interface AgentQueryRequest {
   message: string;
 }
 
+export type InvestigationStatus = "draft" | "active" | "tool_limit_reached";
+
+export type AgentResponseSource = "gemini_analysis" | "deterministic_limit_summary";
+
 export type ProposalStatus =
   | "PROPOSED"
   | "PENDING_APPROVAL"
@@ -167,7 +171,7 @@ export interface AgentQueryResponse {
   sessionId: string;
   investigationId: string;
   status: "active" | "tool_limit_reached";
-  responseSource: "gemini_analysis" | "deterministic_limit_summary";
+  responseSource: AgentResponseSource;
   toolCallsExecuted: number;
   maxToolCalls: number;
   answer: string;

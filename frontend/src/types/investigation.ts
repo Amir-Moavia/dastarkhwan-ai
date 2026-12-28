@@ -1,0 +1,46 @@
+import type {
+  AgentResponseSource,
+  BudgetScopeInfo,
+  CampaignProposalSummary,
+  EvidenceReferences,
+  InvestigationStatus,
+  ToolExecutionTrace,
+} from "./index";
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+  timestamp: string;
+  responseSource?: AgentResponseSource;
+  toolCallsExecuted?: number;
+  maxToolCalls?: number;
+  evidence?: EvidenceReferences;
+  traces?: ToolExecutionTrace[];
+  proposal?: CampaignProposalSummary;
+}
+
+export interface StoredInvestigation {
+  localId: string;
+  investigationId: string | null;
+  title: string;
+  status: InvestigationStatus;
+  toolCallsExecuted: number;
+  maxToolCalls: number | null;
+  messages: ChatMessage[];
+  traces: ToolExecutionTrace[];
+  evidence: EvidenceReferences;
+  proposal?: CampaignProposalSummary;
+}
+
+export interface PersistedWorkspace {
+  sessionId: string | null;
+  budgetScope: BudgetScopeInfo | null;
+  investigations: StoredInvestigation[];
+  activeLocalId: string;
+}
+
+export interface WorkspaceError {
+  message: string;
+  code?: string;
+}

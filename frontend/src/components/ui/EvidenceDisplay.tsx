@@ -1,4 +1,5 @@
 import type {
+  AgentResponseSource,
   CampaignAssumptions,
   CampaignProposalSummary,
   DiscountScope,
@@ -10,7 +11,7 @@ import { formatChannel, formatPkr, formatPct } from "../../utils/format";
 
 interface EvidenceDisplayProps {
   evidence: EvidenceReferences;
-  responseSource?: "gemini_analysis" | "deterministic_limit_summary";
+  responseSource?: AgentResponseSource;
   traces?: ToolExecutionTrace[];
   proposal?: CampaignProposalSummary;
   /** records: historical IDs only. provenance: classify every returned evidence class. */
@@ -126,11 +127,16 @@ export function EvidenceDisplay({
       </div>
 
       <div className="provenance-block">
-        <div className="provenance-label">Historical business data</div>
+        <div className="provenance-label">Historical business facts</div>
         {hasRecords ? (
-          <div className="evidence-grid">
-            <HistoricalRows evidence={evidence} />
-          </div>
+          <>
+            <div className="evidence-grid">
+              <HistoricalRows evidence={evidence} />
+            </div>
+            <p className="provenance-note">
+              Record identifiers and date ranges cited by deterministic backend tools.
+            </p>
+          </>
         ) : (
           <p className="evidence-empty">
             The backend did not cite order, customer, menu item, or date-range records for this
@@ -144,7 +150,7 @@ export function EvidenceDisplay({
         {summaries.length > 0 ? (
           <ul className="summary-list">
             {summaries.map((tr) => (
-              <li key={tr.traceId}>
+              <li key={tr.traceId} className={tr.status === "error" ? "summary-error" : undefined}>
                 <strong>{tr.toolName}</strong>
                 {tr.status === "success"
                   ? tr.resultSummary
@@ -230,7 +236,7 @@ export function EvidenceDisplay({
         <div className="provenance-label">
           {responseSource === "deterministic_limit_summary"
             ? "Deterministic limit summary"
-            : "AI-generated interpretation"}
+            : "AI interpretation"}
         </div>
         <p className="evidence-empty">
           {responseSource === "deterministic_limit_summary"
@@ -249,8 +255,9 @@ export function EvidenceDisplay({
             {proposal.targetSegment
               ? `, ${SEGMENT_LABELS[proposal.targetSegment] ?? proposal.targetSegment}`
               : ""}
-            ) is {proposal.status}. Executed: false. Approval is a separate merchant action and is
-            not available in this workspace.
+            ) is {proposal.status}. Executed: {String(proposal.executed)}. This is a read-only
+            recommendation; campaign approval, rejection, and execution are not available in this
+            workspace.
           </p>
         ) : (
           <p className="evidence-empty">
@@ -260,6 +267,28 @@ export function EvidenceDisplay({
         )}
       </div>
 
+      <p className="evidence-footnote">
+        Evidence classes are kept separate: historical record references, deterministic tool
+        calculations, simulation assumptions, AI interpretation or deterministic limit summary,
+        and recommendations. This panel does not invent, recompute, or approve business data.
+      </p>
+    </div>
+  );
+}
+
+function EvidenceIdRow({ label, ids }: { label: string; ids: string[] }) {
+  return (
+    <div className="evidence-row">
+      <span>{label}</span>
+      <div className="evidence-id-cell">
+        <strong>{formatPreview(ids)}</strong>
+        {ids.length > PREVIEW_LIMIT && (
+          <details className="evidence-more">
+            <summary>Show all {ids.length}</summary>
+            <div className="evidence-all-ids">{ids.join(", ")}</div>
+          </details>
+        )}
+      </div>
     </div>
   );
 }
@@ -280,24 +309,14 @@ function HistoricalRows({ evidence }: { evidence: EvidenceReferences }) {
           </strong>
         </div>
       )}
-      {hasOrders && (
-        <div className="evidence-row">
-          <span>Orders ({evidence.orderIds!.length})</span>
-          <strong>{formatPreview(evidence.orderIds)}</strong>
-        </div>
-      )}
+      {hasOrders && <EvidenceIdRow label={`Orders (${evidence.orderIds!.length})`} ids={evidence.orderIds!} />}
       {hasCustomers && (
-        <div className="evidence-row">
-          <span>Customers ({evidence.customerIds!.length})</span>
-          <strong>{formatPreview(evidence.customerIds)}</strong>
-        </div>
+        <EvidenceIdRow
+          label={`Customers (${evidence.customerIds!.length})`}
+          ids={evidence.customerIds!}
+        />
       )}
-      {hasItems && (
-        <div className="evidence-row">
-          <span>Menu items ({evidence.itemIds!.length})</span>
-          <strong>{formatPreview(evidence.itemIds)}</strong>
-        </div>
-      )}
+      {hasItems && <EvidenceIdRow label={`Menu items (${evidence.itemIds!.length})`} ids={evidence.itemIds!} />}
     </>
   );
 }
