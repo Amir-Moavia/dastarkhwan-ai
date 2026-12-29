@@ -216,9 +216,32 @@ describe("Phase 2C Stage 2 — GeminiClient", () => {
 });
 
 describe("Phase 2C Stage 2 — SessionStore", () => {
+  it("requires an owner UID and returns indistinguishable not-found errors for another owner", () => {
+    const store = new SessionStore();
+    assert.throws(() => store.createSession("", baseRules), /Firebase owner UID is required/);
+    const owned = store.createSession("user-A", baseRules);
+    assert.equal(store.requireSessionForOwner(owned.sessionId, "user-A").ownerUid, "user-A");
+
+    let wrongOwnerError;
+    let missingSessionError;
+    assert.throws(
+      () => store.requireSessionForOwner(owned.sessionId, "user-B"),
+      (error) => { wrongOwnerError = error; return error instanceof SessionStoreError; }
+    );
+    assert.throws(
+      () => store.requireSessionForOwner("sess-does-not-exist", "user-B"),
+      (error) => { missingSessionError = error; return error instanceof SessionStoreError; }
+    );
+    assert.equal(wrongOwnerError.httpStatus, 404);
+    assert.equal(missingSessionError.httpStatus, 404);
+    assert.equal(wrongOwnerError.code, "SESSION_NOT_FOUND_OR_EXPIRED");
+    assert.equal(missingSessionError.code, "SESSION_NOT_FOUND_OR_EXPIRED");
+    assert.equal(wrongOwnerError.message, missingSessionError.message);
+  });
+
   it("persists 8-call budget per investigation, resets for new investigation, and shares approved spend", () => {
     const store = new SessionStore();
-    const session = store.createSession(baseRules);
+    const session = store.createSession("test-owner", baseRules);
     const inv1 = store.createInvestigation(session.sessionId);
 
     const traceStub = {
@@ -259,14 +282,14 @@ describe("Phase 2C Stage 2 — SessionStore", () => {
     let clock = 1_000_000;
     const store = new SessionStore({ ttlMs: 30 * 60 * 1000, maxSessions: 100, now: () => clock });
 
-    const s1 = store.createSession(baseRules);
+    const s1 = store.createSession("test-owner", baseRules);
     clock += 31 * 60 * 1000;
     assert.equal(store.getSession(s1.sessionId), undefined);
 
     // Fill all 100 slots with protected sessions (PENDING_APPROVAL, APPROVED, REJECTED)
     const protectedStatuses = ["PENDING_APPROVAL", "APPROVED", "REJECTED"];
     for (let i = 0; i < 100; i++) {
-      const s = store.createSession(baseRules);
+      const s = store.createSession("test-owner", baseRules);
       const inv = store.createInvestigation(s.sessionId);
       store.storeProposal(s.sessionId, makeProposal(`P-${i}`, inv.investigationId, protectedStatuses[i % 3]));
     }
@@ -274,7 +297,7 @@ describe("Phase 2C Stage 2 — SessionStore", () => {
 
     // 101st session must fail with 503 SESSION_CAPACITY_REACHED instead of evicting protected history
     assert.throws(
-      () => store.createSession(baseRules),
+      () => store.createSession("test-owner", baseRules),
       (err) => err instanceof SessionStoreError && err.code === "SESSION_CAPACITY_REACHED" && err.httpStatus === 503
     );
     assert.equal(store.size, 100);
@@ -357,7 +380,7 @@ describe("Phase 2C Stage 2 — SessionStore", () => {
     for (const status of ["PENDING_APPROVAL", "APPROVED", "REJECTED"]) {
       let clock = 1_000_000;
       const store = new SessionStore({ ttlMs: 30 * 60 * 1000, now: () => clock });
-      const s = store.createSession(baseRules);
+      const s = store.createSession("test-owner", baseRules);
       const inv = store.createInvestigation(s.sessionId);
       store.storeProposal(s.sessionId, makeProposal(`P-${status}`, inv.investigationId, status));
 

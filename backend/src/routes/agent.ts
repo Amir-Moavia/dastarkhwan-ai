@@ -249,6 +249,7 @@ export function createAgentRouter(deps: AgentRouterDeps): Router {
 
       const result = await runInvestigationTurn(
         {
+          ownerUid: req.firebaseUser!.uid,
           bundle: deps.getData(),
           geminiClient: deps.geminiClient,
           sessionStore: deps.sessionStore,
@@ -286,7 +287,7 @@ export function createAgentRouter(deps: AgentRouterDeps): Router {
         throw new OrchestratorError("INVALID_REQUEST", "proposalId must be a non-empty string", 400);
       }
 
-      const session = deps.sessionStore.requireSession(sessionId);
+      const session = deps.sessionStore.requireSessionForOwner(sessionId, req.firebaseUser!.uid);
       const proposal: CampaignProposal | undefined = session.proposals.get(proposalId);
       if (!proposal) {
         throw new SessionStoreError(
@@ -404,7 +405,7 @@ export function createAgentRouter(deps: AgentRouterDeps): Router {
         );
       }
 
-      const session = deps.sessionStore.requireSession(sessionId);
+      const session = deps.sessionStore.requireSessionForOwner(sessionId, req.firebaseUser!.uid);
       const proposal = session.proposals.get(proposalId);
       if (!proposal) {
         throw new SessionStoreError(
@@ -451,7 +452,7 @@ export function createAgentRouter(deps: AgentRouterDeps): Router {
       }
 
       const nextRules = validateStrictCampaignRules(campaignRules);
-      const session = deps.sessionStore.requireSession(sessionId);
+      const session = deps.sessionStore.requireSessionForOwner(sessionId, req.firebaseUser!.uid);
       const rulesChanged = !rulesMatch(session.activeRules, nextRules);
 
       const activeRules = deps.sessionStore.updateActiveRules(sessionId, nextRules);

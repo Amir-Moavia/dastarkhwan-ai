@@ -30,6 +30,8 @@ import {
   parseValidationViolation,
 } from "../utils/campaignContract";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
 export interface ApiErrorOptions {
   code?: string;
   violations?: ValidationViolation[];
@@ -143,7 +145,7 @@ async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   }
   const headers = new Headers(init?.headers);
   headers.set("Authorization", `Bearer ${token}`);
-  const res = await fetch(url, { ...init, headers });
+  const res = await fetch(`${API_BASE_URL}${url}`, { ...init, headers });
   let body: unknown = null;
   try {
     body = await res.json();

@@ -278,12 +278,16 @@ export class SessionStore {
     this.sessions.delete(victimId);
   }
 
-  createSession(initialRules: CampaignRules): InvestigationSession {
+  createSession(ownerUid: string, initialRules: CampaignRules): InvestigationSession {
+    if (typeof ownerUid !== "string" || ownerUid.trim().length === 0) {
+      throw new TypeError("A Firebase owner UID is required to create a session.");
+    }
     const currentMs = this.now();
     this.ensureCapacity(currentMs);
 
     const session: InvestigationSession = {
       sessionId: `sess_${crypto.randomUUID()}`,
+      ownerUid,
       createdAt: currentMs,
       lastAccessedAt: currentMs,
       activeRules: structuredClone(initialRules),
@@ -318,7 +322,7 @@ export class SessionStore {
     if (!session) {
       throw new SessionStoreError(
         "SESSION_NOT_FOUND_OR_EXPIRED",
-        `Session "${sessionId}" was not found or has expired.`,
+        "Session was not found or has expired.",
         404
       );
     }
@@ -334,13 +338,25 @@ export class SessionStore {
       this.sessions.delete(sessionId);
       throw new SessionStoreError(
         "SESSION_NOT_FOUND_OR_EXPIRED",
-        `Session "${sessionId}" was not found or has expired.`,
+        "Session was not found or has expired.",
         404
       );
     }
 
     session.lastAccessedAt = currentMs;
     return session;
+  }
+
+  requireSessionForOwner(sessionId: string, ownerUid: string): InvestigationSession {
+    const session = this.sessions.get(sessionId);
+    if (!session || session.ownerUid !== ownerUid) {
+      throw new SessionStoreError(
+        "SESSION_NOT_FOUND_OR_EXPIRED",
+        "Session was not found or has expired.",
+        404
+      );
+    }
+    return this.requireSession(sessionId);
   }
 
   createInvestigation(sessionId: string): Investigation {

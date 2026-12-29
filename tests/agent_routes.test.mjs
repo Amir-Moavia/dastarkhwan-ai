@@ -43,8 +43,13 @@ async function withServer(options, fn) {
   const app = createApp({
     ...appOptions,
     verifyIdToken: appOptions.verifyIdToken ?? (async (token) => {
-      if (token !== "test-firebase-id-token") throw new Error("invalid test token");
-      return { uid: "test-user", aud: "gdp-event-fts7a2" };
+      if (token === "test-firebase-id-token") {
+        return { uid: "test-user", aud: "gdp-event-fts7a2" };
+      }
+      if (/^test-user-[A-Z]$/.test(token)) {
+        return { uid: token.slice("test-user-".length), aud: "gdp-event-fts7a2" };
+      }
+      throw new Error("invalid test token");
     }),
   });
   const server = http.createServer(app);
@@ -58,12 +63,12 @@ async function withServer(options, fn) {
   }
 }
 
-async function postJson(url, body) {
+async function postJson(url, body, token = "test-firebase-id-token") {
   const res = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: "Bearer test-firebase-id-token",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(body),
   });
@@ -169,6 +174,121 @@ describe("Phase 2C Stage 4 — Express Agent Routes", () => {
         body: "{bad json",
       });
       assert.equal(badJsonRes.status, 400);
+    });
+  });
+
+  it("isolates query, approval, rejection, and constraint changes by verified Firebase UID", async () => {
+    const store = new SessionStore();
+    const gemini = makeMockGemini([
+      ...validateTurn("OWNER-PROPOSAL"),
+      ...validateTurn("OWNER-APPROVED-PROPOSAL"),
+      {
+        candidateContent: { role: "model", parts: [{ text: "Owner continuation." }] },
+        text: "Owner continuation.",
+        functionCalls: [],
+      },
+    ]);
+
+    await withServer({ geminiClient: gemini, sessionStore: store }, async (base) => {
+      const created = await postJson(
+        `${base}/api/agent/query`,
+        { message: "Validate my campaign" },
+        "test-user-A"
+      );
+      assert.equal(created.status, 200);
+      const session = store.requireSessionForOwner(created.body.sessionId, "A");
+      assert.equal(session.ownerUid, "A");
+      const proposalId = created.body.proposal.proposalId;
+
+      const secondProposal = await postJson(
+        `${base}/api/agent/query`,
+        {
+          sessionId: created.body.sessionId,
+          newInvestigation: true,
+          message: "Validate another campaign",
+        },
+        "test-user-A"
+      );
+      assert.equal(secondProposal.status, 200);
+      const approvedByOwner = await postJson(
+        `${base}/api/agent/approve`,
+        { sessionId: created.body.sessionId, proposalId: secondProposal.body.proposal.proposalId },
+        "test-user-A"
+      );
+      assert.equal(approvedByOwner.status, 200);
+      assert.equal(approvedByOwner.body.proposal.status, "APPROVED");
+      assert.ok(approvedByOwner.body.budgetScope.sessionApprovedDiscountSpendPkr > 0);
+
+      const continued = await postJson(
+        `${base}/api/agent/query`,
+        {
+          sessionId: created.body.sessionId,
+          investigationId: created.body.investigationId,
+          message: "Continue my investigation",
+        },
+        "test-user-A"
+      );
+      assert.equal(continued.status, 200);
+      assert.equal(continued.body.answer, "Owner continuation.");
+
+      const missingId = "sess-does-not-exist";
+      const missing = await postJson(
+        `${base}/api/agent/query`,
+        { sessionId: missingId, investigationId: "inv-missing", message: "Continue" },
+        "test-user-B"
+      );
+      const forbiddenContinuation = await postJson(
+        `${base}/api/agent/query`,
+        {
+          sessionId: created.body.sessionId,
+          investigationId: created.body.investigationId,
+          message: "Continue another user's investigation",
+        },
+        "test-user-B"
+      );
+      assert.equal(forbiddenContinuation.status, 404);
+      assert.deepEqual(forbiddenContinuation.body, missing.body);
+      assert.equal(forbiddenContinuation.body.error.code, "SESSION_NOT_FOUND_OR_EXPIRED");
+
+      const proposalBefore = structuredClone(session.proposals.get(proposalId));
+      const rulesBefore = structuredClone(session.activeRules);
+      const budgetBefore = session.sessionApprovedDiscountSpendPkr;
+
+      const deniedApproval = await postJson(
+        `${base}/api/agent/approve`,
+        { sessionId: created.body.sessionId, proposalId },
+        "test-user-B"
+      );
+      const deniedRejection = await postJson(
+        `${base}/api/agent/reject`,
+        { sessionId: created.body.sessionId, proposalId, feedback: "Reject this proposal" },
+        "test-user-B"
+      );
+      const deniedConstraints = await postJson(
+        `${base}/api/agent/constraints`,
+        {
+          sessionId: created.body.sessionId,
+          campaignRules: { ...bundle.campaignRules, monthly_budget_pkr: 1 },
+        },
+        "test-user-B"
+      );
+
+      for (const response of [deniedApproval, deniedRejection, deniedConstraints]) {
+        assert.equal(response.status, 404);
+        assert.deepEqual(response.body, missing.body);
+      }
+      assert.deepEqual(session.proposals.get(proposalId), proposalBefore);
+      assert.deepEqual(session.activeRules, rulesBefore);
+      assert.equal(session.sessionApprovedDiscountSpendPkr, budgetBefore);
+      assert.ok(budgetBefore > 0);
+      assert.equal(session.proposals.get(secondProposal.body.proposal.proposalId).status, "APPROVED");
+
+      const forgedOwner = await postJson(
+        `${base}/api/agent/query`,
+        { sessionId: created.body.sessionId, investigationId: created.body.investigationId, message: "x", ownerUid: "A" },
+        "test-user-B"
+      );
+      assert.equal(forgedOwner.status, 400);
     });
   });
 

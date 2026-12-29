@@ -34,6 +34,7 @@ export class OrchestratorError extends Error {
 }
 
 export interface OrchestratorDeps {
+  ownerUid: string;
   bundle: DatasetBundle;
   geminiClient: GeminiClient;
   sessionStore: SessionStore;
@@ -305,8 +306,8 @@ export async function runInvestigationTurn(
 
   const nowFn = deps.now ?? (() => Date.now());
   const session = hasSessionId
-    ? deps.sessionStore.requireSession(request.sessionId!)
-    : deps.sessionStore.createSession(deps.bundle.campaignRules);
+    ? deps.sessionStore.requireSessionForOwner(request.sessionId!, deps.ownerUid)
+    : deps.sessionStore.createSession(deps.ownerUid, deps.bundle.campaignRules);
 
   const investigation = hasInvestigationId
     ? deps.sessionStore.requireInvestigation(session.sessionId, request.investigationId!)

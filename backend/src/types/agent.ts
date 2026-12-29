@@ -381,6 +381,7 @@ export interface Investigation {
 
 export interface InvestigationSession {
   sessionId: string;
+  ownerUid: string;
   createdAt: number;
   lastAccessedAt: number;
   activeRules: CampaignRules;

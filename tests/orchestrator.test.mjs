@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { loadDatasets } from "../backend/dist/services/dataService.js";
 import { calculateDatasetCoverage } from "../backend/dist/services/datasetCoverage.js";
-import { runInvestigationTurn } from "../backend/dist/agent/orchestrator.js";
+import { runInvestigationTurn as runInvestigationTurnWithContext } from "../backend/dist/agent/orchestrator.js";
 import {
   DASTARKHWAN_SYSTEM_PROMPT,
   RUNTIME_DATASET_COVERAGE_HEADING,
@@ -12,6 +12,13 @@ import { GeminiClientError, GoogleGeminiClient } from "../backend/dist/agent/gem
 import { executeRegisteredTool } from "../backend/dist/tools/registry.js";
 
 const bundle = loadDatasets();
+
+function runInvestigationTurn(deps, request) {
+  return runInvestigationTurnWithContext(
+    { ...deps, ownerUid: deps.ownerUid ?? "test-owner" },
+    request
+  );
+}
 
 function makeMockGemini(responses) {
   let idx = 0;
@@ -421,7 +428,7 @@ describe("Phase 2C Stage 3 — Agent Orchestrator", () => {
 
   it("injects authoritative campaignRules and sessionApprovedDiscountSpendPkr into validateCampaign", async () => {
     const store = new SessionStore();
-    const session = store.createSession({ ...bundle.campaignRules, monthly_budget_pkr: 3000 });
+    const session = store.createSession("test-owner", { ...bundle.campaignRules, monthly_budget_pkr: 3000 });
     store.recordApprovedDiscountSpend(session.sessionId, 1000); // only 2000 PKR remaining
 
     // Gemini tries to cheat with huge budget & 0 previouslyApprovedDiscountSpendPkr
@@ -521,7 +528,7 @@ describe("Phase 2C Stage 3 — Agent Orchestrator", () => {
     // Expired protected session throws 409 SESSION_EXPIRED_PROTECTED
     let clock = 1_000_000;
     const expStore = new SessionStore({ ttlMs: 1000, now: () => clock });
-    const s = expStore.createSession(bundle.campaignRules);
+    const s = expStore.createSession("test-owner", bundle.campaignRules);
     const inv = expStore.createInvestigation(s.sessionId);
     expStore.storeProposal(s.sessionId, {
       proposalId: "P-1",
